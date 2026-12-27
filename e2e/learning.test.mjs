@@ -39,9 +39,37 @@ for(const [width,font] of [[1440,17],[360,21]])test(width+' 宽度逐页检查 2
         await button(article,'核对思路').click()
         await visible(article.locator('.insight-answer'))
         assert.ok((await article.locator('.insight-answer').innerText()).length>5)
+        await page.evaluate(()=>document.fonts.ready)
+        // Font loading and the ResizeObserver can finish in adjacent frames.
+        await page.waitForFunction(()=>[...document.querySelectorAll('.lesson-paper .math-block,.lesson-paper .math-inline')].every(
+          e=>e.closest('button,a,summary')||!e.clientWidth||e.scrollWidth<=e.clientWidth+2||e.tabIndex===0
+        ),null,{timeout:3000})
+        if(['elementary','fourier','joint-cdf','volume','laplace-clt'].includes(id)){
+          const shifts=await article.evaluate(async el=>{
+            const frames=[]
+            for(let i=0;i<8;i++){
+              await new Promise(requestAnimationFrame)
+              frames.push([...el.querySelectorAll('.math-inline,.math-block')].map(node=>[node.tabIndex,node.clientWidth,node.clientHeight,node.scrollWidth].join('/')).join(','))
+            }
+            return new Set(frames.slice(2)).size
+          })
+          assert.equal(shifts,1,'横滑提示引起公式反复重排')
+        }
         const state=await article.evaluate(el=>{
           const $=selector=>[...el.querySelectorAll(selector)]
-          const over=$('.example-figure,.concept-demo,.demo-note,.demo-inner,.demo-controls,.demo-tabs,.demo-title,.quick-choice,.quick-question,.formula-in-lesson,.example-solve,.worked-line p,.lesson-cross,.trap,.lesson-nav,.depth-row,.worked-hint p,.worked-summary,.insight-toggle,.insight-body,.insight-body p,.insight-check,.deduction').filter(e=>e.scrollWidth-e.clientWidth>2).map(e=>(e.className||e.parentElement.className)+' '+e.scrollWidth+'/'+e.clientWidth)
+          const content=$('.principle-text p,.principle-purpose,.formula-in-lesson,.concept-case,.example-block')
+          if(!content[0]?.matches('.principle-text p')||content.filter(e=>e.matches('.principle-text p')).length<2||
+            content.slice(-4).map(v=>v.className).join('/')!=='principle-purpose/formula-in-lesson/concept-case/example-block'){
+            throw new Error('讲义顺序错误')
+          }
+          if(!el.querySelector('.principle-head .original-entry')||el.querySelector('.reader-supplement').open)throw new Error('主教材与其他教材未分开')
+          const over=$('.principle-compare,.principle-compare th,.principle-compare td,.principle,.principle-head,.principle-text,.principle-text p,.principle-purpose,.principle-purpose p,.concept-case>p,.original-entry,.example-figure,.concept-demo,.demo-note,.demo-inner,.demo-controls,.demo-tabs,.demo-title,.quick-choice,.quick-question,.formula-in-lesson,.example-solve,.worked-line p,.lesson-cross,.trap,.lesson-nav,.depth-row,.worked-hint p,.worked-summary,.insight-toggle,.insight-body,.insight-body p,.insight-check,.deduction').filter(e=>e.scrollWidth-e.clientWidth>2).map(e=>(e.className||e.parentElement.className)+' '+e.scrollWidth+'/'+e.clientWidth)
+          for(const node of $('.math-block,.math-inline')){
+            if(node.closest('button,a,summary')||!node.clientWidth||node.scrollWidth-node.clientWidth<=2)continue
+            if(node.tabIndex!==0||!node.hasAttribute('aria-label'))over.push('无法键盘横移 '+node.className)
+            if(node.matches('.math-block')&&!node.closest('.topic-math')?.querySelector('small'))over.push('块公式没有横滑提示')
+            if(node.matches('.math-inline')&&!getComputedStyle(node,'::after').content.includes('滑动'))over.push('行内公式没有横滑提示')
+          }
           return {name:el.querySelector('h1').innerText,formula:$('.formula-in-lesson .katex').length,over,
             steps:$('.worked-line').length,links:$('.lesson-cross a').map(a=>a.getAttribute('href').slice(2)),
             practice:el.parentElement.querySelectorAll('.lesson-practice .q-link').length}
@@ -49,8 +77,11 @@ for(const [width,font] of [[1440,17],[360,21]])test(width+' 宽度逐页检查 2
         assert.equal(state.name,title)
         assert.ok(state.formula>0&&state.steps>=2)
         assert.equal(state.practice,3)
-        assert.equal(new Set(state.links).size,2)
-        assert.ok(state.links.every(v=>v!==path&&paths.has(v)))
+        const neighbors=state.links.filter(v=>v.startsWith('topic/'))
+        assert.deepEqual(state.links.filter(v=>!v.startsWith('topic/')),['study/map?goal='+id])
+        assert.equal(neighbors.length,2)
+        assert.equal(new Set(neighbors).size,2)
+        assert.ok(neighbors.every(v=>v!==path&&paths.has(v)))
         assert.deepEqual(state.over,[])
         await noOverflow(page)
       }catch(e){errors.push(id+' '+e.message.substring(0,180));if(errors.length>=12)break}
@@ -162,9 +193,17 @@ test('数三应用指向指定页，数二读者能切换到适用卷种',{skip:
   await go('topic/difference-force')
   await button(page,'切换卷种并阅读').click()
   await visible(page.locator('[data-topic=difference-force]'))
-  await visible(page.locator('.lesson-links [href="#/book/wu27/147"]'))
+  await page.locator('.principle-head .original-entry').click()
+  await visible(page.locator('.sheet-dialog [href="#/book/wu27/146"]'))
+  await button(page,'下一张原页').click()
+  await visible(page.locator('.sheet-dialog [href="#/book/wu27/147"]'))
+  await page.keyboard.press('Escape')
   await go('topic/marginal')
-  await visible(page.locator('.lesson-links [href="#/book/wu27/84"]'))
+  await page.locator('.principle-head .original-entry').click()
+  await visible(page.locator('.sheet-dialog [href="#/book/wu27/83"]'))
+  await button(page,'下一张原页').click()
+  await visible(page.locator('.sheet-dialog [href="#/book/wu27/84"]'))
+  await button(page,'返回阅读').click()
   await go('chapter/c13')
   await visible(page.locator('.side-links [href="#/book/wu27/146"]'))
 })

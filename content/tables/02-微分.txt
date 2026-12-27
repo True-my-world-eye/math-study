@@ -1,7 +1,7 @@
 @derivatives|基本导数与求导法则|求导表 初等函数求导 反函数 复合函数|先辨认最外层运算。换成复合函数 u(x) 后，外层求导结果还要乘内层导数。
-derivative-rules|常数与幂|(C)'=0,\quad(x^\alpha)'=\alpha x^{\alpha-1}|一般实指数先看 $x>0$。
+derivative-rules|常数与幂|(C)'=0,\quad(x^\alpha)'=\alpha x^{\alpha-1}|一般实指数先看 $x>0$。$(1/x)'=-1/x^2$，$x\ne0$。
 derivative-rules|指数函数|(e^x)'=e^x,\quad(a^x)'=a^x\ln a|$a>0$ 为常数。
-derivative-rules|对数函数|(\ln\lvert x\rvert)'=\frac1x,\quad(\log_a x)'=\frac1{x\ln a}|前式 $x\ne0$。后式 $x>0,a>0,a\ne1$。
+derivative-rules|对数函数|(\ln\lvert x\rvert)'=\frac1x,\quad(\log_a x)'=\frac1{x\ln a}|$x>0$ 时 $(\ln x)'=1/x$。前式允许 $x<0$，后式还需 $a>0,a\ne1$。
 derivative-rules|正弦与余弦|(\sin x)'=\cos x,\quad(\cos x)'=-\sin x|余弦求导带负号。
 derivative-rules|正切与余切|(\tan x)'=\sec^2 x,\quad(\cot x)'=-\csc^2 x|排除各自分母为零的点。
 derivative-rules|正割与余割|(\sec x)'=\sec x\tan x,\quad(\csc x)'=-\csc x\cot x|由倒数法则可推出。

@@ -1,4 +1,5 @@
 import type {Book,TextRow,Topic,Track} from './model'
+import {revisedPage} from './primary'
 import {website} from './edition'
 import {loadBookText} from './library'
 export const pageUrl=(id:string,n:number)=>'/book/'+id+'/'+n
@@ -28,7 +29,7 @@ export function pdfPage(b:Book,printed:number){
 }
 export function bookAnchors(b:Book,topics:Topic[]){
   return topics.flatMap(tp=>{
-    const n=b.id==='wu27'?tp.page:b.shelf?.topics?.[tp.id]
+    const n=revisedPage(b.id,tp.id,b.id==='wu27'?tp.page:b.shelf?.topics?.[tp.id])
     return n&&n<=b.count?[{topic:tp,n}]:[]
   }).sort((a,b)=>a.n-b.n)
 }
@@ -36,17 +37,18 @@ export function pageNumber(b:Book,n:number){
   const printed=printedPage(b,n)
   return printed?'正文 '+printed+' 页 · PDF '+n+(b.id==='z3q'&&n===124?'（重复扫描页）':''):'PDF 第 '+n+' 页'
 }
-export type SectionRef={b:Book,n:number,title:string,precise?:boolean}
+export type SectionRef={b:Book,n:number,title:string,precise?:boolean,related?:boolean}
 export function bookLinks(books:Book[],chapter:string,topic?:Topic,track?:Track):SectionRef[]{
   const old=traditionalLinks(books.filter(b=>!b.shelf&&(b.id!=='drill'||!track||track===2)),chapter,topic)
   const others:SectionRef[]=[]
   for(const b of books){
     const shelf=b.shelf
     if(!shelf||shelf.subject==='mixed'||track&&!shelf.scope.includes(String(track)))continue
-    const ref=topic&&shelf.topics?.[topic.id]
+    const ref=topic&&revisedPage(b.id,topic.id,shelf.topics?.[topic.id])
     const first=shelf.chapters[chapter]?.[0]
     const n=ref||first
-    if(n)others.push({b,n,title:shelf.short,precise:!!ref})
+    const related=!!ref&&topic?.id==='system-from-solutions'
+    if(n)others.push({b,n,title:shelf.short,precise:!!ref&&!related,related})
   }
   return [...old.filter(r=>r.b.id==='wu27').map(r=>({...r,precise:!!topic?.page})),...others,...old.filter(r=>r.b.id!=='wu27')]
 }
@@ -56,7 +58,10 @@ function traditionalLinks(books:Book[],chapter:string,topic?:Topic):SectionRef[]
   if(i===12){
     const b=books.find(v=>v.id==='wu27')
     if(!b)return []
-    if(topic)return topic.page?[{b,n:topic.page,title:shortBook(b)}]:[]
+    if(topic){
+      const page=revisedPage(b.id,topic.id,topic.page)
+      return page?[{b,n:page,title:shortBook(b)}]:[]
+    }
     return [{b,n:84,title:'边际与弹性'},{b,n:146,title:'差分方程'}]
   }
   if(i<0||i>11)return []
@@ -67,7 +72,7 @@ function traditionalLinks(books:Book[],chapter:string,topic?:Topic):SectionRef[]
       const rows=b.toc.filter(a=>a[0]===2)
       for(const [k,title] of ['数二 660 填空','数二 660 选择'].entries())if(rows[i+9*k])result.push({b,n:rows[i+9*k][2],title})
     }else{
-      const n=b.id==='wu27'&&topic?.page?topic.page:b.toc.filter(a=>a[0]===1&&/^第.*章/.test(a[1]))[i]?.[2]
+      const n=b.id==='wu27'&&topic?.page?revisedPage(b.id,topic.id,topic.page):b.toc.filter(a=>a[0]===1&&/^第.*章/.test(a[1]))[i]?.[2]
       if(n)result.push({b,n,title:shortBook(b)})
     }
   }

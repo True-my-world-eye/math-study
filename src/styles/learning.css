@@ -106,7 +106,8 @@
 .lesson.focused .lesson-grid{grid-template-columns:minmax(0,1fr)}
 .focus-layout{--topbar:0px}
 .focus-layout .main{padding-bottom:44px}
-.focus-layout .reader-head{position:sticky;top:0;background:var(--bg);z-index:3;padding:9px 0}
+.focus-layout .reader-head{position:sticky;top:0;background:var(--bg);z-index:6;padding:9px 0}
+.focused .reader-head .mobile-outline{position:absolute;top:100%;inset-inline:0;max-height:calc(90dvh - 60px);overflow:auto;overscroll-behavior:contain;box-shadow:var(--shadow)}
 @media(max-width:1230px){
  .lesson-grid{grid-template-columns:195px minmax(0,1fr)}
  .lesson-links{grid-column:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
@@ -162,7 +163,7 @@
  .lesson-nav a svg{width:14px}
  .example-solve{padding:12px}
  .lesson-practice .section-h .meta{display:none}
- .focus-layout .reader-head{position:static}
+ .focus-layout .reader-head>.text-link{display:none}
 }
 @media(max-width:390px){.reader-head .btn svg{display:none}.pager .muted{display:none}}
 @media(max-width:430px){.lesson-paper .math-block .katex{font-size:1em}}
@@ -276,3 +277,36 @@
 @media(max-width:600px){.insight-toggle{flex-wrap:wrap;font-size:1em;gap:6px}.insight-check{padding:12px 14px}.insight-body{gap:9px}.deduction .math-block{font-size:.8em}}
 .lesson-pick{display:flex;gap:9px 20px;flex-wrap:wrap;margin-top:9px}
 .lesson-own{margin-top:24px}
+
+.formula-condition{min-width:0;line-height:1.82;overflow-wrap:anywhere}
+.formula-condition p+p,.trap .boundary{margin-top:.6em}
+.formula-condition>strong{display:block;margin-bottom:.45em;color:var(--bright);font-size:.95em}
+.formula-condition p>b,.trap .boundary>b{font-size:.9em;margin-right:.7em;font-weight:600}
+.trap .boundary{padding-top:.65em;border-top:1px solid var(--line2)}
+.formula-condition .formula-more{margin-top:12px;gap:2px 20px}
+.lesson-info .resume-course{overflow-wrap:anywhere;white-space:normal;text-align:left}
+.lesson-paper .trap{scroll-margin-top:calc(var(--topbar) + 22px)}
+.find-other{margin:0 20px 12px;padding-block:10px 12px;font-size:15px;line-height:1.7;border-bottom:1px solid var(--line)}
+.find-other .actions{margin-top:12px}
+.find-other+.find-matches:empty{display:none}
+@media(max-height:480px){.find-other{max-height:32dvh;overflow:auto}}
+
+.topic-math{min-width:0;max-width:100%}
+.topic-math>small{display:block;margin:4px auto 0;text-align:center;color:var(--sub);font-size:12px}
+.reader-head .lesson-search{flex:0 0 32px;width:32px;height:32px}
+@media(max-width:365px){
+ .focused .reader-head>.row{gap:4px}
+ .focused .reader-head .btn.small{padding-inline:5px}
+}
+
+.quick-formulas{margin:0 0 18px;gap:9px 18px}
+.quick-formulas .text-link{white-space:normal;text-align:left;max-width:100%}
+.quick-formulas svg{flex-shrink:0}
+.section-filter+.find-other,.filter-line+.find-other{margin-inline:0}
+.find-row .math-inline{vertical-align:baseline}
+
+.math-inline[tabindex="0"]::after{
+  content:"左右滑动查看完整公式";display:block;position:sticky;left:0;max-width:100%;
+  font-size:12px;line-height:1.65;color:var(--sub);text-align:center;white-space:normal
+}
+@media print{.math-inline[tabindex="0"]::after,.topic-math>small{display:none}}

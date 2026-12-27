@@ -17,7 +17,7 @@ import {atlasLink,reviewable,solutionLink} from '../core/atlas'
 import {useReviewLimits} from '../ui/CompareLink'
 import {Crumbs,cx,Loading,Memo,Missing,Star} from '../ui/Kit'
 import {useRoom} from '../ui/Room'
-import {Rich,MathTex} from '../ui/Math'
+import {Rich,TopicMath} from '../ui/Math'
 
 type Zoom={zoom:number,scale:(n:number)=>void}
 function Slice({bounds,b,alt,fail,trim}:{bounds:Clip,b:Book,alt:string,fail:()=>void,trim:boolean}){
@@ -93,7 +93,7 @@ function Hints({tags}:{tags:string[]}){
     {topic?<div className="hint-body">
       <p><Rich s={topic.guide}/></p>
       <details key={active}><summary>回忆公式和易错条件</summary>
-        <MathTex block s={topic.formula}/><p><Rich s={topic.trap}/></p>
+        <TopicMath s={topic.formula}/><p><Rich s={topic.trap}/></p>
       </details>
       <div className="actions">
         <Link className="text-link accent" to={tagUrl(active)}>读精讲<ArrowUpRight/></Link>
@@ -108,7 +108,7 @@ function Hints({tags}:{tags:string[]}){
     </div>:basic&&<div className="hint-body">
       <p><Rich s={basic.guide}/></p>
       <details key={active}><summary>回忆公式和易错条件</summary>
-        <MathTex block s={basic.formula}/><p><Rich s={basic.trap}/></p>
+        <TopicMath s={basic.formula}/><p><Rich s={basic.trap}/></p>
       </details>
       <div className="actions">
         <Link className="text-link accent" to={tagUrl(active)}>读预备知识 <ArrowUpRight/></Link>

@@ -5,25 +5,25 @@ import {Printer,ArrowLeft,ArrowRight,BookOpen,ArrowUpRight,ChevronRight,Eye,EyeO
 import {names,subjectName,type Sheet,type FormulaRow} from '../core/model'
 import {useRoom} from '../ui/Room'
 import {Crumbs,Empty,Missing,PageHead,SearchBox,cx} from '../ui/Kit'
-import {Rich,MathTex} from '../ui/Math'
+import {Rich,TopicMath} from '../ui/Math'
 import {matchingRows,reference,sheetsFor,sheetLink} from '../core/reference'
 import {CopyFormula} from './Lesson'
 
-function FormulaLine({v,active,covered}:{v:FormulaRow,active:boolean,covered:boolean}){
+function FormulaLine({sheet,v,active,covered}:{sheet:string,v:FormulaRow,active:boolean,covered:boolean}){
   const [shown,reveal]=useState(false)
   const hidden=covered&&!shown
   const ref=useRef<HTMLDivElement>(null)
-  const {key}=useLocation()
+  const {key,state}=useLocation()
   useEffect(()=>{
     if(!active)return
     const id=requestAnimationFrame(()=>ref.current?.scrollIntoView({block:'center'}))
     return ()=>cancelAnimationFrame(id)
   },[active,key])
   return <div ref={ref} className={cx('reference-line',active&&'current',hidden&&'covered')} data-index={v.id}>
-    <Link className="line-title" to={'/topic/'+v.topic} title="查看关联讲义">{v.label}<ArrowUpRight/></Link>
+    <Link className="line-title" to={'/topic/'+v.topic+'?section=concept'} state={{resume:state?.resume,table:sheet,row:v.id}} title="查看适用条件和关联讲义">{v.label}<ArrowUpRight/></Link>
     <div className="line-math">
       {hidden&&<button className="recall-show" onClick={()=>reveal(true)} aria-label={'显示公式 · '+v.label}><Eye/>显示公式</button>}
-      <div className="line-ink"><MathTex s={v.formula} block/></div>
+      <div className="line-ink"><TopicMath s={v.formula}/></div>
     </div>
     <div className="line-usage"><Rich s={v.condition}/></div>
     <div className="line-action">
@@ -43,7 +43,7 @@ function Table({sheet,index,active,covered,filtered}:{sheet:Sheet,index:number,a
       <p className="sub">{sheet.intro}</p>
     </div>
     <div className="reference-line row-label" aria-hidden="true"><span>条目</span><span>公式</span><span>条件与用法</span></div>
-    {sheet.rows.map(v=><FormulaLine v={v} key={v.id+'-'+Number(covered)} active={v.id===active} covered={covered}/>)}
+    {sheet.rows.map(v=><FormulaLine sheet={sheet.id} v={v} key={v.id+'-'+Number(covered)} active={v.id===active} covered={covered}/>)}
     <div className="sheet-signature"><span>考研数学复习室　·　{names[t]}公式速查表</span><span>{String(index+1).padStart(2,'0')}</span></div>
   </article>
 }

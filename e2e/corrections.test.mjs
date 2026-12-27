@@ -88,8 +88,12 @@ for(const [n,id,width,total] of [[1,'gauss',1440,248],[2,'equivalent',360,151],[
     await button(p,'看修正').click()
     await link(p,'回到考点讲解').click()
     await visible(p.locator('.concept'))
-    await visible(p.locator('main a[href="#/'+one(id)+'"]').first())
+    const retry=p.locator('.lesson-practice a[href="#/'+one(id)+'"]')
+    await visible(retry)
     await noOverflow(p)
+    await retry.click()
+    await visible(lines.first())
+    assert.equal(await solution.count(),0)
   })
 }
 test('中途刷新仍在本组，跳过可以补练，临时小结与同日首答分开',async t=>{

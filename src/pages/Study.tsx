@@ -11,6 +11,8 @@ import {WorkbookLinks} from './Workbooks'
 import {PickedExercises} from './Drill'
 import {ChapterReading,RelatedReading} from '../ui/ChapterReading'
 import {readingPath} from '../core/insights'
+import {directTerms,subjectFor,outsideCourse} from '../core/term-search'
+import {CourseHint,MatchingFormulas} from '../ui/CourseHint'
 import {belongsToChapter,hasTopic} from '../core/library'
 import {names,longNames,tracks,scopeName,subjectName,type Topic,type Track} from '../core/model'
 import {relatedLabs,inLabs} from '../labs/catalog'
@@ -20,7 +22,8 @@ export function Study(){
   const {data,t,note}=useRoom()
   const f=useSubjectFilter()
   const [search,set]=useState('')
-  const topics=f.topics.filter(tp=>readingPath(tp,search))
+  const exact=directTerms(search),subject=subjectFor(search),other=outsideCourse(search,t,'考点')
+  const topics=f.topics.filter(tp=>subject?tp.chapter.startsWith(subject):exact.length?exact.some(v=>v.topic.id===tp.id):readingPath(tp,search))
   const done=data.topics.filter(v=>note('topic',v.id)?.read).length
   return <>
     <PageHead title="知识库" sub={names[t]+' · '+data.chapters.length+' 章，'+data.topics.length+' 个考点，已读 '+done+' 个'}>
@@ -40,6 +43,8 @@ export function Study(){
       <Link className="text-link" to={'/study/checks'+(f.subject?'?subject='+f.subject:'')}><ListChecks/>概念辨析</Link>
     </nav>
     <div className="between section-filter"><Subjects f={f}/><SearchBox value={search} onChange={set} placeholder="搜索考点、关键词或公式"/></div>
+    {other&&<CourseHint item={other} related={topics.length>0}/>}
+    <MatchingFormulas text={search} topics={topics}/>
     {topics.length?data.subjects.map(s=>{
       if(!topics.some(tp=>tp.chapter.startsWith(s)))return null
       return <section className="study-group" key={s}>
@@ -51,11 +56,11 @@ export function Study(){
           if(!items.length)return null
           return <div key={c.id} className="index-row">
             <Link className="index-chapter" to={'/chapter/'+c.id}><span>{String(i+1).padStart(2,'0')}</span>{c.title}<ChevronRight/></Link>
-            <div className="topic-cloud">{items.map(v=><Link key={v.id} className={cx(note('topic',v.id)?.read&&'read')} to={readingPath(v,search)!}>{note('topic',v.id)?.read&&<Check/>}{v.title}</Link>)}</div>
+            <div className="topic-cloud">{items.map(v=><Link key={v.id} className={cx(note('topic',v.id)?.read&&'read')} to={subject?'/topic/'+v.id:readingPath(v,search)!}>{note('topic',v.id)?.read&&<Check/>}{v.title}</Link>)}</div>
           </div>
         })}</div>
       </section>
-    }):<Empty title="没有匹配的考点"><button className="btn" onClick={()=>{f.setSubject('');set('')}}>清除筛选</button></Empty>}
+    }):!other&&<Empty title="没有匹配的考点"><button className="btn" onClick={()=>{f.setSubject('');set('')}}>清除筛选</button></Empty>}
   </>
 }
 export function SeeAlso({chapter,topic}:{chapter:string,topic?:Topic}){
@@ -69,7 +74,7 @@ export function SeeAlso({chapter,topic}:{chapter:string,topic?:Topic}){
     </aside>}
     {links.length>0&&<aside className="surface side-links">
       <h3><BookOpen/>对照教材</h3>
-      {links.map(({b,n,title,precise})=><Link key={b.id+'-'+n} to={pageUrl(b.id,n)}>{b.id==='wu27'&&topic?'武忠祥 · 高数':title}<span>{topic&&!precise?'章首 ':''}PDF {n} <ChevronRight/></span></Link>)}
+      {links.map(({b,n,title,precise,related})=><Link key={b.id+'-'+n} to={pageUrl(b.id,n)}>{b.id==='wu27'&&topic?'武忠祥 · 高数':title}<span>{related?'相关例题 ':topic&&!precise?'章首 ':''}PDF {n} <ChevronRight/></span></Link>)}
       {topic&&<p>标注章首的链接从相关章节开始，其他链接定位到对应小节或例题。</p>}
     </aside>}
     <WorkbookLinks chapter={chapter} topic={topic}/>

@@ -1,5 +1,5 @@
-import {useMemo,useRef,useState} from 'react'
-import {Link,useNavigate,useSearchParams} from 'react-router-dom'
+import {useLayoutEffect,useMemo,useRef,useState} from 'react'
+import {Link,useLocation,useNavigate,useSearchParams} from 'react-router-dom'
 import {ArrowRight,Check,ChevronRight,Eye,FilePenLine,Layers,Play,Plus,RefreshCw,Save,Search,Shuffle,Trash2,X} from 'lucide-react'
 import {useRoom} from '../ui/Room'
 import {Ask,cx,Dialog,Empty,Loading,PageHead} from '../ui/Kit'
@@ -11,6 +11,7 @@ import {db} from '../core/store'
 import {asEntry} from '../core/run'
 import {SaveSet,SetsLink} from '../ui/SaveSet'
 import {commitMix,defaultMix,examCounts,findPool,mixName,mixPresetSchema,nextMix,sourceLabel,sourceOf,topicSelection,type Mix,type MixPreset} from '../core/custom'
+import {directTerms,subjectFor} from '../core/term-search'
 import {match,titleOf,uniqueKey,topicIds} from '../core/library'
 import {currentYear,subjectName,introYears,origin,names,kinds,type Topic,type Question} from '../core/model'
 import '../styles/custom.css'
@@ -23,11 +24,17 @@ const years=Array.from({length:currentYear-1986},(_,j)=>currentYear-j)
 const toggle=<T,>(rows:T[],v:T)=>rows.includes(v)?rows.filter(k=>k!==v):[...rows,v]
 type Inputs={f:Mix,change:(fields:Partial<Mix>)=>void}
 
-function RangePicker({f,change}:Inputs){
+type Picker={chapter:string,search:string}
+type MixDraft={filter:Mix,picker:Picker,fixed?:string[],avoid:string[],batch:string[],aside:number}
+// Limited to this tab and to the router history entry. Never put private
+// queries, question data, or solutions in a URL or a persistent store.
+const recentMixes=new Map<string,MixDraft>()
+function RangePicker({f,change,picker,setPicker,amount}:Inputs&{picker:Picker,setPicker:(v:Picker)=>void,amount:number}){
+
   const {data,t,note}=useRoom()
   const read=new Set(data.topics.filter(v=>note('topic',v.id)?.read).map(v=>v.id))
-  const [chapter,pick]=useState(()=>data.topicsMap.get(f.topics[0])?.chapter??data.chapters[0].id)
-  const [search,query]=useState('')
+  const {chapter,search}=picker
+  const query=(search:string)=>setPicker({chapter,search})
   const active=data.chapters.find(c=>c.id===chapter)!,s=active.subject
   const chapters=data.chapters.filter(c=>c.subject===s)
   const all=new Set(f.topics)
@@ -35,20 +42,29 @@ function RangePicker({f,change}:Inputs){
   const forChapter=(id:string)=>data.topics.filter(v=>v.chapter===id)
   const here=forChapter(chapter)
   const selected=count(here)
-  const list=search.trim()?data.topics.filter(v=>match(v.title+' '+v.aliases+' '+v.formula+' '+data.chapters.find(c=>c.id===v.chapter)?.title,search)):here
+  const terms=directTerms(search),subject=subjectFor(search)
+  const list=search.trim()?data.topics.filter(v=>subject?v.chapter.startsWith(subject):terms.length?
+    terms.some(term=>term.topic.id===v.id):
+    match(v.title+' '+v.aliases+' '+v.formula+' '+data.chapters.find(c=>c.id===v.chapter)?.title,search)):here
   const choose=(topics:Topic[])=>{
     const next=new Set(all)
     const remove=count(topics)===topics.length
     for(const tp of topics)if(remove)next.delete(tp.id);else next.add(tp.id)
     change({topics:data.topics.filter(v=>next.has(v.id)).map(v=>v.id)})
   }
-  const focus=(id:string)=>{query('');pick(id)}
+  const focus=(chapter:string)=>setPicker({chapter,search:''})
+  const jump=()=>{
+    const target=document.getElementById('mix-draw')
+    target?.focus({preventScroll:true})
+    target?.scrollIntoView({block:'start'})
+  }
   const full=data.topics.filter(v=>v.chapter.startsWith(s))
   const selectedChapters=data.chapters.filter(c=>count(forChapter(c.id))>0)
   return <section className="surface mix-range">
     <div className="mix-head">
       <h2>考点范围</h2>
       <span>{all.size?'已选 '+selectedChapters.length+' 章 · '+all.size+' 个考点':f.studied?'已读 '+read.size+' 个考点':'不限考点'}</span>
+      <button type="button" className="text-link accent mix-skip" onClick={jump}>本组练习 · {amount} 题<ArrowRight/></button>
       {all.size>0&&<button type="button" className="text-link" onClick={()=>change({topics:[]})}>清空已选</button>}
     </div>
     {(read.size>0||f.studied)&&<div className={cx('mix-read',f.studied&&'selected')}>
@@ -60,7 +76,7 @@ function RangePicker({f,change}:Inputs){
       <div className="actions">{data.subjects.map(k=><button key={k} aria-pressed={s===k&&!search} onClick={()=>focus(data.chapters.find(c=>c.subject===k)!.id)}>
         {subjectName(k,t)}{count(data.topics.filter(tp=>tp.chapter.startsWith(k)))>0&&<Check/>}
       </button>)}</div>
-      <label className="searchbox"><Search/><input type="search" placeholder="搜考点或公式" value={search} aria-label="搜考点或公式" onChange={e=>query(e.target.value)}/></label>
+      <label className="searchbox"><Search/><input type="search" maxLength={160} placeholder="搜考点或公式" value={search} aria-label="搜考点或公式" onChange={e=>query(e.target.value)}/></label>
     </div>
     <div className={cx('mix-grid',!!search.trim()&&'searching')}>
       {!search.trim()&&<div className="mix-chapters">
@@ -177,16 +193,19 @@ function Preview({rows,topics,free,remove,replace}:{rows:Question[],topics:strin
   </div>
 }
 
-function MixBuilder({initial,prior}:{initial:Mix,prior:string[]}){
+function MixBuilder({initial,prior,entry}:{initial:Mix,prior:string[],entry:string}){
   const {data,t,p,h,profile,report,message}=useRoom()
-  const [f,edit]=useState(initial)
-  const [fixed,adjust]=useState<string[]>()
-  const [avoid,skip]=useState(prior)
+  const [saved]=useState(()=>recentMixes.get(entry))
+  const startPicker=(mix:Mix)=>({chapter:data.topicsMap.get(mix.topics[0])?.chapter??data.chapters[0].id,search:''})
+  const [picker,setPicker]=useState(()=>saved?.picker??startPicker(initial))
+  const [f,edit]=useState(saved?.filter??initial)
+  const [fixed,adjust]=useState(saved?.fixed)
+  const [avoid,skip]=useState(saved?.avoid??prior)
+  const aside=useRef<HTMLElement>(null)
   const [busy,lock]=useState(false)
   const [name,rename]=useState('')
   const [plan,review]=useState<MixPreset>()
   const [modal,open]=useState<'save'|'drop'|'preview'>()
-  const [epoch,bump]=useState(0)
   const submit=useRef(false)
   const nav=useNavigate()
   const pool=useMemo(()=>findPool(data,h,f),[data,h,f])
@@ -195,16 +214,33 @@ function MixBuilder({initial,prior}:{initial:Mix,prior:string[]}){
     const keys=new Set(avoid.flatMap(id=>data.byId.has(id)?[uniqueKey(data.byId.get(id)!)]:[]))
     return pool.rows.filter(q=>keys.has(uniqueKey(q))).map(q=>q.id)
   },[data,pool,avoid])
-  const batch=useMemo(()=>nextMix(pool,f,eligible),[pool,f,eligible])
+  const batch=useMemo(()=>{
+    // Rebuild the pool first. A saved draw is a list of IDs, never an exemption
+    // from year reservations, active exams, archived personal questions or status.
+    if(saved?.filter===f&&saved.avoid===avoid&&saved.batch.length===Math.min(f.count,pool.rows.length)
+      &&saved.batch.every(id=>byId.has(id)))return saved.batch.map(id=>byId.get(id)!)
+    return nextMix(pool,f,eligible)
+  },[pool,f,eligible,avoid,saved,byId])
   const rows=fixed?fixed.flatMap(id=>byId.has(id)?[byId.get(id)!]:[]):batch
   const stale=!!fixed&&rows.length!==fixed.length
   const missing=f.sources.includes('annual')&&!data.hasPapers
   const valid=!missing&&!stale&&rows.length>0&&f.count>=1
   const keys=rows.map(q=>q.id)
+  useLayoutEffect(()=>{
+    if(aside.current&&saved)aside.current.scrollTop=saved.aside
+  },[saved])
+  useLayoutEffect(()=>{
+    const draft={filter:f,picker,fixed,avoid,batch:batch.map(q=>q.id),aside:aside.current?.scrollTop??0}
+    recentMixes.delete(entry)
+    recentMixes.set(entry,draft)
+    if(recentMixes.size>40)recentMixes.delete(recentMixes.keys().next().value!)
+    const node=aside.current
+    return ()=>{draft.aside=node?.scrollTop??0}
+  },[entry,f,picker,fixed,avoid,batch])
   const free=pool.rows.length-rows.length
   const change=(fields:Partial<Mix>)=>{edit({...f,...fields});adjust(undefined);skip(prior)}
   const load=(next:Mix)=>{
-    edit(next);adjust(undefined);skip([]);bump(epoch+1)
+    edit(next);adjust(undefined);skip([]);setPicker(startPicker(next))
   }
   const roll=()=>{
     // In sequential mode continue past previous batches until the pool wraps.
@@ -264,11 +300,11 @@ function MixBuilder({initial,prior}:{initial:Mix,prior:string[]}){
     </PageHead>
     <div className="mix-page">
       <div className="mix-controls">
-        <RangePicker key={epoch} f={f} change={change}/>
+        <RangePicker f={f} change={change} picker={picker} setPicker={setPicker} amount={valid?rows.length:0}/>
         <Conditions f={f} change={change}/>
       </div>
-      <aside className="mix-aside">
-        <section className="surface mix-draw">
+      <aside className="mix-aside" ref={aside}>
+        <section className="surface mix-draw" id="mix-draw" tabIndex={-1} aria-label="本组练习">
           <div className="between"><h2>本组练习</h2><button className="text-link" onClick={clear}>重置条件</button></div>
           <div aria-live="polite" className="mix-result">
             <p><strong>{pool.rows.length.toLocaleString('en-US')}</strong> 道符合条件</p>
@@ -337,6 +373,7 @@ function MixBuilder({initial,prior}:{initial:Mix,prior:string[]}){
 export default function Custom(){
   const {t,p,h,data,loading}=useRoom()
   const [params]=useSearchParams()
+  const entry=t+':'+useLocation().key+':'+params.toString()
   if(loading)return <Loading/>
   const prior=h.recent.find(r=>r.id===params.get('repeat')&&r.state==='done'&&r.mix)
   const topics=topicSelection(data,params)
@@ -349,5 +386,5 @@ export default function Custom(){
   if(!prior&&params.get('studied')==='1')initial.studied=true
   if(!prior&&params.get('source')==='annual')initial.sources=['annual']
   if(!prior&&params.get('source')==='personal')initial.sources=['personal']
-  return <MixBuilder key={t+':'+params.toString()} initial={initial} prior={prior?.items.map(i=>i.qid)??[]}/>
+  return <MixBuilder key={entry} entry={entry} initial={initial} prior={prior?.items.map(i=>i.qid)??[]}/>
 }

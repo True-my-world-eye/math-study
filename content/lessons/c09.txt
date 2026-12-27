@@ -19,15 +19,15 @@ cartesian|直角坐标与切片|123|175|X型区域 Y型区域 累次积分
 \iint_D f\,\mathrm dA=\int_a^b\left[\int_{\varphi_1(x)}^{\varphi_2(x)} f(x,y)\,\mathrm dy\right]\mathrm dx
 外层界是整个区域在轴上的投影，内层界是进入、离开区域的边界。如果边界随位置切换，要在切换点拆开。|内层积分后不能残留内层变量。外层界也不能再依赖内层变量。
 三角形顶点为 $(0,0),(1,0),(1,1)$。当 $0\le x\le1$ 时，竖直切片的 $y$ 范围为|0\le y\le x|x\le y\le1|0\le y\le1-x|0\le y\le1|斜边为 $y=x$，三角形在这条直线下方。
-计算 $\int_0^1\int_0^x y\,\mathrm dy\,\mathrm dx$。|1/6|内层得 $x^2/2$，再积得 $1/6$。
+计算 $\int_0^1\int_0^x y\,\mathrm dy\,\mathrm dx$。|1/6|先固定 $x$，内层 $\int_0^x y\,\mathrm dy=[y^2/2]_0^x=x^2/2$。|外层再积，得 $\int_0^1(x^2/2)\,\mathrm dx=[x^3/6]_0^1=1/6$。
 在 $y=x^2$ 与 $y=x$ 所围区域上求 $\iint_D x\,\mathrm dA$。|交点横坐标为零和一，竖切时有 $x^2\le y\le x$。|因此积分化为 $\int_0^1 x(x-x^2)\,\mathrm dx$。|得 $1/3-1/4=1/12$。
 
 order|交换积分次序|123|176|换序 积分限 先x后y 积分区域
 换序保留原区域，只换一把尺子的摆放方向。遇到 $e^{x^2}$ 没有初等原函数时，先对另一个变量积分可能恰好凑出 $x$。
 \int_0^1\int_y^1 f(x,y)\,\mathrm dx\,\mathrm dy=\int_0^1\int_0^x f(x,y)\,\mathrm dy\,\mathrm dx
 把上下限翻译为联立不等式。画出交点和投影，沿新的积分方向问「从哪进、从哪出」。新方向遇到折点时分段。|交换 $\mathrm dx,\mathrm dy$ 的同时必须重写界限。上下限中出现平方时还要看反解的分支。
-区域 $0\le x\le1,\ x^2\le y\le1$ 换序后，给定 $0\le y\le1$，$x$ 的范围是|0\le x\le\sqrt y|\sqrt y\le x\le1|0\le x\le y^2|-\sqrt y\le x\le\sqrt y|有 $x\ge0$ 且 $x^2\le y$，取正平方根。
-计算 $\int_0^1\int_y^1 e^{x^2}\,\mathrm dx\,\mathrm dy$。|(e-1)/2|换序后是 $\int_0^1xe^{x^2}\,\mathrm dx$。
+区域 $0\le x\le1,\ x^2\le y\le1$ 换序后，给定 $0\le y\le1$，$x$ 的范围是|0\le x\le\sqrt y|\sqrt y\le x\le1|0\le x\le y^2|-\sqrt y\le x\le\sqrt y|固定 $y\in[0,1]$，由 $x^2\le y$ 得 $-\sqrt y\le x\le\sqrt y$。|再与原限制 $0\le x\le1$ 取交集，得 $0\le x\le\sqrt y$。保留负半段会把区域扩大。
+计算 $\int_0^1\int_y^1 e^{x^2}\,\mathrm dx\,\mathrm dy$。|(e-1)/2|积分区域为 $0\le y\le1$、$y\le x\le1$。改用竖条，得 $0\le x\le1$、$0\le y\le x$。|先积 $y$ 得 $\int_0^1 xe^{x^2}\,\mathrm dx$。令 $u=x^2$，得到 $\tfrac12\int_0^1e^u\,\mathrm du=(e-1)/2$。
 交换积分次序并计算 $\int_0^1\int_x^{2-x} y\,\mathrm dy\,\mathrm dx$。|三角形由 $x=0,y=x,y=2-x$ 围成，纵轴投影为 $[0,2]$。|当 $0\le y\le1$ 时，$0\le x\le y$。当 $1\le y\le2$ 时，$0\le x\le2-y$。|结果为 $\int_0^1 y^2\,\mathrm dy+\int_1^2 y(2-y)\,\mathrm dy=1/3+2/3=1$。
 
 polar|极坐标二重积分|123|175|雅可比 面积元 圆域 扇形 换坐标
@@ -35,7 +35,7 @@ polar|极坐标二重积分|123|175|雅可比 面积元 圆域 扇形 换坐标
 x=r\cos\theta,\quad y=r\sin\theta,\quad \mathrm dA=r\,\mathrm dr\,\mathrm d\theta
 先绕极点转动射线确定角范围，再沿每条射线从内到外写 $r$ 的界。圆 $x^2+y^2\le2ax$ 对应 $0\le r\le2a\cos\theta$，$a>0$。|面积元不能漏 $r$。半径取非负时，必须排除导致半径上限为负的角度。
 用 $0\le r\le2\cos\theta$ 将圆盘 $x^2+y^2\le2x$ 扫过一遍，极角区间应取|[-\pi/2,\pi/2]|[0,2\pi]|[0,\pi/2]|[\pi/2,3\pi/2]|它位于纵轴右侧，半径上限为 $2\cos\theta$，单次扫过需余弦非负。
-求单位圆盘上 $\iint_D(x^2+y^2)\,\mathrm dA$。|\pi/2|化成 $2\pi\int_0^1 r^3\,\mathrm dr$，三次幂包含面积元的一次 $r$。
+求单位圆盘上 $\iint_D(x^2+y^2)\,\mathrm dA$。|\pi/2|圆盘对应 $0\le r\le1$、$0\le\theta\le2\pi$。被积函数变为 $r^2$，面积元还带一个 $r$。|所以积分为 $2\pi\int_0^1 r^3\,\mathrm dr=2\pi[r^4/4]_0^1=\pi/2$。
 求 $D:x^2+y^2\le2x$ 上的 $\iint_D\sqrt{x^2+y^2}\,\mathrm dA$。|极角从 $-\pi/2$ 到 $\pi/2$，半径从零到 $2\cos\theta$。|被积函数与面积元合并成 $r^2$，内层积分得到 $8\cos^3\theta/3$。|利用 $\int_0^{\pi/2}\cos^3\theta\,\mathrm d\theta=2/3$，得 $32/9$。
 
 double-sym|二重积分的奇偶与轮换对称|123|175|交换变量 对角线对称 奇函数 对称区域
@@ -43,13 +43,13 @@ double-sym|二重积分的奇偶与轮换对称|123|175|交换变量 对角线�
 D\text{ 关于 }y=x\text{ 对称}\ \Longrightarrow\ \iint_D f(x,y)\,\mathrm dA=\iint_D f(y,x)\,\mathrm dA
 先看关于哪条轴对称，再把相应变量变号或交换。单位圆盘上 $x^2$ 与 $y^2$ 的积分相等，可以改算半个径向积分。|区域关于原点对称只保证 $(x,y)$ 与 $(-x,-y)$ 成对，不一定能单独改变 $x$ 的符号。
 在单位圆盘上，哪一项的积分一定为零？|x^3y^2|x^2y^2|x^2+y^2|1|$x^3y^2$ 对 $x$ 为奇，区域关于纵轴对称。其余均非负且在某个子区域内严格为正。
-求单位圆盘上 $\iint_D x^2\,\mathrm dA$。|\pi/4|它等于 $x^2+y^2$ 积分的一半，即 $\pi/4$。
+求单位圆盘上 $\iint_D x^2\,\mathrm dA$。|\pi/4|单位圆盘交换 $x,y$ 后不变，故 $\iint_D x^2\,\mathrm dA=\iint_D y^2\,\mathrm dA$。|两式相加，用极坐标得 $2\pi\int_0^1 r^3\,\mathrm dr=\pi/2$，所以各自为 $\pi/4$。
 在 $D=[0,1]^2$ 上求 $\iint_D\frac{e^x}{e^x+e^y}\,\mathrm dA$。|正方形关于 $y=x$ 对称，交换变量不改变积分。|把原积分与交换后的表达式相加，分子为 $e^x+e^y$，约分得一。|二倍原积分等于单位正方形面积一，答案为 $1/2$。
 
 double-improper|无界域上的反常二重积分|3|0|高斯积分 无穷区域 二重积分 经济数学
 对无界区域先截取有限部分，再让区域扩张。非负函数的累计积分只会增加，是否有有限上界决定了敛散。
 \iint_{\mathbb R^2}e^{-(x^2+y^2)}\,\mathrm dA=2\pi\int_0^\infty re^{-r^2}\,\mathrm dr=\pi
 若是直积区域、非负被积函数可分离，先拆成两份一元积分。径向函数优先取极坐标。符号变化时需另查绝对可积等条件。|在无界区域上，函数趋零并不保证积分有限。极坐标中的 $r$ 会改变无穷远的比较阶数。
-第一象限上 $e^{-x-y}$ 的积分为|1|1/2|2|+\infty|分离为两份从零到无穷的指数积分，各为一。
-求第一象限内 $e^{-x^2-y^2}$ 的二重积分。|\pi/4|径向函数关于两轴对称，取全平面的四分之一。
+第一象限上 $e^{-x-y}$ 的积分为|1|1/2|2|+\infty|在 $[0,R]\times[0,S]$ 上，$e^{-x-y}=e^{-x}e^{-y}$，二重积分为 $(1-e^{-R})(1-e^{-S})$。|被积函数非负，矩形扩张到第一象限时两因子都趋于 $1$，故积分为 $1$。
+求第一象限内 $e^{-x^2-y^2}$ 的二重积分。|\pi/4|第一象限对应 $0\le\theta\le\pi/2$。极坐标下，积分为 $\dfrac{\pi}{2}\int_0^\infty r e^{-r^2}\,\mathrm dr$。|令 $u=r^2$，径向积分等于 $\tfrac12\int_0^\infty e^{-u}\,\mathrm du=1/2$，所以结果为 $\pi/4$。
 求使 $\iint_{\mathbb R^2}(1+x^2+y^2)^{-p}\,\mathrm dA$ 有限的 $p$，并计算积分。|非负函数取极坐标，化为 $2\pi\int_0^\infty r(1+r^2)^{-p}\,\mathrm dr$。|令 $u=1+r^2$，得到 $\pi\int_1^\infty u^{-p}\,\mathrm du$。|收敛当且仅当 $p>1$，此时值为 $\pi/(p-1)$。

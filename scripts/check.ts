@@ -8,6 +8,8 @@ import { indexFigures } from './figures'
 import { readTables } from './reference'
 import { readInsights } from './insights'
 import { readMethods } from './methods'
+import { checkPrimaryIndex } from './primary-index'
+import { readPrinciples } from './principles'
 import { readLessons } from './lessons'
 import { chapters } from '../src/core/chapters'
 import { courseRefs,openings,providers,further } from '../src/core/readings'
@@ -77,6 +79,7 @@ for(const t of data.topics){
     }
   }else if(!process.argv.includes('--partial'))errors.push(t.id+' 缺例题')
 }
+const principles=readPrinciples(data.topics,validate)
 const insights=readInsights(data.topics,process.argv.includes('--partial'))
 for(const [id,x] of Object.entries(insights)){
   for(const line of [x.title,...x.body,x.question,x.answer]){
@@ -149,6 +152,7 @@ readClassroom(data.topics,validate,draft,seen)
 readCorrections(data.topics,validate,draft,seen)
 readCoaching(sizes,validate,draft)
 readBookTopics(data.topics)
+checkPrimaryIndex(data.topics)
 readBridges(data.topics,validate)
 if(errors.length)throw Error(errors.join('\n'))
 await indexFigures(data.topics,process.argv.includes('--partial'))
@@ -158,6 +162,8 @@ console.log('验算入口',attached,'道原创题',walks,'道例题',Object.keys
 writeFileSync('.generated/insights.json',JSON.stringify(insights))
 console.log('推导与追问',Object.keys(insights).length,'篇')
 writeFileSync('.generated/library.json',JSON.stringify({topics:data.topics,questions:basics}))
+writeFileSync('.generated/principles.json',JSON.stringify(principles))
+console.log('基础讲义',Object.keys(principles).length,'节')
 writeFileSync('.generated/topics.json',JSON.stringify(data.topics))
 writeFileSync('.generated/basics.json',JSON.stringify(basics))
 writeFileSync('.generated/methods.json',JSON.stringify({units,questions}))

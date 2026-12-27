@@ -1,0 +1,81 @@
+.original-options{display:inline-flex;align-items:center;gap:4px 10px;flex-wrap:wrap;max-width:100%;min-width:0}
+.original-cite{color:var(--sub);font-size:.875rem;line-height:1.5;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px}
+.original-cite:hover{color:var(--mint);text-decoration-color:currentColor}
+.original-entry{
+  display:inline-flex;align-items:center;gap:8px;font-size:.875rem;line-height:1.5;
+  color:var(--sub);max-width:100%;flex-wrap:wrap;min-height:36px;
+}
+.original-entry>svg{width:17px;height:17px;color:var(--mint)}
+.original-entry>span{color:var(--mint);font-weight:600}
+.original-entry:hover>span{text-decoration:underline;text-underline-offset:4px}
+.original-entry.paper-only>span{color:var(--sub);font-weight:500}
+.sheet-dialog[open]{overflow:hidden}
+.sheet-dialog .modal-wrap{
+  display:flex;flex-direction:column;max-height:min(90dvh,1100px);
+  height:min(90dvh,1100px);min-height:0;font-size:1rem;line-height:1.6;
+}
+.sheet-dialog .modal-head{padding:10px 20px}
+.sheet-dialog .modal-head h2{margin:0;font-size:1.125rem;line-height:1.45}
+.sheet-caption{font-size:.94rem;line-height:1.65;color:var(--sub);padding:12px 20px 4px}
+.sheet-caption strong{color:var(--bright);margin-right:.5em}
+.sheet-controls,.sheet-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;padding:6px 16px;color:var(--sub);font-size:.875rem}
+.sheet-controls .row{gap:5px;min-width:0}
+.sheet-controls small{font-size:.8125rem;color:var(--muted);margin-left:12px}
+.sheet-controls button{min-height:36px;min-width:36px}
+.sheet-controls svg{width:17px;height:17px}
+.sheet-zoom{font-variant-numeric:tabular-nums;width:52px}
+.sheet-zoom:hover{color:var(--mint)}
+.sheet-scroll{
+  position:relative;min-height:0;flex:1;overflow:auto;background:var(--input);
+  overscroll-behavior:contain;border-block:1px solid var(--line2);touch-action:pan-x pan-y pinch-zoom;
+}
+.sheet-scan{display:block;margin:0;border:0;padding:0;width:100%;line-height:0;cursor:zoom-in;touch-action:manipulation;overflow-anchor:none}
+.sheet-scan[aria-pressed=true]{cursor:zoom-out}
+.sheet-scan:focus-visible{outline-offset:-3px}
+.sheet-scroll img{width:100%;height:auto;display:block;max-width:none;margin:auto;background:white}
+.sheet-loading,.sheet-problem{display:block;margin:32px auto;padding:25px;width:min(100%,500px)}
+.sheet-problem p{margin:6px 0 18px}
+.sheet-foot{padding:10px 20px;flex-shrink:0}
+.sheet-foot>.btn{font-size:.875rem;height:36px}
+.sheet-pages{display:flex;flex-wrap:wrap;gap:6px}
+.sheet-pages button{border:1px solid var(--line2);padding:5px 10px;border-radius:6px}
+.sheet-pages button[aria-current],.sheet-pages button:hover{background:var(--green);color:var(--mint)}
+.source-library,.linked-page{margin-bottom:20px}
+.source-library>p{margin:6px 0 16px;line-height:1.8}
+.source-library .pager{margin:12px 0 0}
+.source-filters{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.source-filters>*{min-width:0;max-width:100%}
+.source-filters .searchbox{flex:1 1 260px}
+.source-filters select{flex:1 1 230px}
+.source-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.source-row>div>a{color:var(--bright);font-size:1rem;font-weight:560}
+.source-row>div>a:hover{color:var(--mint)}
+.source-row small{display:block;color:var(--sub);font-size:.875rem;margin-top:4px;line-height:1.55}
+.source-row .original-options,.source-row .original-entry{flex:none}
+@media(max-width:700px),(max-height:600px){
+  .modal.wide.sheet-dialog{width:100%;height:100dvh;max-width:100%;max-height:100dvh;border-radius:0;border:0}
+  .sheet-dialog .modal-wrap{height:100%;max-height:100dvh}
+  .sheet-dialog .modal-head{padding:6px 12px}
+  .sheet-dialog .modal-head h2{font-size:1rem}
+  .sheet-caption{padding:7px 12px 0;font-size:.875rem;max-height:15dvh;overflow:auto}
+  .sheet-controls,.sheet-foot{padding:6px 10px;gap:3px 6px}
+  .sheet-controls .row{gap:1px}
+  .sheet-controls small{display:none}
+  .sheet-controls .icon{min-width:30px;width:30px}
+  .sheet-pages{gap:4px}
+  .sheet-pages button{font-size:.8125rem;padding:5px 7px}
+  .sheet-foot>.btn{margin-left:auto}
+  .sheet-foot>span{font-size:.8125rem}
+  .sheet-foot{padding-bottom:max(6px,env(safe-area-inset-bottom))}
+  .source-row{gap:8px}
+  .source-row .original-entry svg{display:none}
+}
+@media(max-height:420px){
+  .sheet-caption,.sheet-pages{display:none}
+  .sheet-controls small{display:inline}
+  .sheet-dialog .modal-head,.sheet-foot,.sheet-controls{padding-block:2px}
+}
+@media(max-width:364px){
+  .sheet-controls{font-size:.8125rem;padding-inline:5px}
+  .sheet-zoom{width:39px}
+}

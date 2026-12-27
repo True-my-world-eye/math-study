@@ -30,7 +30,17 @@ export function addCheck(log:CheckLog|undefined,stamp:string,lane:CheckLane,valu
   // Dates, rather than a rolling 24 h, define a practice day. Persist the local date when
   // the answer was given so a time zone change does not merge two old days on import.
   const record:CheckDay={...existing,day,[lane]:value}
-  return {stamp,days:[record,...days.filter(d=>d.day!==day)].sort((a,b)=>b.day.localeCompare(a.day)).slice(0,lastDays)}
+  const active=[record,...days.filter(d=>d.day!==day)].sort((a,b)=>b.day.localeCompare(a.day)).slice(0,lastDays)
+  // An index only identifies a choice in one version. Retain the old answers
+  // separately and keep the entire group within the existing history limit.
+  const prior=log&&log.stamp!==stamp?[{stamp:log.stamp,days:log.days}]:[]
+  let room=lastDays-active.length
+  const archive=[...prior,...log?.archive??[]].filter(r=>r.stamp!==stamp).flatMap(r=>{
+    const take=r.days.slice(0,room)
+    room-=take.length
+    return take.length?[{stamp:r.stamp,days:take}]:[]
+  })
+  return {stamp,days:active,...archive.length?{archive}:{}}
 }
 export function recordCheck(db:RoomDB,track:Track,id:string,lane:CheckLane,value:number,day:string,expected?:string){
   const reading=readingOf(id)
@@ -45,7 +55,7 @@ export async function forgetChecks(db:RoomDB,track:Track,id:string,expected:Chec
     const key=keyOf(track,'check',id)
     const n=await db.notes.get(key)
     if(!n)return
-    if(n.checks?.stamp!==expected.stamp||n.checks.days.length!==expected.days.length||n.checks.days.some((d,i)=>{
+    if(n.checks?.stamp!==expected.stamp||JSON.stringify(n.checks.archive)!==JSON.stringify(expected.archive)||n.checks.days.length!==expected.days.length||n.checks.days.some((d,i)=>{
       const v=expected.days[i]
       return v.day!==d.day||v.basic!==d.basic||v.variant!==d.variant
     }))throw Error('另一个页面更新了记录，请重新确认要清除的内容')
@@ -86,7 +96,7 @@ export function checkProgress(r:Reading,log?:CheckLog,today=localDay(Date.now())
 }
 export type CheckProgress=ReturnType<typeof checkProgress>
 export type CheckRow={
-  topic:Topic,reading:Reading,progress:CheckProgress,errors:string[],seen:boolean,read:boolean,star:boolean
+  topic:Topic,reading:Reading,log?:CheckLog,progress:CheckProgress,errors:string[],seen:boolean,read:boolean,star:boolean
 }
 export function checkRows(data:Data,h:History,now=Date.now()){
   const today=localDay(now),index=new Map<string,string[]>()
@@ -106,7 +116,7 @@ export function checkRows(data:Data,h:History,now=Date.now()){
     if(!reading?.alternate)continue
     const log=h.marks.get(keyOf(data.track,'check',id))?.checks
     const note=h.marks.get(keyOf(data.track,'topic',id))
-    items.push({topic,reading,progress:checkProgress(reading,log,today),errors:index.get(id)??[],
+    items.push({topic,reading,log,progress:checkProgress(reading,log,today),errors:index.get(id)??[],
       seen:!!note?.seen,read:!!note?.read,star:!!note?.star})
   }
   return items

@@ -21,7 +21,7 @@ P\Rightarrow Q\quad\Longleftrightarrow\quad \neg Q\Rightarrow\neg P
 先给 $x$ 再选 $y$，就允许 $y$ 随 $x$ 变化。要断言同一个 $y$ 对所有 $x$ 都行，必须把“存在 $y$”放在前面。
 反证法从结论的准确否定出发。暂时把这个否定当真，沿着已知条件推出矛盾，最后排除这个否定。
 否定 $z<\varepsilon$ 得到 $z\ge\varepsilon$。临界点上的等号也属于反面，漏掉就可能无法覆盖全部情形。
-已知对任意 $\varepsilon>0$，有实数 $a\le\varepsilon$。证明 $a\le0$。
+设 $a$ 为固定实数。若对任意 $\varepsilon>0$ 都有 $a\le\varepsilon$，证明 $a\le0$。
 假定反面 | 假设 $a>0$。此时要找某个正的 $\varepsilon$，使得 $a>\varepsilon$。
 利用选择权 | 取 $\varepsilon=a/2$。由于已假设 $a>0$，它确实在允许范围内。
 对照条件 | 已知给出 $a\le a/2$，这与 $a>0$ 矛盾。所以 $a\le0$。取 $a=0$ 可见不能加强为严格小于。

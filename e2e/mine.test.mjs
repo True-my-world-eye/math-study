@@ -44,9 +44,20 @@ for(const [t,width,topic] of [[1,320,'stokes'],[2,1380,'domain'],[3,845,'margina
   await go('mine')
   await link(p,'修订').click()
   await edit(p,'题干','修改后的题目')
+  await p.evaluate(()=>{
+    window.firstSavedItem=new Promise(resolve=>{
+      const observer=new MutationObserver(()=>{
+        const item=document.querySelector('.personal-row')
+        if(item){observer.disconnect();resolve(item.dataset.id)}
+      })
+      observer.observe(document.body,{childList:true,subtree:true})
+    })
+  })
   await click(p,'保存新版')
   await visible(p.locator('.personal-row'))
+  assert.notEqual(await p.evaluate(()=>window.firstSavedItem),old)
   assert.notEqual(await p.locator('.personal-row').getAttribute('data-id'),old)
+  assert.match(await p.locator('.personal-row .personal-text').innerText(),/修改后的题目/)
   await click(p,'归档 (1)')
   assert.equal(await p.locator('.personal-row').getAttribute('data-id'),old)
   await click(p,'恢复')

@@ -23,7 +23,7 @@ sampling|正态样本方差|\frac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)|正态总�
 sampling|正态样本均值|\frac{\sqrt n(\bar X-\mu)}S\sim t(n-1)|正态总体，$n\ge2$，用样本标准差。
 mom-estimate|矩估计|\frac1n\sum_{i=1}^n X_i^k=E_\theta(X^k)|用样本矩替代总体矩，解未知参数并检查范围。
 mle|似然函数|L(\theta)=\prod_{i=1}^n f(x_i;\theta)|离散型用点概率，连续型用密度。遇参数决定范围时保留约束。
-estimator|均方误差|E(\hat\theta-\theta)^2=D\hat\theta+(E\hat\theta-\theta)^2|后一项是偏差平方，无偏估计只剩方差。
+estimator|均方误差|E[(\hat\theta-\theta)^2]=D\hat\theta+(E\hat\theta-\theta)^2|后一项是偏差平方，无偏估计只剩方差。
 
 @inference|区间估计与假设检验|正态总体 置信区间 双侧检验 单侧检验 两类错误 方差比|下式取独立正态样本，分位点下标均为上侧概率。双侧检验的显著性水平为 α，置信水平为 1−α。
 ci-mean|均值 · 已知方差|\bar X\pm z_{\alpha/2}\frac{\sigma}{\sqrt n}|$z_p$ 为标准正态的上侧 $p$ 分位点。

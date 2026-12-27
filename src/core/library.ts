@@ -1,3 +1,4 @@
+import {principleText} from './principles'
 import {webFiles,website} from './edition'
 import {localReader} from './reader'
 import type {Hold} from './protection'
@@ -33,7 +34,8 @@ export function fold(s:string){
 }
 // Normalize shortcuts before folding punctuation. A search for 2025-1 must not hit 10 to 19.
 export function questionQuery(s:string){
-  return s.trim().normalize('NFKC').replace(/数学([一二三])/g,'数$1').replace(
+  return s.trim().normalize('NFKC').replace(/数学([一二三])/g,'数$1')
+    .replace(/^(?:考研)?(数[一二三])(?:真题)?\s*(?=(?:19|20)\d{2})/,'$1 ').replace(
     /((?:19|20)\d{2})\s*(?:[-‐‑–—_/.:#]|年)?\s*(?:考研)?\s*(数[一二三])?\s*(?:真题)?\s*第?\s*0?(\d{1,2})\s*题?(?=$|\s)/g,
     (_,year,track,no)=>(track?track+' ':'')+year+'年第'+Number(no)+'题')
 }
@@ -41,7 +43,7 @@ export function match(text:string,query:string){
   const normalized=fold(text)
   return query.trim().split(/\s+/).map(fold).every(k=>normalized.includes(k))
 }
-export const topicText=(t:Topic)=>[t.title,t.aliases,chapterName(t.chapter),t.formula,t.intuition,t.guide,t.trap,t.walk?.prompt,t.walk?.hint,...(t.walk?.steps??[]),t.walk?.takeaway].join(' ')
+export const topicText=(t:Topic)=>[t.title,t.aliases,principleText(t.id),chapterName(t.chapter),t.formula,t.intuition,t.guide,t.trap,t.walk?.prompt,t.walk?.hint,...(t.walk?.steps??[]),t.walk?.takeaway].join(' ')
 export const qText=(q:Question)=>[chapterName(q.chapter),...topicIds(q).flatMap(k=>{const tp=topicIndex.get(k);return [tp?.title,tp?.aliases,tp&&chapterName(tp.chapter)]}),q.prompt,q.personal?.source,q.focus?.title,q.paper?.text,q.teaching?.stem?.paragraphs.join(' '),q.teaching?.stem?.options?.join(' '),q.paper?.year,q.id,q.paper?q.paper.year+'年第'+q.paper.no+'题 '+q.paper.year+'年第'+q.paper.label+'题':''].join(' ')
 export type Data={
   track:Track,personal:Question[],chapters:Chapter[],topics:Topic[],topicsMap:Map<string,Topic>,all:Question[],

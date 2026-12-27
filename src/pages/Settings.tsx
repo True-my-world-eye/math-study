@@ -1,5 +1,6 @@
 import {useEffect,useState,useRef,useCallback} from 'react'
 import {Link,useSearchParams} from 'react-router-dom'
+import {hasPrimary} from '../core/primary'
 import {website,withExams} from '../core/edition'
 import {useInstalledUpdate} from '../ui/useInstalledUpdate'
 import {ArrowRight,BookOpen,Check,Database,Download,HardDrive,Import,Monitor,Moon,RefreshCw,Sun,Trash2,X} from 'lucide-react'
@@ -204,7 +205,7 @@ function OfflinePanel(){
     {warning?<p className="amber">{warning}</p>:!info?<Loading/>:<>
       <div className="offline-summary">
         <div><strong className={cx(info.core&&live?'mint':'amber')}>{info.core&&live?'基础应用已可离线启动':import.meta.env.PROD?'等待完成离线安装':'开发模式不启用离线安装'}</strong>
-          <p>{withExams?'讲义、真题、题图与分步解析一同保存。':'讲义、原创题、公式和实验随基础应用保存。'}</p></div>
+          <p>{withExams?'讲义、真题、题图与分步解析一同保存。':'讲义、原创题、公式和实验随基础应用保存。'}{hasPrimary&&'教材原页只在打开时联网读取。离线看原书可选设备上的随身书架。'}</p></div>
         <div className="meta">{info.estimate.usage!==undefined&&'当前站点约占 '+megabytes(info.estimate.usage)}{!website&&<><br/>已保存 {info.saved.length} 组资料</>}</div>
       </div>
       {!website&&<>

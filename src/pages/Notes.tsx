@@ -4,6 +4,8 @@ import {ArrowLeft,Printer} from 'lucide-react'
 import {useRoom} from '../ui/Room'
 import {Loading,Missing,cx} from '../ui/Kit'
 import {MathTex,Rich} from '../ui/Math'
+import {principle} from '../core/principles'
+import {primaryOf,mainBooks,primaryPrint} from '../core/primary'
 import {insightOf} from '../core/insights'
 import {names,subjectName,type Chapter,type Topic,type Track} from '../core/model'
 import {titleOf} from '../core/library'
@@ -13,16 +15,19 @@ const w=210*96/25.4,h=297*96/25.4
 
 function NotePage({tp,c,t,chapterNo,num,zoom,hide}:{tp:Topic,c:Chapter,t:Track,chapterNo:number,num:number,zoom:number,hide:boolean}){
   const extra=insightOf(tp.id)!,walk=tp.walk!
+  const text=principle(tp.id),ref=primaryOf(tp.id)!
   return <div className="pr-wrap" style={{width:w*zoom,height:h*zoom}}>
     <article className="print-page print-ink folio" data-note={tp.id} style={{transform:'scale('+zoom+')'}}>
       <header className="folio-head">
         <b>{names[t]}　/　考点精讲</b>
+        <span className="folio-source">{mainBooks[ref.book].author} 2027 · {ref.kind==='主讲原页'?'正文':ref.kind==='先修原页'?'先修':'相关例题'} {primaryPrint(ref.book,ref.pages[0])} 页</span>
         <span>{subjectName(c.subject,t)}　·　第 {chapterNo} 章　{c.title}</span>
       </header>
       <div className="folio-area">
         <div className="folio-body">
           <h1><span>{digits(chapterNo)}.{digits(num)}</span>{tp.title}</h1>
-          <p><Rich s={tp.intuition}/></p>
+          {text.body.map((s,i)=><p className="folio-definition" key={i}>{i===0&&<b>{text.kind}</b>}<Rich s={s}/></p>)}
+          <p className="folio-purpose"><b>用途</b><Rich s={text.purpose}/></p>
           <div className="folio-key"><MathTex block s={tp.formula}/></div>
           <p><b>思路</b><Rich s={tp.guide}/></p>
           <p className="folio-risk"><b>易错</b><Rich s={tp.trap}/></p>

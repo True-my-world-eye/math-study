@@ -30,6 +30,8 @@ for(const [n,w,last] of [[2,1350,'gram'],[1,320,'test-variance'],[3,768,'mle-bou
   await go('')
   await p.locator('.hub-topic-grid a[href="#/topic/equivalent"]').click()
   await lesson(p,'equivalent')
+  assert.equal(await p.locator('.reader-supplement').getAttribute('open'),null)
+  await p.locator('.reader-supplement summary').first().click()
   await p.locator('.reading-aside a[href*="resources"]').click()
   await visible(p.locator('.reading-related'))
   assert.match(await p.locator('.reading-related').innerText(),/等价无穷小/)

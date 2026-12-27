@@ -67,7 +67,12 @@ describe.runIf(library)('本机书架与各卷单题阅读',()=>{
           expect(topic.scope).toContain(String(track))
           expect(printedPage(book,n),book.id+' '+topic.id).toBeGreaterThan(0)
           const ref=bookLinks(d.books,topic.chapter,topic,track).find(link=>link.b===book)
-          expect(ref?.precise).toBe(true)
+          if(book.id==='zl'&&topic.id==='system-from-solutions'){
+            expect(ref).toMatchObject({n:133,precise:false,related:true})
+          }else{
+            expect(ref?.precise).toBe(true)
+            expect(!!ref?.related).toBe(false)
+          }
           expect(ref?.n).toEqual(n)
           recognized.add(book.id+':'+topic.id)
         }

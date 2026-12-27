@@ -9,6 +9,8 @@ import {names,subjectName} from '../core/model'
 import {practice,practiceState,tagTitle,tagUrl} from '../core/practice'
 import {pointers,printedFor,printMatch,type Pointer} from '../core/printed'
 import {foundationTitles} from '../core/foundations'
+import {hasPrimary} from '../core/primary'
+import {OriginalEntry} from '../ui/OriginalPages'
 import {website} from '../core/edition'
 import '../styles/textbooks.css'
 
@@ -87,7 +89,7 @@ export default function Textbooks(){
   return <>
     <PageHead title="纸书对照" sub={names[t]+' · 对照讲义的正文页，或按题册编号反查站内考点。请配合自己的纸书使用。'}>
       <Link className="btn" to="/resources"><BookOpen/>学习资源</Link>
-      {data.books.length>0?<Link className="btn" to="/books/topics">本机教材配练<ArrowRight/></Link>:website&&<Link className="btn" to="/books">打开随身书架<ArrowRight/></Link>}
+      {data.books.length>0?<Link className="btn" to="/books/topics">本机教材配练<ArrowRight/></Link>:website&&<Link className="btn" to="/books">{hasPrimary?'教材书架':'打开随身书架'}<ArrowRight/></Link>}
     </PageHead>
     <div className="textbook-layout">
       <aside className="surface paper-locator">
@@ -103,12 +105,13 @@ export default function Textbooks(){
         </label>:<Link className="text-link accent" to="/textbooks">返回全部题号<ArrowRight/></Link>}
         {topic&&topicLabel?<div className="textbook-read">
           <Link className="text-link accent" to={tagUrl(topic)}>{topicLabel}<ChevronRight/></Link>
+          {tp&&(hasPrimary||data.books.length>0)&&<OriginalEntry key={tp.id} id={tp.id}/>}
           {help&&<div className="related-page">
             <p><strong>先修阅读</strong>　未找到本节的直接对应页。下方页码对应 <Link to={tagUrl(help.topic)}>{tagTitle(help.topic)}</Link>。</p>
             <p>{help.why}</p>
           </div>}
           {pages.map(row=><div className="textbook-volume" key={row.title}>
-            <div><span>{row.edition} 年版</span><b>{row.title}</b></div>
+            <div><span>{row.edition} 年版{topic==='system-from-solutions'?' · 相关例题，非本节直接讲解':''}</span><b>{row.title}</b></div>
             <strong>{row.n} <small>页</small></strong>
           </div>)}
           {!pages.length&&<p className="meta">预备课请按上方链接查看站内讲解，题号区可查找配套练习。</p>}

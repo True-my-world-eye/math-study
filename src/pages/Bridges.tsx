@@ -10,7 +10,7 @@ import {names,origin} from '../core/model'
 import {useReviewLimits} from '../ui/CompareLink'
 import {useRoom} from '../ui/Room'
 import {Crumbs,Empty,Memo,Missing,PageHead,SearchBox,Star,cx} from '../ui/Kit'
-import {MathTex,Rich} from '../ui/Math'
+import {TopicMath,Rich} from '../ui/Math'
 import {Decision} from '../ui/Classroom'
 import {Viewer} from '../ui/explain/model'
 import {bridgeScene} from '../ui/explain/bridges'
@@ -101,7 +101,7 @@ function Page({r}:{r:Bridge}){
         <p className="intuition"><Rich s={r.intro}/></p>
         <h2>第一步怎么想</h2>
         <p><Rich s={r.guide}/></p>
-        <div className="formula-in-lesson"><MathTex s={r.formula} block/></div>
+        <div className="formula-in-lesson"><TopicMath s={r.formula}/></div>
         <div className="concept">{r.body.map((s,i)=><p key={i}><Rich s={s}/></p>)}</div>
         <Viewer example={bridgeScene(id)}/>
         <p className="bridge-trap"><b>留意</b><Rich s={r.trap}/></p>

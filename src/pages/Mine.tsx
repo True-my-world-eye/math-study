@@ -1,5 +1,5 @@
 import {useEffect,useMemo,useRef,useState} from 'react'
-import {Link,useNavigate,useSearchParams} from 'react-router-dom'
+import {Link,Navigate,useLocation,useSearchParams} from 'react-router-dom'
 import {Archive,ArchiveRestore,ArrowLeft,ArrowRight,Check,ChevronRight,Download,FilePenLine,FilePlus2,Import,PenLine,Plus,Save,SlidersHorizontal} from 'lucide-react'
 import {useRoom} from '../ui/Room'
 import {Add,Ask,Crumbs,Dialog,Empty,Loading,PageHead,SearchBox,Section,Segments,Star} from '../ui/Kit'
@@ -27,10 +27,10 @@ function loadDraft(key:string,initial:Writing){
   }catch{/* Session recovery is optional. */}
   return initial
 }
-function Editor({id,topic,original}:{id?:string,topic:string,original?:Authored}){
+type AfterSave=(qid:string,study:boolean)=>void
+function Editor({id,topic,original,onSaved}:{id?:string,topic:string,original?:Authored,onSaved:AfterSave}){
   const {data,t,report,message}=useRoom()
   const key='room:writing:'+t+':'+(id??'new')
-  const nav=useNavigate()
   const [v,set]=useState(()=>loadDraft(key,newWriting(topic,original)))
   const [busy,lock]=useState(false),[error,fail]=useState(''),[clear,ask]=useState(false)
   const [recovered,remember]=useState(false)
@@ -59,7 +59,7 @@ function Editor({id,topic,original}:{id?:string,topic:string,original?:Authored}
       const saved=await keepQuestion(db,t,ready.entry,id)
       remove()
       message(saved===id?'内容没有变化':id?'已保存新版，旧版保留在归档中':'已加入我的题目')
-      nav(study?'/question/'+saved:'/mine',{replace:true})
+      onSaved(saved,study)
     }catch(e){saving.current=false;lock(false);report(e)}
   }
   return <>
@@ -245,15 +245,24 @@ function Collection(){
 export default function Mine(){
   const {data,t,note,loaded}=useRoom()
   const [params]=useSearchParams()
+  const {key}=useLocation()
+  // The write transaction can finish before Dexie publishes the new list.
+  // Don't briefly show the archived original or an unavailable question.
+  const [saved,setSaved]=useState<{key:string,track:number,qid:string,study:boolean}>()
+  const onSaved:AfterSave=(qid,study)=>setSaved({key,track:t,qid,study})
   if(!loaded)return <Loading/>
+  if(saved?.key===key&&saved.track===t){
+    if(!data.byId.has(saved.qid))return <><Loading label="已保存，正在读取题目"/><Link className="btn" to="/mine" replace>返回我的题目</Link></>
+    return <Navigate replace to={saved.study?'/question/'+saved.qid:'/mine'}/>
+  }
   const id=params.get('edit')??undefined
   if(id){
     const hold=data.holds.get(id)
     if(hold)return <StudyHold hold={hold}/>
     const personal=note('question',id)?.personal
     if(!personal||personal.archived)return <Empty title="这道题未收录或已归档"><Link className="btn" to="/mine">我的题目</Link></Empty>
-    return <Editor key={id} id={id} topic={personal.entry.topic} original={personal.entry}/>
+    return <Editor key={id} onSaved={onSaved} id={id} topic={personal.entry.topic} original={personal.entry}/>
   }
   const topic=data.topicsMap.get(params.get('topic')??'')??data.topics[0]
-  return params.has('new')?<Editor key={'new-'+t} topic={topic.id}/>:<Collection key={t}/>
+  return params.has('new')?<Editor key={'new-'+t} onSaved={onSaved} topic={topic.id}/>:<Collection key={t}/>
 }

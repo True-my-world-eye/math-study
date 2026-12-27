@@ -34,7 +34,7 @@ export function readBookTopics(topics:Topic[]){
   const related=JSON.parse(readFileSync('content/reading/related-pages.json','utf8')) as Record<string,{topic:string,why:string}>
   // A syllabus mention alone is not a reading section. Keep the three
   // unmatched applications separate and identify the exact supporting skill.
-  assert.equal(covered.size,253,'讲义直接定位的考点范围有变，请重新核对')
+  assert.equal(covered.size,253,'讲义及相关例题的定位范围有变，请重新核对')
   for(const id of ids)if(!covered.has(id)){
     const item=related[id]
     assert(item&&covered.has(item.topic)&&item.why.length>20,id+' 需提供明确的先修阅读')

@@ -197,6 +197,17 @@ function App(){
     </Suspense>
   </Layout></RoomProvider></HashRouter>
 }
+// Directly typed hash links have no router key. Give each new custom builder
+// its own anonymous history entry, so Back restores the right in-memory draw.
+// Do not put the selected questions or keywords in history or the URL.
+function markCustomEntry(){
+  if(!/^#\/custom(?:[/?]|$)/.test(location.hash)||history.state?.key)return
+  const key='mix-'+crypto.getRandomValues(new Uint32Array(2)).join('-')
+  history.replaceState({...history.state,key},'')
+}
+markCustomEntry()
+window.addEventListener('popstate',markCustomEntry,true)
+if(import.meta.hot)import.meta.hot.dispose(()=>window.removeEventListener('popstate',markCustomEntry,true))
 const previous=import.meta.hot?.data.root as ReturnType<typeof createRoot>|undefined
 const reactRoot=previous??createRoot(document.querySelector('#root')!)
 if(import.meta.hot)import.meta.hot.data.root=reactRoot

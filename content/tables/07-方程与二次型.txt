@@ -6,7 +6,7 @@ equivalent-group|两组向量等价|r(A)=r(B)=r(A,B)|$A,B$ 行数相同。仅前
 system-rank|无解|r(A)<r(A,b)|消元出现左端全零、右端非零的行。
 system-rank|唯一解|r(A)=r(A,b)=n|相容且无自由未知量。
 system-rank|无穷多解|r(A)=r(A,b)<n|自由未知量有 $n-r(A)$ 个。
-null-basis|基础解系个数|\dim N(A)=n-r(A)|对齐次方程 $Ax=0$，每个自由变量对应一个方向。
+null-basis|一组基础解系中向量的个数|\dim N(A)=n-r(A)|对齐次方程 $Ax=0$，每个自由变量对应一个方向。
 particular-system|非齐次通解|x=x_0+\sum_{i=1}^{n-r(A)}c_i\xi_i|$Ax_0=b$，$\xi_i$ 是齐次方程的基础解系。
 system-from-solutions|解之差|Ax_1=Ax_2=b\ \Rightarrow\ A(x_1-x_2)=0|两个非齐次解相减得齐次解。
 cramer|克拉默法则|x_i=\frac{\det A_i}{\det A}|$A$ 是可逆方阵，$A_i$ 用 $b$ 替换第 $i$ 列。

@@ -8,7 +8,7 @@ import {Ask,Crumbs,cx,Dialog,Empty,Loading,Missing,PageHead,ReadingSize,Star} fr
 import {Rich} from '../ui/Math'
 import {calendarLabel,checkLabel,checkLanes,checkRows,checked,checkTabs,eligible,forgetChecks,laneName,orderedChecks,probeFor,type CheckRow} from '../core/checks'
 import {figureUrl} from '../core/figures'
-import {classroomLink,checksUrl,quizLink} from '../core/classroom'
+import {readingAt,classroomLink,checksUrl,quizLink} from '../core/classroom'
 import {useStudyDate} from '../ui/study-date'
 import {type CheckLane} from '../core/history'
 import {chapterName} from '../core/chapters'
@@ -30,38 +30,46 @@ function validRound(r:Round|undefined,t:Track,rows:Map<string,CheckRow>){
 }
 function RecordDialog({row,close}:{row:CheckRow,close:()=>void}){
   const {t,message,report}=useRoom()
-  const {topic,progress:p,reading}=row
+  const {topic,log,reading}=row
+  const groups=log?[log,...log.archive??[]]:[]
   const [confirm,ask]=useState(false)
   const erase=async()=>{
     try{
-      await forgetChecks(db,t,topic.id,{stamp:reading.stamp,days:p.days})
+      if(!log)return
+      await forgetChecks(db,t,topic.id,log)
       message('已清除「'+topic.title+'」的概念首答')
       close()
     }catch(e){close();report(e)}
   }
   if(confirm)return <Ask title="清除这组概念首答" danger close={()=>ask(false)} confirm="清除首答" yes={()=>void erase()}>
-    <p>清除{names[t]}「{topic.title}」两道概念题的首答和复习日期。保留本考点的笔记、收藏、公式自测、错题和试卷记录。</p>
+    <p>清除{names[t]}「{topic.title}」两道概念题的首答和复习日期，包括旧版题目记录。保留本考点的笔记、收藏、公式自测、错题和试卷记录。</p>
   </Ask>
   return <Dialog title={topic.title} close={close} cls="checks-log">
     <div className="modal-copy">
       <p className="sub">每题每天只记第一次选择或先看解析，最多保留最近 60 个学习日。展开可查看当时选了什么。</p>
-      {p.days.map(d=><div key={d.day} className="checks-day">
+      {groups.map(group=>{
+        const old=group.stamp!==reading.stamp,source=readingAt(topic.id,group.stamp)
+        return <section key={group.stamp}>
+          {old&&<p className="sub">旧版题目 · 不计入当前复习{source?'':'。已无对应题面，仅保留日期。'}</p>}
+          {group.days.map(d=><div key={d.day} className="checks-day">
         <h3>{d.day}</h3>
         {checkLanes.map(lane=>{
           const value=d[lane]
-          if(value===undefined)return null
-          const probe=probeFor(reading,lane)
+          if(value===undefined||!source)return null
+          const probe=probeFor(source,lane)
           const choice=probe.choices[value]
-          const result=checked(reading,lane,value)
+          const result=checked(source,lane,value)
           return <details key={lane}>
             <summary><span>{laneName[lane]}题</span><span className={result==='ok'?'mint':'amber'}>{outcomeLabel[result]} <ChevronRight/></span></summary>
             <div><p><Rich s={probe.ask}/></p>
               {choice&&<><p className="meta">当时选择　<Rich s={choice.text}/></p><p><Rich s={choice.why}/></p></>}
-              <Link to={quizLink(topic.id,lane==='variant')} className="text-link accent">回到本题与讲义 <ArrowUpRight/></Link>
+              <Link to={quizLink(topic.id,lane==='variant')} className="text-link accent">{old?'打开新版题目':'回到本题与讲义'} <ArrowUpRight/></Link>
             </div>
           </details>
         })}
-      </div>)}
+          </div>)}
+        </section>
+      })}
     </div>
     <div className="modal-foot"><button className="text-link red" onClick={()=>ask(true)}><Trash2/>清除这组首答</button>
       <span className="push"/><button className="btn" onClick={close}>关闭记录</button></div>
@@ -161,7 +169,7 @@ function Entry({row,open,log}:{row:CheckRow,open:(lane:CheckLane)=>void,log:()=>
       <p className="sub"><Rich s={reading.title}/></p>
     </div>
     <div className="actions checks-buttons">
-      {p.latest&&<button className="text-link" onClick={log}><History/>记录</button>}
+      {row.log&&<button className="text-link" onClick={log}><History/>记录</button>}
       {checkLanes.map(lane=><button className={cx('btn small',lane===p.suggest&&'suggest')} key={lane} onClick={()=>open(lane)}>
         {p.tried?.[lane]!==undefined&&<Check aria-label="今日已试"/>}{laneName[lane]}题</button>)}
     </div>

@@ -86,15 +86,28 @@ def targets_in_footer(p,a,b):
     return out
 
 def formula_rows(p,sheet):
-    found=[]
-    for s in sorted(spans(blocks(p)),key=lambda x:x['bbox'][1]):
-        x,y,_,bottom=s['bbox']
-        if 40<x<42 and 121<y<790:
-            found.append((s['text'],(y+bottom)/2))
-    assert len(found)==len(sheet['rows']), (sheet['title'],found)
-    for (part,center),row in zip(found,sheet['rows']):
-        assert clean(row['label']).startswith(clean(part)), (row['label'],part)
-        yield fitz.Rect(36,center-16,127,center+16),row
+    # The printed label may span lines or switch fonts mid-line. Consume
+    # complete labels in reading order and verify the whole column, not a prefix.
+    parts=[s for s in spans(blocks(p)) if 38<s['bbox'][0]<126
+           and 121<s['bbox'][1]<790 and clean(s['text'])]
+    i=0
+    bottom=0
+    for row in sheet['rows']:
+        label=clean(row['label'])
+        first=i
+        actual=''
+        while len(actual)<len(label) and i<len(parts):
+            actual+=clean(parts[i]['text'])
+            i+=1
+        assert actual==label and i>first, (sheet['title'],label,actual)
+        top=min(s['bbox'][1] for s in parts[first:i])
+        end=max(s['bbox'][3] for s in parts[first:i])
+        center=(top+end)/2
+        half=max(16,(end-top)/2+3)
+        assert center-half>bottom, (sheet['title'],label,'overlap')
+        bottom=center+half
+        yield fitz.Rect(36,center-half,127,bottom),row
+    assert i==len(parts), (sheet['title'],'unmatched label')
 
 def part_questions(root,info):
     lookup=collections.defaultdict(list)

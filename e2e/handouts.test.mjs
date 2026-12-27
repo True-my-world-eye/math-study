@@ -67,7 +67,9 @@ for(const [n,width,ids] of [[1,1366,['c12','l05','p08']],[2,320,['c01','l06']],[
       const bad=await p.locator('.folio').evaluateAll(rows=>rows.flatMap(p=>{
         const b=p.querySelector('.folio-body'),last=b.lastElementChild.getBoundingClientRect()
         const low=p.querySelector('.folio-foot').getBoundingClientRect().top
-        return b.scrollWidth>b.clientWidth+1||last.bottom>low||!b.querySelector('.folio-example')||!b.querySelector('.folio-ask')?[p.dataset.note]:[]
+        return p.querySelector('.folio-head').scrollHeight>p.querySelector('.folio-head').clientHeight+1||
+          b.querySelectorAll('.folio-definition').length<2||!b.querySelector('.folio-purpose')||!p.querySelector('.folio-source')||
+          b.scrollWidth>b.clientWidth+1||last.bottom>low||!b.querySelector('.folio-example')||!b.querySelector('.folio-ask')?[p.dataset.note]:[]
       }))
       assert.deepEqual(bad,[])
       const pdf=await p.pdf({preferCSSPageSize:true,printBackground:true})

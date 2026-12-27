@@ -2,10 +2,11 @@ import {useState,useEffect,useRef} from 'react'
 import {Link} from 'react-router-dom'
 import {BookOpen,Lightbulb,RotateCcw,Check} from 'lucide-react'
 import {useRoom} from './Room'
-import {MathTex,Rich} from './Math'
+import {TopicMath} from './Math'
 import {gaps} from '../core/history'
 import {rateFormula,ratingKey} from '../core/formula-rating'
 import type {Topic} from '../core/model'
+import {FormulaConditions} from './FormulaConditions'
 import {db} from '../core/store'
 
 export function FormulaFace({v,expected,next,lock}:{v:Topic,expected:string,next?:(ok:boolean)=>void,lock?:(value:boolean)=>void}){
@@ -37,8 +38,8 @@ export function FormulaFace({v,expected,next,lock}:{v:Topic,expected:string,next
   return <>
       <div className="flash-face"><Lightbulb/><h2>{v.title}</h2><p className="sub">写出核心公式，说明适用条件。</p></div>
       {!revealed?<div className="flash-btns"><button className="btn primary large" onClick={e=>{e.currentTarget.blur();show(true)}}>显示公式</button></div>:<>
-        <div className="formula-print"><MathTex block s={v.formula}/></div>
-        <div className="formula-condition"><p><Rich s={v.guide}/></p><p className="amber"><Rich s={v.trap}/></p></div>
+        <div className="formula-print"><TopicMath s={v.formula}/></div>
+        <FormulaConditions topic={v} selfTest/>
         {done?<div className="flash-btns" role="status">{next?
           <button className="btn" onClick={()=>next(!!n?.level)}>本张已更新，继续下一张</button>:
           <p className="mint">评价已保存</p>}</div>:

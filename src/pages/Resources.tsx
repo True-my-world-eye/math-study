@@ -8,6 +8,8 @@ import {courseRefs,openingOf,providers,readingsFor,resourcesLink} from '../core/
 import {match,titleOf} from '../core/library'
 import {subjectName,names} from '../core/model'
 import {bookLinks,pageUrl} from '../core/books'
+import {hasPrimary} from '../core/primary'
+import {OriginalEntry} from '../ui/OriginalPages'
 import {website} from '../core/edition'
 import {catalogLink} from '../core/course'
 
@@ -34,7 +36,7 @@ export default function Resources(){
   return <>
     <PageHead title="学习资源" sub={names[t]+' · '+chapters.length+' 章导读，按考点推荐中文课程和英文小节。站内内容可独立学习，外部课程需联网，部分视频需登录或等候开课。'}>
       <Link className="btn" to="/study"><BookOpen/>知识库</Link>
-      {(website||data.books.length>0)&&<Link className="btn" to="/books"><LibraryBig/>{website&&!data.books.length?'随身书架':'教材书架'}</Link>}
+      {(website||data.books.length>0)&&<Link className="btn" to="/books"><LibraryBig/>{website&&!data.books.length?hasPrimary?'教材原页':'随身书架':'教材书架'}</Link>}
       <Link className="btn" to={focused?'/textbooks?topic='+focused.id:'/textbooks'}><LibraryBig/>纸书对照</Link>
       <Link className="btn" to="/sources">资料来源</Link>
     </PageHead>
@@ -78,13 +80,14 @@ export default function Resources(){
         {focused&&<div className="reading-related surface">
           <div className="between wrap"><b>正在查阅 · {focused.title}</b>
             <Link className="text-link accent" to={'/topic/'+focused.id}>回到讲义<ArrowRight/></Link></div>
+          <OriginalEntry key={focused.id} id={focused.id}/>
           <TopicReference row={sections[0]}/>
         </div>}
         <ChapterReading chapter={c.id} expanded={!focused}/>
         {books.length>0&&<section className="surface reading-shelf">
           <h3>对照教材{focused&&' · '+focused.title}</h3>
-          {books.map(({b,n,title,precise})=><Link key={b.id+'-'+n} to={pageUrl(b.id,n)}>{title}
-            <span>{precise?'对应页':'章首'} · PDF {n}<ChevronRight/></span></Link>)}
+          {books.map(({b,n,title,precise,related})=><Link key={b.id+'-'+n} to={pageUrl(b.id,n)}>{title}
+            <span>{related?'相关例题':precise?'对应页':'章首'} · PDF {n}<ChevronRight/></span></Link>)}
         </section>}
         <section className="surface reading-sources">
           <h3>中文课程</h3>

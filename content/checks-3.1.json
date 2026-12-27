@@ -1,0 +1,876 @@
+{
+  "power-limit": {
+    "stamp": "d52315e0d67b32dc",
+    "ask": "$\\lim_{n\\to\\infty}(1-2/n)^{3n}$ 是多少？",
+    "choices": [
+      {
+        "text": "$-6$",
+        "why": "这是取对数之后的极限。原来的正数幂不可能趋于负数。",
+        "correct": false
+      },
+      {
+        "text": "$1$",
+        "why": "直接把底数替成一会忽略指数增大的作用，必须同时考察两者。",
+        "correct": false,
+        "back": "limit-rules"
+      },
+      {
+        "text": "$e^{-6}$",
+        "why": "充分大的 $n$ 使底数为正。对数主部为 $3n(-2/n)=-6$，再取指数。",
+        "correct": true
+      }
+    ],
+    "alternate": {
+      "ask": "当 $x\\to0^+$ 时，$x^x$ 属于 $0^0$ 型。极限是多少？",
+      "choices": [
+        {
+          "text": "不存在，因为 $0^0$ 没有统一代数值",
+          "why": "求极限只用 $x>0$ 的值，取对数后可判断二者的变化速度。",
+          "correct": false,
+          "back": "limit-sides"
+        },
+        {
+          "text": "$1$",
+          "why": "取对数得 $x\\ln x$。令 $t=1/x$ 后为 $-\\ln t/t\\to0$，故原极限为 $e^0$。",
+          "correct": true
+        },
+        {
+          "text": "$0$",
+          "why": "底数趋零时，指数也在缩小。固定正指数时的结论无法直接使用。",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "derivative": {
+    "stamp": "6655aab466a0fb2e",
+    "ask": "若 $f'(a)=3$，则 $\\lim_{h\\to0}[f(a-2h)-f(a)]/h$ 等于多少？",
+    "choices": [
+      {
+        "text": "$3$",
+        "why": "输入增量是 $-2h$，原式没有直接除以这个量。",
+        "correct": false,
+        "back": "compose"
+      },
+      {
+        "text": "$-3/2$",
+        "why": "原分母是 $h$，将差商提出后应乘 $(-2h)/h$，不要把这个比值倒过来。",
+        "correct": false
+      },
+      {
+        "text": "$-6$",
+        "why": "乘除以 $-2h$，剩下真实差商乘 $-2$。从反方向靠近并不会改变双侧导数。",
+        "correct": true
+      }
+    ],
+    "alternate": {
+      "ask": "若 $\\lim_{h\\to0}[f(h)-f(-h)]/(2h)=0$，对 $f'(0)$ 能作何判断？",
+      "choices": [
+        {
+          "text": "一定存在且等于零",
+          "why": "对称差商抵消了偶函数部分。导数定义还须比较每一侧与 $f(0)$。",
+          "correct": false,
+          "back": "differentiable"
+        },
+        {
+          "text": "不一定存在",
+          "why": "取 $f(x)=|x|$。对称差商恒为零，原点左右斜率却分别为负一和一。",
+          "correct": true
+        },
+        {
+          "text": "一定不存在",
+          "why": "常数函数也满足给定极限，且处处可导。",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "inverse-derivative": {
+    "stamp": "c7ea82ae591dea95",
+    "ask": "已知 $f(x)=x^3+x$。反函数在 $2$ 处的导数是多少？",
+    "choices": [
+      {
+        "text": "$1/4$",
+        "why": "由 $f(1)=2$ 找到原输入一，且 $f'(1)=4$，故所求为四分之一。",
+        "correct": true
+      },
+      {
+        "text": "$4$",
+        "why": "这是原曲线在对应点的斜率。交换坐标后应取倒数。",
+        "correct": false,
+        "back": "chain"
+      },
+      {
+        "text": "$1/13$",
+        "why": "这是 $1/f'(2)$。二在反函数里是输入，在原函数里却是输出。",
+        "correct": false,
+        "back": "compose"
+      }
+    ],
+    "alternate": {
+      "ask": "令 $g$ 为 $f(x)=x^3$ 在实轴上的反函数。$g$ 在零点有有限导数吗？",
+      "choices": [
+        {
+          "text": "反函数本身不存在",
+          "why": "立方函数严格递增，能唯一找回原输入。存在反函数与反函数有有限导数是两件事。",
+          "correct": false,
+          "back": "compose"
+        },
+        {
+          "text": "有，等于零",
+          "why": "原函数的导数是零。反函数求导公式需要分母非零，须回到差商。",
+          "correct": false,
+          "back": "derivative"
+        },
+        {
+          "text": "没有，切线竖直",
+          "why": "差商 $h^{1/3}/h=|h|^{-2/3}$，两侧都趋于正无穷。图像是把原来的水平切线关于 $y=x$ 反射。",
+          "correct": true
+        }
+      ]
+    }
+  },
+  "implicit": {
+    "stamp": "64fa13d5031a0458",
+    "ask": "曲线 $x^2+xy+y^2=3$ 在点 $(1,1)$ 处的切线斜率是多少？",
+    "choices": [
+      {
+        "text": "$1$",
+        "why": "移项后右边带负号。也可用曲线关于 $y=x$ 对称来核查此处的切向。",
+        "correct": false,
+        "back": "tangent"
+      },
+      {
+        "text": "$0$",
+        "why": "常数三的导数为零，这表示左边所有项的变化相互抵消，并不表示 $y'=0$。",
+        "correct": false,
+        "back": "derivative-rules"
+      },
+      {
+        "text": "$-1$",
+        "why": "将 $x=y=1$ 代入求导后的等式，得到 $3+3y'=0$。",
+        "correct": true
+      }
+    ],
+    "alternate": {
+      "ask": "圆 $x^2+y^2=1$ 在 $(1,0)$ 处的切线怎样写？",
+      "choices": [
+        {
+          "text": "$x=1$",
+          "why": "隐式求导会得到 $2x+2yy'=0$，这里不能除以 $y$。改把 $x$ 看成 $y$ 的函数，$dx/dy=0$，切线竖直。",
+          "correct": true
+        },
+        {
+          "text": "不存在切线",
+          "why": "斜率不能写成有限数也可以有竖直切线。试着把横纵坐标交换处理。",
+          "correct": false
+        },
+        {
+          "text": "$y=0$",
+          "why": "这是经过圆心与该点的半径所在直线。圆的切线应垂直于半径。",
+          "correct": false,
+          "back": "tangent"
+        }
+      ]
+    }
+  },
+  "log-diff": {
+    "stamp": "04c9bf6038e759b3",
+    "ask": "若 $y=(1+x)^x$ 且 $x>-1$，则 $y'(0)$ 等于多少？",
+    "choices": [
+      {
+        "text": "$1$",
+        "why": "把 $x^x$ 的导数结构直接搬来会漏掉分母 $1+x$。这里 $x/(1+x)$ 在零处为零。",
+        "correct": false,
+        "back": "chain"
+      },
+      {
+        "text": "不存在，因为出现 $0^0$",
+        "why": "底数是 $1+x$，在零点取一，表达式为 $1^0$，有良好定义。",
+        "correct": false,
+        "back": "power-limit"
+      },
+      {
+        "text": "$0$",
+        "why": "对数导数为 $\\ln(1+x)+x/(1+x)$，在零处两项都为零，再乘 $y(0)=1$。",
+        "correct": true
+      }
+    ],
+    "alternate": {
+      "ask": "设 $x>0$，$y=x^{1/x}$。它在何处从递增转为递减？",
+      "choices": [
+        {
+          "text": "$x=1$",
+          "why": "此处为零的是 $\\ln x$，商求导后分子还包含常数一。",
+          "correct": false,
+          "back": "derivative-rules"
+        },
+        {
+          "text": "一直递增",
+          "why": "底数增大时指数在减小。需要把底数和指数的变化同时计入。",
+          "correct": false
+        },
+        {
+          "text": "$x=e$",
+          "why": "由 $\\ln y=\\ln x/x$ 得 $y'/y=(1-\\ln x)/x^2$。$y$ 为正，分子在 $e$ 处由正变负。",
+          "correct": true
+        }
+      ]
+    }
+  },
+  "higher": {
+    "stamp": "53b90dc074ad47d3",
+    "ask": "对 $xe^x$ 求第 $n$ 阶导数，$n\\ge1$。结果是什么？",
+    "choices": [
+      {
+        "text": "$xe^x$",
+        "why": "这只保留了所有求导都落在指数函数上的一种情况。",
+        "correct": false,
+        "back": "derivative-rules"
+      },
+      {
+        "text": "$(x+1)^ne^x$",
+        "why": "每次求导会对已有系数函数继续求导，不能把一阶结果当成固定的乘法倍率。",
+        "correct": false,
+        "back": "derivative-rules"
+      },
+      {
+        "text": "$(x+n)e^x$",
+        "why": "有零次或一次求导落在 $x$ 上，分别贡献 $xe^x$ 和 $ne^x$。两次及以上都消失。",
+        "correct": true
+      }
+    ],
+    "alternate": {
+      "ask": "设 $g$ 足够光滑，求 $(x^2g(x))^{(5)}$ 在零点的值。",
+      "choices": [
+        {
+          "text": "$2g^{(5)}(0)$",
+          "why": "把两次微分用于 $x^2$ 后，留给 $g$ 的只有三次，且有多种选法。",
+          "correct": false
+        },
+        {
+          "text": "$10g^{(3)}(0)$",
+          "why": "选出两次的方式有十种，还要乘 $x^2$ 的二阶导数二。",
+          "correct": false
+        },
+        {
+          "text": "$20g^{(3)}(0)$",
+          "why": "唯一不消失的情形是把五次微分中的两次给 $x^2$。系数为 $\\binom52\\cdot2=20$。",
+          "correct": true
+        }
+      ]
+    }
+  },
+  "integral-equation": {
+    "stamp": "1954380d924129b9",
+    "ask": "若连续函数满足 $f(x)=x+\\int_0^1 f(t)\\,dt$，应怎样判断？",
+    "choices": [
+      {
+        "text": "无解",
+        "why": "设积分为 $C$，回代得 $C=1/2+C$，出现矛盾，任何常数都不可能满足。",
+        "correct": true
+      },
+      {
+        "text": "取 $f(x)=x$ 即可",
+        "why": "代回后积分为 $1/2$，右边并不等于 $x$。",
+        "correct": false,
+        "back": "newton"
+      },
+      {
+        "text": "有无穷多解 $f(x)=x+C$",
+        "why": "对原式求导只能得出必要条件。每个常数仍要通过原积分的检验。",
+        "correct": false
+      }
+    ],
+    "alternate": {
+      "ask": "若连续函数 $f$ 满足 $f(x)=x+\\int_0^1 t f(t)\\,dt$，则 $f(0)$ 等于多少？",
+      "choices": [
+        {
+          "text": "$2/3$",
+          "why": "记积分为 $C$，则 $f(t)=t+C$。代回得 $C=1/3+C/2$，且 $f(0)=C$。",
+          "correct": true
+        },
+        {
+          "text": "$1/3$",
+          "why": "代回积分后还包括 $\\int_0^1 Ct\\,dt$。只把 $t$ 部分代入会漏掉未知常数。",
+          "correct": false
+        },
+        {
+          "text": "$0$",
+          "why": "令 $x=0$ 后，定积分的上下限仍为零和一，与外部自变量无关。",
+          "correct": false,
+          "back": "variable-limit"
+        }
+      ]
+    }
+  },
+  "surface-area": {
+    "stamp": "3f7c6978e5ec2a59",
+    "ask": "直线段 $y=x,\\ 0\\le x\\le1$ 绕 $x$ 轴旋转，所得侧面积是多少？",
+    "choices": [
+      {
+        "text": "$\\pi$",
+        "why": "只积分 $2\\pi x\\,dx$ 漏掉了斜线长度与水平长度的比 $\\sqrt2$。",
+        "correct": false,
+        "back": "arc"
+      },
+      {
+        "text": "$\\sqrt2\\pi$",
+        "why": "有 $ds=\\sqrt2\\,dx$，所以 $\\int_0^1 2\\pi x\\sqrt2\\,dx=\\sqrt2\\pi$。也可用圆锥侧面积公式复核。",
+        "correct": true
+      },
+      {
+        "text": "$\\pi/3$",
+        "why": "这是锥体的体积。侧面积应当用周长乘斜长微元。",
+        "correct": false,
+        "back": "volume"
+      }
+    ],
+    "alternate": {
+      "ask": "线段 $y=2x$，$0\\le x\\le1$，绕 $y$ 轴转一周。只算侧面积，结果是多少？",
+      "choices": [
+        {
+          "text": "$\\pi$",
+          "why": "忽略了斜线的弧长因子。这里的母线长大于横向投影长度。",
+          "correct": false,
+          "back": "arc"
+        },
+        {
+          "text": "$2\\pi\\sqrt5$",
+          "why": "绕纵轴时垂直距离是 $x$。若用 $2x$ 当半径，就改成了绕横轴旋转。",
+          "correct": false
+        },
+        {
+          "text": "$\\pi\\sqrt5$",
+          "why": "圆周长为 $2\\pi x$，弧微分是 $\\sqrt5\\,dx$。也可用圆锥底半径一、母线长 $\\sqrt5$ 验算。",
+          "correct": true
+        }
+      ]
+    }
+  },
+  "centroid": {
+    "stamp": "3e606f2d0e6c2e9f",
+    "ask": "在 $0\\le x\\le1$ 上有一根线密度为 $2x$ 的细杆，质心横坐标是多少？",
+    "choices": [
+      {
+        "text": "$2/3$",
+        "why": "总质量为 $\\int_0^1 2x\\,dx=1$，对原点的质量矩为 $\\int_0^1 2x^2\\,dx=2/3$，两者相除即可。",
+        "correct": true
+      },
+      {
+        "text": "$1/2$",
+        "why": "这是几何中点。右侧的线密度更大，质心应当向右移动。",
+        "correct": false,
+        "back": "mean-integral"
+      },
+      {
+        "text": "$1$",
+        "why": "这是总质量的数值，不能把它直接当作位置。杆上不只有最右端有质量。",
+        "correct": false
+      }
+    ],
+    "alternate": {
+      "ask": "一根 $[0,2]$ 上的细杆线密度为 $\\lambda(x)=x(2-x)$。不计算积分，质心横坐标是多少？",
+      "choices": [
+        {
+          "text": "无法确定，因为杆不均匀",
+          "why": "密度不恒定仍可以对称。考察 $(x-1)\\lambda(x)$ 关于中点的奇偶性。",
+          "correct": false,
+          "back": "symmetry"
+        },
+        {
+          "text": "$2/3$",
+          "why": "这更像密度从左端线性减小到零的情形。实际密度在两端都为零。",
+          "correct": false,
+          "back": "parity"
+        },
+        {
+          "text": "$1$",
+          "why": "有 $\\lambda(1+h)=\\lambda(1-h)$。相同距离处的质量成对相等，关于中点的力矩相消。",
+          "correct": true
+        }
+      ]
+    }
+  },
+  "mixed": {
+    "stamp": "b05ef29ad07fbfb0",
+    "ask": "设 $z=e^{xy}$，则 $z_{xy}(0,0)$ 等于多少？",
+    "choices": [
+      {
+        "text": "$0$",
+        "why": "若先把 $y=0$ 代入一阶偏导，就看不到它随 $y$ 变化的速度了。",
+        "correct": false,
+        "back": "partial"
+      },
+      {
+        "text": "$2$",
+        "why": "乘积求导确实产生两项，但含 $xy$ 的那一项在原点为零。",
+        "correct": false,
+        "back": "derivative-rules"
+      },
+      {
+        "text": "$1$",
+        "why": "由 $z_x=ye^{xy}$ 得 $z_{xy}=(1+xy)e^{xy}$。先完成两次求导，再代入原点。",
+        "correct": true
+      }
+    ],
+    "alternate": {
+      "ask": "设 $f(x,y)=x^2y+\\sin(xy)$。先对 $x$ 再对 $y$ 求偏导，在 $(1,0)$ 处结果是多少？",
+      "choices": [
+        {
+          "text": "$3$",
+          "why": "先得 $2xy+y\\cos(xy)$。再对 $y$ 求导为 $2x+\\cos(xy)-xy\\sin(xy)$，代入得到三。",
+          "correct": true
+        },
+        {
+          "text": "$0$",
+          "why": "若在第一次求导之后就固定 $y=0$，会丢掉沿 $y$ 方向移动时的信息。",
+          "correct": false,
+          "back": "partial"
+        },
+        {
+          "text": "$2$",
+          "why": "乘积 $y\\cos(xy)$ 求导时，外面的 $y$ 也贡献一项 $\\cos(xy)$。",
+          "correct": false,
+          "back": "derivative-rules"
+        }
+      ]
+    }
+  },
+  "power-sum": {
+    "stamp": "6c53c79e4a052ac0",
+    "ask": "当 $|x|<1$ 时，$\\sum_{n=1}^{\\infty}nx^n$ 等于什么？",
+    "choices": [
+      {
+        "text": "$-\\ln(1-x)$",
+        "why": "这是系数为 $1/n$ 的级数之和。比较 $x^2$ 项，题目需要的是 $2$。",
+        "correct": false,
+        "back": "maclaurin"
+      },
+      {
+        "text": "$1/(1-x)^2$",
+        "why": "原级数在 $x=0$ 为零，这个候选式却为一，说明幂次没有恢复。",
+        "correct": false,
+        "back": "geometric"
+      },
+      {
+        "text": "$x/(1-x)^2$",
+        "why": "对几何级数求导得到的是 $nx^{n-1}$ 的和，最后还要补上因子 $x$。",
+        "correct": true
+      }
+    ],
+    "alternate": {
+      "ask": "若 $0<|x|<1$，求 $\\sum_{n=0}^\\infty x^n/(n+1)$ 的和。",
+      "choices": [
+        {
+          "text": "$-\\ln(1-x)/x$",
+          "why": "对 $\\sum t^n=1/(1-t)$ 从零到 $x$ 积分，得到的是带 $x^{n+1}$ 的级数，再除以 $x$。",
+          "correct": true
+        },
+        {
+          "text": "$-\\ln(1-x)$",
+          "why": "取 $x\\to0$ 检查。题中第一项恒为一，候选表达式却趋零，少了除以 $x$ 的一步。",
+          "correct": false,
+          "back": "maclaurin"
+        },
+        {
+          "text": "$1/(1-x)^2$",
+          "why": "这个式子对应系数 $n+1$，要得到系数的倒数应考虑逐项积分。",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "det-sign": {
+    "stamp": "69857619947d1024",
+    "ask": "四阶行列式中，$a_{13}a_{21}a_{34}a_{42}$ 前的符号是什么？",
+    "choices": [
+      {
+        "text": "正号",
+        "why": "列号 $3,1,4,2$ 中要把 $3$ 与后面的 $1,2$ 都比较，还要计入 $4$ 与 $2$。",
+        "correct": false
+      },
+      {
+        "text": "不会有这一项",
+        "why": "行号和列号分别恰好用完一次，因而它确实是合法的展开项。",
+        "correct": false
+      },
+      {
+        "text": "负号",
+        "why": "三对逆序是 $(3,1),(3,2),(4,2)$。逆序数为奇数。",
+        "correct": true
+      }
+    ],
+    "alternate": {
+      "ask": "在四阶行列式展开中，$a_{31}a_{23}a_{14}a_{42}$ 的符号是什么？",
+      "choices": [
+        {
+          "text": "正号",
+          "why": "原书写顺序里列号是 $1,3,4,2$，但行号也没有排好。只数这组列号会漏掉行排列的符号。",
+          "correct": false
+        },
+        {
+          "text": "这一项不会出现",
+          "why": "每行每列都恰好出现一次。乘法次序可以交换，交换因子本身不带来负号。",
+          "correct": false
+        },
+        {
+          "text": "负号",
+          "why": "按行号排好后，列序列为 $4,3,1,2$。四贡献三个逆序，三贡献两个，共五个，符号为负。",
+          "correct": true
+        }
+      ]
+    }
+  },
+  "mat-multiply": {
+    "stamp": "5e8ce60038d980b4",
+    "ask": "若 $A$ 为 $2\\times3$，$B$ 为 $3\\times4$，哪一个表达式等于 $(AB)^T$？",
+    "choices": [
+      {
+        "text": "$B^TA^T$",
+        "why": "它的尺寸为 $4\\times2$。把原乘积第 $i$ 行第 $j$ 列的求和式转成第 $j$ 行第 $i$ 列，因子正好倒序。",
+        "correct": true
+      },
+      {
+        "text": "$A^TB^T$",
+        "why": "这两个矩阵是 $3\\times2$ 和 $4\\times3$，内侧维数甚至不相等。",
+        "correct": false
+      },
+      {
+        "text": "$BA$",
+        "why": "原乘积可以相乘，交换后的 $3\\times4$ 和 $2\\times3$ 却无法按这个顺序相乘。",
+        "correct": false
+      }
+    ],
+    "alternate": {
+      "ask": "若 $A$ 是 $2\\times3$ 矩阵，$B$ 是 $3\\times2$ 矩阵，为什么总有 $\\operatorname{tr}(AB)=\\operatorname{tr}(BA)$？",
+      "choices": [
+        {
+          "text": "因为 $BA$ 总是 $AB$ 的转置",
+          "why": "转置的顺序是 $B^TA^T$。原题只交换了乘法顺序。",
+          "correct": false
+        },
+        {
+          "text": "两个迹都是 $\\sum_{i=1}^2\\sum_{j=1}^3 a_{ij}b_{ji}$",
+          "why": "把对角元按行乘列展开。交换求和顺序后，得到另一乘积的对角元之和。",
+          "correct": true
+        },
+        {
+          "text": "因为两个乘积矩阵相等",
+          "why": "$AB$ 是二阶，$BA$ 是三阶，连尺寸都不相同。",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "inverse": {
+    "stamp": "ca71783f058683e6",
+    "ask": "若 $A,B$ 均为同阶可逆矩阵，$(AB)^{-1}$ 等于什么？",
+    "choices": [
+      {
+        "text": "$(A+B)^{-1}$",
+        "why": "逆变换要依次撤销乘积里的两次操作。矩阵和甚至可能不可逆，例如 $B=-A$。",
+        "correct": false,
+        "back": "mat-multiply"
+      },
+      {
+        "text": "$A^{-1}B^{-1}$",
+        "why": "它与 $AB$ 相乘时，中间的 $B$ 和 $A^{-1}$ 一般无法交换。",
+        "correct": false,
+        "back": "mat-multiply"
+      },
+      {
+        "text": "$B^{-1}A^{-1}$",
+        "why": "有 $ABB^{-1}A^{-1}=I$，从另一侧验算也成立。",
+        "correct": true
+      }
+    ],
+    "alternate": {
+      "ask": "若 $A,B$ 可逆且 $AXB=C$，应怎样解出 $X$？",
+      "choices": [
+        {
+          "text": "$A^{-1}CB^{-1}$",
+          "why": "在等号左侧同乘 $A^{-1}$，右侧同乘 $B^{-1}$，让逆矩阵紧挨着要消去的因子。",
+          "correct": true
+        },
+        {
+          "text": "$B^{-1}CA^{-1}$",
+          "why": "最左边是 $A$，消去它的左乘矩阵应为 $A^{-1}$。可以把候选式代回原式检验。",
+          "correct": false
+        },
+        {
+          "text": "$(AB)^{-1}C$",
+          "why": "这相当于先把 $B$ 越过 $X$ 搬到左边。题目未给出可交换条件。",
+          "correct": false,
+          "back": "mat-multiply"
+        }
+      ]
+    }
+  },
+  "schmidt": {
+    "stamp": "f175a8bb81c3cee1",
+    "ask": "取 $a_1=(1,1)^T$，$a_2=(1,0)^T$。只做投影相减，暂不单位化，第二支得到什么？",
+    "choices": [
+      {
+        "text": "$(1/\\sqrt2,-1/\\sqrt2)^T$",
+        "why": "方向正确，但这是再做单位化后的结果。题目要求停在相减这一步。",
+        "correct": false,
+        "back": "orthogonal"
+      },
+      {
+        "text": "$(1/2,-1/2)^T$",
+        "why": "投影系数为 $1/2$。相减后内积为零，并且没有改变两支向量张成的平面。",
+        "correct": true
+      },
+      {
+        "text": "$(0,-1)^T$",
+        "why": "直接减第一支等于默认投影系数为一。所得向量与第一支内积为负一。",
+        "correct": false,
+        "back": "inner-product"
+      }
+    ],
+    "alternate": {
+      "ask": "施密特法中，若 $a_1,a_2$ 线性无关且 $a_3=2a_1-a_2$，将 $a_3$ 对前两条正交方向的投影都减去后得到什么？",
+      "choices": [
+        {
+          "text": "剩下 $-a_2$",
+          "why": "只去除一个方向的贡献还不够，题目要求减掉整个二维子空间的投影。",
+          "correct": false,
+          "back": "inner-product"
+        },
+        {
+          "text": "零向量，跳过此列",
+          "why": "前两条正交方向张成原来的平面。第三支完全落在这个平面内，垂直残差为零，无法单位化。",
+          "correct": true
+        },
+        {
+          "text": "得到与前两支垂直的一个单位向量",
+          "why": "必须先有非零残差才能除以模长。这里第三支没有提供新方向。",
+          "correct": false,
+          "back": "max-independent"
+        }
+      ]
+    }
+  },
+  "orthogonal": {
+    "stamp": "56138fe7f5bb77fd",
+    "ask": "若实方阵 $A$ 各列相互正交，每列长度为 $2$，则哪一项成立？",
+    "choices": [
+      {
+        "text": "$A^TA=2I$",
+        "why": "对角线元素是列向量与自身的内积，等于长度平方。",
+        "correct": false,
+        "back": "inner-product"
+      },
+      {
+        "text": "$A$ 已是正交矩阵",
+        "why": "还要求每列是单位向量，否则变换会伸缩长度。",
+        "correct": false,
+        "back": "inner-product"
+      },
+      {
+        "text": "$A^{-1}=A^T/4$",
+        "why": "由 $A^TA=4I$ 可直接验证。若要变成正交矩阵，取 $A/2$。",
+        "correct": true
+      }
+    ],
+    "alternate": {
+      "ask": "若正交矩阵 $Q$ 满足 $\\det Q=-1$，向量 $x$ 经过变换后有何性质？",
+      "choices": [
+        {
+          "text": "长度变为原来的负值",
+          "why": "几何长度非负。行列式的符号记录取向，长度看内积。",
+          "correct": false,
+          "back": "inner-product"
+        },
+        {
+          "text": "一定有 $Qx=-x$ 对所有 $x$ 成立",
+          "why": "例如 $\\operatorname{diag}(-1,1)$ 固定第二个坐标，仍满足正交和行列式条件。",
+          "correct": false
+        },
+        {
+          "text": "长度保持，定向反转",
+          "why": "由 $(Qx)^TQx=x^Tx$ 得保长。行列式的负号说明一组基的定向发生反转。",
+          "correct": true
+        }
+      ]
+    }
+  },
+  "eigen": {
+    "stamp": "ede2b0a2d6d33e45",
+    "ask": "已知 $A(1,2)^T=0$。关于特征值和特征向量，哪一个判断成立？",
+    "choices": [
+      {
+        "text": "零是特征值，$(1,2)^T$ 是对应的特征向量",
+        "why": "这是 $Av=0v$ 的非零解，说明变换把一个完整方向压到了原点。",
+        "correct": true
+      },
+      {
+        "text": "$A$ 一定是零矩阵",
+        "why": "只知道一个非零方向被消掉。矩阵在其他方向仍能有非零作用。",
+        "correct": false,
+        "back": "null-basis"
+      },
+      {
+        "text": "零向量是特征向量",
+        "why": "若允许零向量，任意数都能满足 $A0=\\lambda 0$，就失去了区分变换的意义。",
+        "correct": false
+      }
+    ],
+    "alternate": {
+      "ask": "若 $Au=2u,Av=3v$，且 $u,v$ 都非零，$u+v$ 也会是 $A$ 的特征向量吗？",
+      "choices": [
+        {
+          "text": "会，特征值为 $5/2$",
+          "why": "即使两支向量长度相同，沿它们的放大倍数仍不同，取平均不能保持原方向。",
+          "correct": false
+        },
+        {
+          "text": "不会",
+          "why": "不同特征值的特征向量线性无关。若 $2u+3v=\\lambda(u+v)$，比较系数会同时要求 $\\lambda=2$ 和 $\\lambda=3$。",
+          "correct": true
+        },
+        {
+          "text": "会，特征值为五",
+          "why": "矩阵对和的作用是 $2u+3v$，一般不能把两个系数加起来再乘整个和。",
+          "correct": false,
+          "back": "independent"
+        }
+      ]
+    }
+  },
+  "similarity": {
+    "stamp": "30513668d5f99a20",
+    "ask": "把二阶单位矩阵 $I$ 与 $B=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$ 比较，能否判定相似？",
+    "choices": [
+      {
+        "text": "相似，因为特征值都是两个一",
+        "why": "两个特征多项式确实一样，但 $\\lambda=1$ 时的特征空间维数不同。",
+        "correct": false,
+        "back": "diagonalize"
+      },
+      {
+        "text": "相似，因为都是满秩",
+        "why": "同型同秩保证矩阵等价。相似还要求左右两边的变换矩阵互为逆。",
+        "correct": false,
+        "back": "rank"
+      },
+      {
+        "text": "不相似，因为 $B-I$ 与 $I-I$ 的秩不同",
+        "why": "前者秩一，后者秩零。也可以直接用 $P^{-1}IP=I$。",
+        "correct": true
+      }
+    ],
+    "alternate": {
+      "ask": "若 $B=P^{-1}AP$ 且 $Au=\\lambda u$，$u\\ne0$，怎样把这支特征向量送到 $B$ 的坐标下？",
+      "choices": [
+        {
+          "text": "$Pu$",
+          "why": "若相似关系写成 $B=PAP^{-1}$ 才直接这样变换。先检查哪两个相邻因子能抵消。",
+          "correct": false,
+          "back": "inverse"
+        },
+        {
+          "text": "$P^{-1}u$",
+          "why": "由 $BP^{-1}=P^{-1}A$，左边作用到 $u$ 上即得 $B(P^{-1}u)=\\lambda P^{-1}u$。可逆性保证结果向量非零。",
+          "correct": true
+        },
+        {
+          "text": "直接沿用 $u$",
+          "why": "相似矩阵的特征值相同，但同一特征方向在两套坐标下可有不同分量。",
+          "correct": false,
+          "back": "eigen"
+        }
+      ]
+    }
+  },
+  "complete-square": {
+    "stamp": "23ce9360d8df9e96",
+    "ask": "对 $x^2+4xy+3y^2$，哪一个配方正确？",
+    "choices": [
+      {
+        "text": "$(x+2y)^2+y^2$",
+        "why": "这样得到的是 $5y^2$。先比较配方前后 $y^2$ 的系数。",
+        "correct": false,
+        "back": "quadratic-matrix"
+      },
+      {
+        "text": "$(x+4y)^2-13y^2$",
+        "why": "平方项虽然补齐，交叉项却变成 $8xy$。",
+        "correct": false,
+        "back": "quadratic-matrix"
+      },
+      {
+        "text": "$(x+2y)^2-y^2$",
+        "why": "括号展开贡献了 $4y^2$，减掉一份才回到 $3y^2$，从中还能读出一正一负。",
+        "correct": true
+      }
+    ],
+    "alternate": {
+      "ask": "若二次型为 $2xy$，想用平方差消去交叉项。令 $u=x+y,v=x-y$，结果是什么？",
+      "choices": [
+        {
+          "text": "$(u^2-v^2)/2$",
+          "why": "展开两平方之差得到 $4xy$，再除以二。这个换元可逆，因此保留一个正平方和一个负平方。",
+          "correct": true
+        },
+        {
+          "text": "$(u^2+v^2)/2$",
+          "why": "加法会消掉交叉项，留下 $x^2+y^2$。原式在 $xy<0$ 时为负。",
+          "correct": false,
+          "back": "congruence"
+        },
+        {
+          "text": "$u^2-v^2$",
+          "why": "代入 $x=y=1$ 检查，右边会得到四，是原值的两倍。",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "extreme-dist": {
+    "stamp": "2fe3049261366d11",
+    "ask": "三个元件寿命独立，单件活过时刻 $t$ 的概率为 $0.8$。第一件失效的时刻不晚于 $t$ 的概率是什么？",
+    "choices": [
+      {
+        "text": "$0.8^3$",
+        "why": "这是三件仍全部正常的概率，正好是所求的补事件。",
+        "correct": false,
+        "back": "independent-event"
+      },
+      {
+        "text": "$1-0.8^3$",
+        "why": "第一件失效发生在 $t$ 以前或恰在 $t$，等价于至少一件已失效。",
+        "correct": true
+      },
+      {
+        "text": "$0.2^3$",
+        "why": "这是三件都已失效，即最后一件也不晚于该时刻失效的概率。",
+        "correct": false,
+        "back": "event"
+      }
+    ],
+    "alternate": {
+      "ask": "若 $X,Y$ 独立，分布函数分别为 $F,G$，求 $\\max(X,Y)$ 的分布函数在 $z$ 处的值。",
+      "choices": [
+        {
+          "text": "$F(z)G(z)$",
+          "why": "最大值不超过 $z$ 要求两个变量同时不超过它。把两个事件相交，再利用独立性。",
+          "correct": true
+        },
+        {
+          "text": "$[1-F(z)][1-G(z)]$",
+          "why": "这是两者都严格大于给定阈值的概率。",
+          "correct": false,
+          "back": "independent-event"
+        },
+        {
+          "text": "$1-[1-F(z)][1-G(z)]$",
+          "why": "这个表达式排除了两者同时大于 $z$，对应至少一个不超过 $z$，即最小值的分布函数。",
+          "correct": false,
+          "back": "event"
+        }
+      ]
+    }
+  }
+}

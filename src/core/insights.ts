@@ -3,6 +3,7 @@ import type { Insight,Topic } from './model'
 import {readingOf,classroomLink,quizLink} from './classroom'
 import {probeText} from './teaching'
 import {match,topicText} from './library'
+import {directTerms,readingHit} from './term-search'
 
 const details:Record<string,Insight>=compiled
 export const insightOf=(id:string):Insight|undefined=>details[id]
@@ -10,6 +11,8 @@ export const insightText=(x:Insight)=>[x.title,...x.body,x.question,x.answer].jo
 export const insightLink=(id:string)=>'/topic/'+id+'?section=why'
 export function readingPath(t:Topic,query:string){
   const ordinary='/topic/'+t.id
+  const direct=directTerms(query).find(v=>v.topic.id===t.id)
+  if(direct)return readingHit(direct)
   if(!query||match(topicText(t),query))return ordinary
   const reading=readingOf(t.id)
   const head=t.title+' '+t.aliases+' '

@@ -4,7 +4,7 @@ import {methodsFor,methodText} from './methods'
 import {readingOf,classroomLink,quizLink} from './classroom'
 import {probeText} from './teaching'
 import {insightOf,insightText,insightLink} from './insights'
-import {sheetsFor,sheetLink,rowCaption} from './reference'
+import {sheetsFor,sheetLink,rowCaption,formulaTargets} from './reference'
 import {itemName,itemInfo,itemUrl,setLink,setTitle} from './workbook'
 import {exerciseUrl,drillInfo,drillUrl,getIndex} from './drill'
 import {practice,tagTitle} from './practice'
@@ -13,14 +13,17 @@ import {inLabs} from '../labs/catalog'
 import {activePersonal,fold,questionQuery,titleOf,topicText,qText,type Data} from './library'
 import {chapterName} from './chapters'
 import {courseRefs,openingOf,providers,readingsFor,resourcesLink} from './readings'
-import {type Track,examTitle,origin,kinds,subjectName,type TextRow,type Book} from './model'
+import {type Track,type Subject,examTitle,origin,kinds,subjectName,type TextRow,type Book} from './model'
 import {printBookmark} from './volumes'
+import {hasPrimary,primaryOf,primaryPrint,mainBooks,readingRoute,pageQuery,resolvePage,primaryKeywords,type PrimaryReading} from './primary'
 import {bookToc,pageTitle,pageUrl,shortBook,pageParts} from './books'
+import {directTerms,readingHit,subjectFor,subjectTerms,termDetail} from './term-search'
+import {principleText} from './principles'
 import type {Note} from './history'
 
 export const groups=['全部','考点','公式','真题','练习','实验','教材','笔记'] as const
 export type Group=typeof groups[number]
-export type Result={title:string,detail:string,group:Group,path:string,key:string,heading:string,rank:number}
+export type Result={title:string,detail:string,group:Group,path:string,key:string,heading:string,rank:number,original?:PrimaryReading,topicKey?:string,subject?:Subject}
 function entry(group:Group,path:string,title:string,detail:string,extra='',rank=0):Result{
   return {group,path,title,detail,heading:fold(title),key:fold([title,detail,extra].join(' ')),rank}
 }
@@ -50,6 +53,13 @@ const top=[
 export const shortcuts=top.map(([path,title,detail])=>entry('全部',path,title,detail))
 export function indexContent(data:Data,notes:Note[]=[]){
   const list:Result[]=[...shortcuts]
+  for(const subject of data.subjects){
+    const name=subjectName(subject,data.track)
+    const label=subjectTerms[subject].join(' ')
+    const count=data.topics.filter(t=>t.chapter.startsWith(subject)).length
+    list.push({...entry('考点','/study?subject='+subject,name+' · 章节目录',count+' 个考点',label,3),subject})
+    list.push({...entry('公式','/formulas?subject='+subject,name+' · 公式手册',count+' 条公式',label,2),subject})
+  }
   for(const r of bridgeList)list.push(entry('考点',foundationUrl(r.id),r.title,r.category+' · 预备知识',bridgeText(r),2))
   for(const c of data.chapters){
     list.push(entry('考点','/chapter/'+c.id,c.title,subjectName(c.subject,data.track)+' · 章节目录',c.goal,3))
@@ -60,7 +70,15 @@ export function indexContent(data:Data,notes:Note[]=[]){
       providers[r.provider]+' · 延伸阅读',r.prompt))
   }
   for(const tp of data.topics){
-    list.push(entry('考点','/topic/'+tp.id,tp.title,chapterName(tp.chapter),topicText(tp),4))
+    list.push({...entry('考点','/topic/'+tp.id,tp.title,chapterName(tp.chapter),topicText(tp),4),topicKey:tp.id})
+    const original=primaryOf(tp.id)
+    if(original&&(hasPrimary||data.books.some(b=>b.id===original.book))){
+      const b=mainBooks[original.book]
+      const nums=original.pages.map(n=>primaryPrint(original.book,n))
+      list.push({...entry('教材',readingRoute(tp.id),tp.title+' · '+original.kind,
+        b.author+' · '+b.title+' · 正文 '+nums.join('、')+' 页',
+        tp.aliases+' '+primaryKeywords(original),2),original})
+    }
     list.push(entry('练习','/study/corrections?topic='+tp.id,tp.title+' · 找错训练','找出推导里第一处错误',tp.title+' 改错 纠错'))
     const reading=readingOf(tp.id)
     if(reading){
@@ -72,7 +90,7 @@ export function indexContent(data:Data,notes:Note[]=[]){
     }
     const x=insightOf(tp.id)
     if(x)list.push(entry('考点',insightLink(tp.id),x.title,tp.title+' · 推导与追问',tp.aliases+' '+insightText(x),1))
-    list.push(entry('公式','/formula/'+tp.id,tp.title,chapterName(tp.chapter),tp.aliases+' '+tp.formula,2))
+    list.push({...entry('公式','/formula/'+tp.id,tp.title,chapterName(tp.chapter),[tp.aliases,tp.formula,principleText(tp.id)].join(' '),2),topicKey:tp.id})
   }
   list.push(entry('公式','/tables','公式速查表','按用途对照条件 · 打印 · 遮挡默写','公式表 公式大全',4))
   for(const s of sheetsFor(data.track)){
@@ -162,9 +180,46 @@ export function lookup(rows:Result[],input:string,group:Group){
     .replace(/1000\s*(?:题)?\s*(?:[-—/#:]|第)?\s*0*(\d{1,2})\s*题?$/,'1000第$1题')
   const f=fold(query),words=query.split(/\s+/).map(fold).filter(Boolean)
   if(!words.length&&group==='全部')return shortcuts
-  const ordered=rows.filter(r=>(group==='全部'||r.group===group)&&words.every(k=>r.key.includes(k)))
-    .map(r=>[r,r.rank+(r.heading===f?20:r.heading.startsWith(f)?12:r.heading.includes(f)?8:words.every(k=>r.heading.includes(k))?6:0)] as const)
-    .sort((a,b)=>b[1]-a[1])
+  const subject=subjectFor(input)
+  const page=pageQuery(input)
+  const formulas=new Map(formulaTargets(input).map(({path,row,sheet},i)=>[path,{rank:96-i,row,sheet}]))
+  const terms=new Map(directTerms(input).map(h=>[h.topic.id,h]))
+  const otherWords=page.page===undefined?[]:page.text.split(/\s+/).map(fold).filter(Boolean)
+  const ordered:[Result,number][]=[]
+  const accepts=(s:string)=>words.length===1?s.includes(words[0]):words.every(k=>s.includes(k))
+  for(const r of rows){
+    if(group!=='全部'&&r.group!==group)continue
+    if(subject&&['全部','考点','公式'].includes(r.group)){
+      if(r.subject===subject)ordered.push([r,80+r.rank])
+      continue
+    }
+    const target=r.group==='公式'?formulas.get(r.path):undefined
+    if(target){
+      const {row,rank,sheet}=target
+      ordered.push([row?{...r,title:sheet.title+' · '+r.title,detail:'$'+row.formula+'$'}:r,rank])
+      continue
+    }
+    const hit=r.topicKey?terms.get(r.topicKey):undefined
+    if(hit){
+      const extra=termDetail(hit.intent)
+      const item=r.group==='考点'&&extra?{...r,path:readingHit(hit),detail:hit.cue??(r.detail+' · '+extra)}:r
+      ordered.push([item,r.rank+hit.weight])
+      continue
+    }
+    if(r.original&&page.page!==undefined){
+      const row=r.original,n=resolvePage(row,page)
+      if(!n||!otherWords.every(k=>r.key.includes(k)))continue
+      const b=mainBooks[row.book]
+      const detail=b.author+' · '+b.title+' · 正文 '+primaryPrint(row.book,n)+' 页 · PDF '+n
+      const path=n===row.pages[0]?r.path:readingRoute(row.topic,false,n)
+      ordered.push([{...r,path,detail},r.rank+16])
+      continue
+    }
+    if(!accepts(r.key))continue
+    const score=r.heading===f?20:r.heading.startsWith(f)?12:r.heading.includes(f)?8:accepts(r.heading)?6:0
+    ordered.push([r,r.rank+score])
+  }
+  ordered.sort((a,b)=>b[1]-a[1])
   const paths=new Set<string>()
   return ordered.flatMap(([r])=>{
     const id=r.group+(r.group==='考点'?r.path.split('?section=')[0]:r.path)

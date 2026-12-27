@@ -1,9 +1,9 @@
 import {useState,useEffect} from 'react'
-import {Link,useParams} from 'react-router-dom'
+import {Link,useParams,useLocation} from 'react-router-dom'
 import {ArrowRight,ArrowUpRight,BookOpen,ChevronDown,ChevronRight,Lightbulb,Play,CheckCircle2} from 'lucide-react'
 import {useRoom} from '../ui/Room'
 import {cx,Crumbs,Empty,Missing,PageHead,SearchBox,Star,Segments,Memo} from '../ui/Kit'
-import {MathTex,Rich} from '../ui/Math'
+import {TopicMath} from '../ui/Math'
 import {useSubjectFilter,Subjects,ChapterSelect,Pager} from '../ui/Filters'
 import {tablesOf,sheetLink} from '../core/reference'
 import {CopyFormula} from './Lesson'
@@ -12,27 +12,29 @@ import {scopeName,type Topic,names} from '../core/model'
 import {topicText,match} from '../core/library'
 import {showDate} from '../core/history'
 import {shuffle} from '../core/run'
+import {directTerms,subjectFor,outsideCourse} from '../core/term-search'
+import {CourseHint,MatchingFormulas} from '../ui/CourseHint'
+import {FormulaConditions} from '../ui/FormulaConditions'
 import {FormulaFace} from '../ui/FormulaFace'
 import {ratingKey} from '../core/formula-rating'
 function Formula({v,single=false}:{v:Topic,single?:boolean}){
   const [open,toggle]=useState(false)
   const {note}=useRoom(),n=note('formula',v.id)
   const to='/formula/'+v.id
+  const {state}=useLocation()
   return <div className={cx('surface formula-card',single&&'full')}>
     <div className="between">
-      <Link to={to} className="formula-card-title">
+      <Link to={to} state={state} className="formula-card-title">
         <span className="meta">{chapterName(v.chapter)}</span><h3>{v.title}{!single&&<ArrowUpRight/>}</h3>
       </Link>
       <div className="row"><CopyFormula topic={v}/><Star kind="formula" id={v.id}/></div>
     </div>
-    <div className="formula-print"><MathTex block s={v.formula}/></div>
-    {(open||single)&&<div className="formula-condition">
-      <p><Rich s={v.guide}/></p><p className="amber"><Rich s={v.trap}/></p>
-    </div>}
+    <div className="formula-print"><TopicMath s={v.formula}/></div>
+    {(open||single)&&<FormulaConditions topic={v}/>}
     <div className="between formula-actions">
       {single?<Link className="text-link" to={'/practice?topic='+v.id}>练习此考点<ArrowRight/></Link>:<button className="text-link" aria-expanded={open} onClick={()=>toggle(p=>!p)}>{open?'收起':'用法与易错点'}<ChevronDown className={cx(open&&'flip')}/></button>}
       {n?.due&&<span className="meta">{n.due>Date.now()?showDate(n.due)+' 复习':'待复习'}</span>}
-      <Link className="text-link accent" to={'/topic/'+v.id}>查看讲义<ChevronRight/></Link>
+      <Link className="text-link accent" state={state} to={'/topic/'+v.id+'?section=concept'}>查看讲义<ChevronRight/></Link>
     </div>
   </div>
 }
@@ -59,9 +61,10 @@ export function Formulas(){
   const [mode,change]=useState<Filter>('all')
   const [s,set]=useState('')
   const [at,jump]=useState(1)
+  const exact=directTerms(s),subject=subjectFor(s),other=outsideCourse(s,t,'公式')
   const topics=f.topics.filter(tp=>{
     const m=note('formula',tp.id)
-    return (mode==='all'||(mode==='star'?m?.star:m?.due&&m.due<=Date.now()))&&match(topicText(tp),s)
+    return (mode==='all'||(mode==='star'?m?.star:m?.due&&m.due<=Date.now()))&&(subject?tp.chapter.startsWith(subject):exact.length?exact.some(v=>v.topic.id===tp.id):match(topicText(tp),s))
   })
   const size=16,page=Math.max(1,Math.min(at,Math.ceil(topics.length/size)))
   const scope=f.chapter?'?chapter='+f.chapter:f.subject?'?subject='+f.subject:''
@@ -76,8 +79,10 @@ export function Formulas(){
       <ChapterSelect f={f}/><Segments options={modes} value={mode} onChange={change} label="公式分类"/>
       <span className="push"/><span className="meta">共 {topics.length} 条</span>
     </div>
+    {other&&<CourseHint item={other} related={topics.length>0}/>}
+    <MatchingFormulas text={s} topics={topics}/>
     {topics.length?<div className="grid cols2 formula-grid">{topics.slice((page-1)*size,page*size).map(tp=><Formula key={tp.id} v={tp}/>)}</div>:
-    <Empty title={mode==='due'?'当前范围没有到期卡片':mode==='star'?'当前范围没有收藏的公式':'没有匹配的公式'}><button className="btn" onClick={()=>{f.setSubject('');set('');change('all')}}>查看全部公式</button></Empty>}
+    !other&&<Empty title={mode==='due'?'当前范围没有到期卡片':mode==='star'?'当前范围没有收藏的公式':'没有匹配的公式'}><button className="btn" onClick={()=>{f.setSubject('');set('');change('all')}}>查看全部公式</button></Empty>}
     <Pager page={page} total={topics.length} size={size} onPage={n=>{jump(n);window.scrollTo(0,0)}}/>
   </>
 }

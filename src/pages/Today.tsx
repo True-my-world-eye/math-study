@@ -17,7 +17,8 @@ import {useRoom} from '../ui/Room'
 import {useDaily} from '../ui/Daily'
 import {CheckView,Concept,outcomeLabel} from '../ui/Classroom'
 import {Loading,Memo,Missing,ReadingSize,Star} from '../ui/Kit'
-import {Rich} from '../ui/Math'
+import {Rich,TopicMath} from '../ui/Math'
+import {PrincipleSection} from '../ui/Principle'
 import {Example,InsightPanel} from './Lesson'
 
 function Reminders({target}:{target:StudyTarget}){
@@ -53,7 +54,7 @@ function Resources({data,id,limits}:{data:Data,id:string,limits:Limits}){
     <Link to={'/study/corrections?topic='+id}>找出第一处错误<ChevronRight/></Link>
     {annual&&<Link to={atlasLink(id)}>真题研读<ChevronRight/></Link>}
     {cards.length>0&&<Link to={topicPractice(id)}>教材配练 · {cards.length} 题<ChevronRight/></Link>}
-    {books.map(v=><Link to={pageUrl(v.b.id,v.n)} key={v.b.id}><span>{v.b.id==='wu27'?'武忠祥基础篇':v.title}<small>{v.precise?'小节':'章首'} · PDF {v.n}</small></span><ChevronRight/></Link>)}
+    {books.map(v=><Link to={pageUrl(v.b.id,v.n)} key={v.b.id}><span>{v.b.id==='wu27'?'武忠祥基础篇':v.title}<small>{v.related?'相关例题':v.precise?'小节':'章首'} · PDF {v.n}</small></span><ChevronRight/></Link>)}
   </nav>
 }
 
@@ -187,6 +188,7 @@ function LessonScreen({view,limits,target}:{view:DailyView,limits:Limits,target:
             <button onClick={()=>step(1)} className="btn primary">看图解和例题<ArrowRight/></button>
           </div>
         </div>:stage===1?<article className="lesson-paper day-lecture">
+          <PrincipleSection id={id}><div className="formula-in-lesson"><TopicMath s={topic.formula}/></div></PrincipleSection>
           <Concept id={id} chapter={topic.chapter}/>
           <InsightPanel id={id} full={false}/>
           {topic.walk&&<Example id={id} walk={topic.walk} openAll={false}/>}

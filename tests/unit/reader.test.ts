@@ -4,6 +4,7 @@ import {dataFor,topicIndex} from '../../src/core/library'
 import {type Question,type Book,tracks,inTrack} from '../../src/core/model'
 import {inLabs,labs} from '../../src/labs/catalog'
 import {lookup,indexContent,rememberOpening,recentRows} from '../../src/core/search'
+import {outsideCourse,termKey,directTerms} from '../../src/core/term-search'
 import {getIndex,exerciseUrl,itemLocation} from '../../src/core/drill'
 import {bookLinks,pageParts,pageKey,sectionPair,bookToc} from '../../src/core/books'
 const personal=existsSync('.local/site/books/catalog.json')&&existsSync('.local/site/papers/2.json')
@@ -26,6 +27,90 @@ describe('finding lessons and tools',()=>{
     expect(lookup(rows,'行列式','实验').some(x=>x.path==='/lab/matrix')).toBe(true)
     expect(lookup(rows,'抵消','考点').some(x=>x.path==='/topic/equivalent')).toBe(true)
   })
+  it('查常见写法、公式和意图时先找对应原理或指定小节',()=>{
+    const rows=indexContent(dataFor(2,[],[],[]))
+    const hits:Record<string,string[]>={
+      equivalent:['等价无穷小替换','无穷小等价替换','等价无穷小代换'],
+      'equivalent?section=concept':['等价无穷小代换条件','等价无穷小的适用条件'],
+      'equivalent?section=pitfall':['等价无穷小的反例'],
+      'equivalent?section=example':['无穷小等价替换例题'],
+      'hospital?section=concept':['洛必达条件','洛必达使用范围'],
+      newton:['牛顿莱布尼茨','牛顿–莱布尼茨公式'],
+      'trig-limit':['sinx/x','sin(x)/x','x→0 sinx/x',String.raw`\lim_{x\to0}\frac{\sin x}{x}`],
+      'power-limit':['(1+1/n)^n'],'lagrange-mult':['拉格朗日乘数法','拉格朗日乘子'],
+      eigen:['特征值和特征向量'],'limit-rules':['极限的四则运算'],'taylor-limit':['麦克劳林公式'],
+      differentiable:['连续和可导的关系'],'join-diff':['分段函数求导'],improper:['反常积分敛散性'],
+      'total?section=concept':['全微分存在条件'],congruence:['惯性定律'],'multi-domain':['二元函数的连续性'],
+      'small-order':['无穷大','无穷大量'],separate:['微分方程的阶','常微分方程的基本概念'],
+      'mat-multiply':['矩阵线性运算','矩阵的转置','Aᵀ'],differential:['一阶微分形式不变性'],curvature:['曲率圆']
+    }
+    for(const [id,words] of Object.entries(hits))for(const q of words){
+      expect(lookup(rows,q,'全部')[0]?.path,q).toBe('/topic/'+id)
+      expect(lookup(rows,q,'公式')[0]?.path,q).toBe('/formula/'+id.split('?')[0])
+    }
+    for(const [q,s] of [['线代','l'],['高数','c'],['微积分','c']]){
+      expect(lookup(rows,q,'全部')[0]?.path).toBe('/study?subject='+s)
+      expect(lookup(rows,q,'公式')[0]?.path).toBe('/formulas?subject='+s)
+    }
+    expect(termKey('(1-1/n)^n')).not.toBe(termKey('(1+1/n)^n'))
+    expect(lookup(rows,'特征值条件分布','考点')).toHaveLength(0)
+  })
+  it('超出当前卷时提示真正包含它的卷种，不把其他卷题目加进本卷',()=>{
+    const results=indexContent(dataFor(2,[],[],[]))
+    for(const [q,id] of [['贝叶斯公式','bayes'],['切比雪夫大数定律','lln'],['伯努利大数定律','lln'],['辛钦大数定律','lln'],['幂级数','radius']]){
+      expect(outsideCourse(q,2,'全部')).toMatchObject({scope:'13',path:'/topic/'+id})
+      expect(lookup(results,q,'考点').some(h=>h.topicKey===id)).toBe(false)
+      expect(outsideCourse(q,2,'真题')).toBeUndefined()
+      for(const t of [1,3] as const){
+        expect(outsideCourse(q,t,'全部')).toBeUndefined()
+        expect(lookup(indexContent(dataFor(t,[],[],[])),q,'考点')[0]?.path).toBe('/topic/'+id)
+      }
+    }
+    expect(outsideCourse('概率统计',2,'考点')).toMatchObject({path:'/study?subject=p'})
+    expect(outsideCourse('均值区间估计',3,'公式')).toMatchObject({scope:'1',path:'/formula/ci-mean'})
+    expect(outsideCourse('分段函数求导',2,'考点')).toBeUndefined()
+    expect(outsideCourse('2025-1',2,'全部')).toBeUndefined()
+  })
+  it('用完整术语理解求法、性质、判敛和辨析类问法，保持一元和多元的适用范围',()=>{
+    const rows=indexContent(dataFor(2,[],[],[]))
+    for(const [id,...queries] of [
+      ['small-order','无穷小同阶和等价','同阶和等价无穷小的区别','等价无穷小与同阶无穷小的关系'],
+      ['limit-sides','极限存在的充要条件','一元函数极限存在的条件'],
+      ['block','分块矩阵乘法','矩阵分块乘法','分块矩阵的乘法'],
+      ['fermat','求极值','如何求极值','极值怎么求','一元函数极值的求法'],
+      ['cofactor','行列式按行展开','行列式按列展开','按列展开','余子式和代数余子式的区别'],
+      ['similarity','相似矩阵的性质','矩阵相似的基本性质'],
+      ['comparison-integral','反常积分判敛法','反常积分的敛散性怎么判断','广义积分审敛法'],
+      ['tangent','如何求切线','求切线方程'],['monotone','怎么判断单调性'],
+      ['optimization','极值与最值的区别'],['positive','如何判断正定矩阵'],
+      ['differential','导数和微分的联系'],['total','多元函数的可微和可导','偏导数存在和可微的关系']
+    ])for(const query of queries){
+      expect(lookup(rows,query,'全部')[0]?.path.split('?')[0],query).toBe('/topic/'+id)
+      expect(lookup(rows,query,'公式')[0]?.path,query).toBe('/formula/'+id)
+    }
+    for(const q of ['二次型标准型','二次型的标准形','二次型化标准型']){
+      expect(lookup(rows,q,'考点').slice(0,2).map(v=>v.topicKey),q).toEqual(['complete-square','orth-form'])
+    }
+    expect(lookup(rows,'无穷小同阶和等价','全部')[0]?.detail).toContain('同阶未必等价')
+    expect(lookup(rows,'极限存在的充要条件','全部')[0]?.detail).toContain('一元函数')
+    expect(directTerms('二元极限存在的充要条件').map(v=>v.topic.id)).toEqual(['multi-limit'])
+    expect(directTerms('矩阵相似和合同的区别').map(v=>v.topic.id)).toEqual(['similarity','congruence'])
+    expect(directTerms('等价矩阵与相似矩阵的关系').map(v=>v.topic.id)).toEqual(['elementary','similarity'])
+    for(const query of ['可微和可导','可导性与可微性有什么区别','可微vs可导','可微和可导的关系']){
+      const [one,multi]=lookup(rows,query,'全部')
+      expect(one,query).toMatchObject({path:'/topic/differentiable?section=concept',detail:expect.stringContaining('一元函数')})
+      expect(multi,query).toMatchObject({path:'/topic/total?section=concept',detail:expect.stringContaining('偏导都存在未必可微')})
+    }
+    expect(directTerms('可微的定义').map(v=>v.topic.id)).toEqual(['differential','total'])
+    expect(directTerms('一元函数可导和可微的关系').map(v=>v.topic.id)).toEqual(['differentiable'])
+    for(const [q,id] of [['正项级数判敛法','series-compare'],['独立和互斥的区别','independent-event'],['独立和不相关的关系','correlation']]){
+      expect(outsideCourse(q,2,'全部'),q).toMatchObject({scope:'13'})
+      expect(directTerms(q)[0]?.topic.id,q).toBe(id)
+      expect(lookup(rows,q,'考点').some(v=>v.topicKey===id)).toBe(false)
+    }
+    for(const word of ['矩阵和可微','可导和条件概率','求迹的东西','求和','求导错题','-1/x求导','2025-1','数二2025年第1题','660-11'])
+      expect(directTerms(word),word).toEqual([])
+  })
   it('keeps a stable resource key for book notes',()=>{
     expect(pageParts(pageKey('wu27',177))).toEqual(['wu27',177])
   })
@@ -33,6 +118,16 @@ describe('finding lessons and tools',()=>{
 describe.skipIf(!personal)('local reading and search',()=>{
   const books=personal?JSON.parse(readFileSync('.local/site/books/catalog.json','utf-8')) as Book[]:[]
   const qs=personal?JSON.parse(readFileSync('.local/site/papers/2.json','utf-8')) as Question[]:[]
+  it('按书名和正文页找到主讲页，过滤卷种外选页',()=>{
+    for(const t of tracks){
+      const rows=indexContent(dataFor(t,[],books,[]))
+      expect(lookup(rows,'武忠祥 等价无穷小 PDF 40','教材')[0].path).toEqual('/topic/equivalent?section=book')
+      expect(lookup(rows,'逆矩阵 方浩 正文42页','教材').map(v=>v.path)).toContain('/topic/inverse?section=book&page=48')
+      expect(lookup(rows,'方浩 PDF第58页 逆矩阵','教材').map(v=>v.path)).toContain('/topic/inverse?section=book&page=58')
+      expect(lookup(rows,'武忠祥 等价无穷小 PDF 4','教材').some(r=>r.path.includes('/topic/equivalent'))).toBe(false)
+      expect(lookup(rows,'方浩 条件概率 主讲原页','教材').some(r=>r.path==='/topic/conditional?section=book')).toBe(t!==2)
+    }
+  })
   it('all links and bookmarks fall inside their own file',()=>{
     for(const tp of topicIndex.values())for(const {b,n} of bookLinks(books,tp.chapter,tp)){
       expect(n).toBeGreaterThan(0)
@@ -79,7 +174,7 @@ describe.skipIf(!personal)('local reading and search',()=>{
   })
   it('distinguishes the first problem from 10–19 and respects the active paper',()=>{
     const rows=indexContent(dataFor(2,qs,books,[]))
-    for(const q of ['2025-1','2025/01','2025年 第1题','2025 1','2025 年 数学二真题第 1 题','数二 ２０２５－０１']){
+    for(const q of ['2025-1','2025/01','2025年 第1题','2025 1','2025 年 数学二真题第 1 题','数二 ２０２５－０１','考研数二2025年第1题']){
       expect(lookup(rows,q,'真题').map(h=>h.path),q).toEqual(['/question/p2-2025-01'])
     }
     expect(lookup(rows,'数一 2025-1','真题')).toHaveLength(0)

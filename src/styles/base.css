@@ -18,7 +18,7 @@
   color-scheme:light;--bg:#f4f6f6;--header:#fff;--surface:#fff;--surface2:#f0f4f4;--surface3:#e6ecea;--input:#f8fafa;
   --text:#243033;--bright:#112122;--sub:#485c61;--muted:#5a6b70;--faint:#69787d;
   --line:#dbe3e2;--line2:#c8d3d1;--edge:#96aaa5;--mint:#097559;--green:#e0f4ea;--on-mint:#fff;--highlight:#09634c;
-  --active:#e6f5ee;--tint:#eff9f4;--gold:#ad5f09;--red:#b83f3a;--sky:#266ca8;--soft-red:#fdefee;--soft-gold:#fff6e7;
+  --active:#e6f5ee;--tint:#eff9f4;--gold:#995307;--red:#b83f3a;--sky:#266ca8;--soft-red:#fdefee;--soft-gold:#fff6e7;
   --plot-bg:#f8fbfb;--grid-line:#cbdcd9;--axis:#81948f;--track-bg:#d6e2de;--shadow:0 16px 60px rgba(25,49,44,.12)
 }
 *{box-sizing:border-box}
@@ -170,7 +170,12 @@ body:has(dialog[open]){overflow:hidden}
 .math-inline .katex{font-size:1.12em}
 /* KaTeX radical SVGs can paint one pixel past their advance. Keep that pixel
    inside the inline box while preserving scroll for genuinely long expressions. */
-.math-inline>.katex{display:inline-block;padding-inline-end:.12em}
+.math-ink>.katex{display:inline-block;padding-inline-end:.12em}
+@media screen{
+  .math-inline{padding-inline:0}
+  .math-ink{display:block;padding-inline:1px}
+  .math-ended .math-ink>span>.katex{display:inline-block}
+}
 .math-block{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding:8px 2px}
 .math-block .katex-display{margin:0;min-width:max-content}
 .math-block .katex{font-size:1.35em}
@@ -281,7 +286,8 @@ body:has(dialog[open]){overflow:hidden}
   .modal-head,.modal-foot,.modal-copy{padding:14px 16px}
   .modal-head h2{font-size:16px}
 }
-@media(max-width:430px){.head-utilities .tracks button{padding:0 6px}.wordmark{gap:4px}.frame{width:calc(100% - 26px)}.query-utility{display:none}.head-utilities{gap:3px}}
+@media(min-width:431px){.mobile-menu .mobile-theme{display:none}}
+@media(max-width:430px){.head-utilities .tracks button{padding:0 6px}.wordmark{gap:4px}.frame{width:calc(100% - 26px)}.topbar .theme-utility{display:none}.head-utilities{gap:3px}}
 @media(max-width:370px){.wordmark svg{display:none}.wordmark span{font-size:15px}.topbar .icon{width:26px}.head-utilities .tracks button{padding:0 5px}.head-utilities{gap:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
 .math-groups{display:flex;max-width:100%;flex-wrap:wrap;gap:1px 1.1em;justify-content:center;align-items:center}

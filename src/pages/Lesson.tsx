@@ -1,14 +1,22 @@
 import {Link,useLocation,useNavigate,useParams,useSearchParams} from 'react-router-dom'
-import {useEffect,useState,useRef} from 'react'
-import {ArrowLeft,ArrowRight,ArrowUpRight,BookOpen,Check,ChevronDown,ChevronRight,Copy,Eye,FlaskConical,Lightbulb,Maximize,Minimize,PenLine,TriangleAlert,Printer} from 'lucide-react'
+import {useEffect,useMemo,useState,useRef} from 'react'
+import {website} from '../core/edition'
+import {ShelfPicker} from '../ui/ShelfPicker'
+import {ArrowLeft,ArrowRight,ArrowUpRight,BookOpen,Check,ChevronDown,ChevronRight,Copy,Eye,FlaskConical,ListTree,Lightbulb,Maximize,Minimize,PenLine,TriangleAlert,Printer,Search} from 'lucide-react'
 import {useRoom} from '../ui/Room'
 import {useFocusMode} from '../ui/Layout'
 import {cx,Crumbs,Dialog,Missing,More,Section,Star,ReadingSize,Memo,QLink,Segments} from '../ui/Kit'
-import {MathTex,Rich} from '../ui/Math'
+import {Rich,TopicMath} from '../ui/Math'
 import {Concept,CheckConcept} from '../ui/Classroom'
 import {ReplayLink} from '../ui/ReplayLink'
 import {MethodLinks} from '../ui/MethodLinks'
-import {SeeAlso} from './Study'
+import {PrincipleSection} from '../ui/Principle'
+import {primaryOf,mainBooks} from '../core/primary'
+import {principle} from '../core/principles'
+import {printedFor} from '../core/printed'
+import {mapLink,mapPath} from '../core/map-url'
+import {RelatedReading} from '../ui/ChapterReading'
+import {WorkbookLinks} from './Workbooks'
 import {scopeName,subjectName,type Walk,type Topic} from '../core/model'
 import {tablesOf,sheetLink} from '../core/reference'
 import {relatedLabs} from '../labs/catalog'
@@ -74,7 +82,7 @@ export function InsightPanel({id,full}:{id:string,full:boolean}){
       <span>{x.title}</span><small>{open?'收起':'展开推导'}<ChevronDown className={cx(open&&'flip')}/></small>
     </button>
     {open&&<div className="insight-body">
-      {x.body.map((s,i)=>s.startsWith('=')?<div className="deduction" key={i}><MathTex s={s.slice(1)} block/></div>:<p key={i}><Rich s={s}/></p>)}
+      {x.body.map((s,i)=>s.startsWith('=')?<div className="deduction" key={i}><TopicMath s={s.slice(1)}/></div>:<p key={i}><Rich s={s}/></p>)}
       <div className="insight-check">
         <div className="between wrap"><h3>再想一步</h3><button onClick={()=>toggle(!visible)} aria-expanded={visible} className="text-link accent">{visible?'收起答案':'核对思路'}<ChevronDown className={cx(visible&&'flip')}/></button></div>
         <p><Rich s={x.question}/></p>
@@ -83,18 +91,21 @@ export function InsightPanel({id,full}:{id:string,full:boolean}){
     </div>}
   </section>
 }
+// Store only the expanded supplement's viewport offset for a direct return
+// from another book. No keywords, personal notes or file handles are stored.
+const bookReturns=new Map<string,number>()
 const sectionSelectors=new Map([
-  ['concept','.concept'],['diagram','.example-figure'],['check','.concept-test'],
+  ['concept','.concept'],['pitfall','.trap'],['book','.principle'],['more','.reader-supplement'],['diagram','.example-figure'],['check','.concept-test'],
   ['why','.insight'],['example','.example-block'],['tasks','.lesson-practice'],['papers','.lesson-papers']
 ])
 // A lazy figure and the math fonts above a target may change its position.
 // Realign only during navigation. Any deliberate input returns control immediately.
-function useLessonJump(id:string,section:string|null){
+function useLessonJump(id:string,section:string|null,restore?:number,bookOffset?:number){
   const root=useRef<HTMLElement>(null),{key}=useLocation()
   useEffect(()=>{
-    const page=root.current,selector=sectionSelectors.get(section??'')
-    if(!page||!selector)return
-    const el=page.querySelector<HTMLElement>(selector)
+    const page=root.current,selector=sectionSelectors.get(bookOffset!==undefined?'more':section??'')
+    if(!page||!selector&&restore===undefined)return
+    const el=selector?page.querySelector<HTMLElement>(selector):page
     if(!el)return
     let frame=0,stopped=false,timer=0
     const events=['pointerdown','keydown','wheel','touchstart']
@@ -110,7 +121,9 @@ function useLessonJump(id:string,section:string|null){
         cancelAnimationFrame(frame)
         frame=requestAnimationFrame(()=>{
           if(stopped||!el.isConnected)return
-          el.scrollIntoView({block:'start',behavior:'instant'})
+          if(bookOffset!==undefined)window.scrollBy({top:el.getBoundingClientRect().top-bookOffset,behavior:'instant'})
+          else if(restore!==undefined)window.scrollTo({top:restore,behavior:'instant'})
+          else el.scrollIntoView({block:'start',behavior:'instant'})
           if(!page.querySelector('.example-figure [data-diagram-pending]'))stop()
         })
       }
@@ -123,13 +136,15 @@ function useLessonJump(id:string,section:string|null){
     timer=window.setTimeout(stop,4000)
     settled()
     return stop
-  },[id,section,key])
+  },[id,section,key,restore,bookOffset])
   return root
 }
 function LessonContents({tp}:{tp:Topic}){
-  const {data,t,note,save,message,h,report,loaded}=useRoom()
+  const {data,t,note,save,message,h,p,report,loaded,openSearch}=useRoom()
   const nav=useNavigate()
   const [params,changeParams]=useSearchParams()
+  const {state,key}=useLocation()
+  const returnMap=typeof state?.returnMap==='string'&&state.returnMap.startsWith(mapPath+'?')?state.returnMap:null
   const guided=params.get('course')==='1'
   const [saving,busy]=useState(false)
   const id=tp.id
@@ -155,14 +170,20 @@ function LessonContents({tp}:{tp:Topic}){
   const original=data.original.filter(q=>!data.holds.has(q.id)&&q.topic===id&&!q.focus)
   const related=data.bank.filter(q=>q.paper&&hasTopic(q,id)).sort((a,b)=>b.paper!.year-a.paper!.year||a.paper!.no-b.paper!.no)
   const section=params.get('section')
-  const anchor=useLessonJump(id,section)
+  const marker=state?.resume
+  const returning=!guided&&marker?.track===t&&!p.course?.end&&p.course?.at===marker.id&&data.topicsMap.get(marker.id)
+  const restore=guided&&!section&&state?.resumeAt===id&&Number.isFinite(state.y)&&state.y>0?state.y:undefined
+  const entry=[t,id,guided,key].join(':')
+  const backOffset=useMemo(()=>bookReturns.get(entry),[entry])
+  useEffect(()=>{bookReturns.delete(entry)},[entry])
+  const anchor=useLessonJump(id,section,restore,backOffset)
   const variant=section==='check'&&params.get('version')==='variant'
   const target=section==='why',example=section==='example'
-  const directed=section==='concept'||section==='check'||section==='diagram'||section==='tasks'||section==='papers'
+  const directed=section==='concept'||section==='pitfall'||section==='book'||section==='check'||section==='diagram'||section==='tasks'||section==='papers'
   const [chosenDepth,chooseDepth]=useState<Depth>(()=>initialDepth(guided))
   const depth=target||example?'full':directed&&chosenDepth!=='full'?'read':chosenDepth
   const selectDepth=(v:Depth)=>{
-    if(target||example||directed)changeParams(guided?{course:'1'}:{},{replace:true})
+    if(target||example||directed)changeParams(guided?{course:'1'}:{},{replace:true,state})
     chooseDepth(v)
     try{localStorage.setItem(guided?'room:courseDepth':'room:depth',v)}catch{/* browser storage is optional */}
   }
@@ -184,7 +205,13 @@ function LessonContents({tp}:{tp:Topic}){
   useEffect(()=>{setTimeoutScroll();void save('topic',id,{seen:Date.now()}).catch(()=>{});show(false)},[id,save])
   const tools=relatedLabs(t,id)
   const tables=tablesOf(t,id)
-  const readingPages=bookLinks(data.books,c.id,tp,t).filter(r=>r.b.kind==='讲义'&&r.b.id!=='wu26')
+  const fromTable=tables.find(({s})=>s.id===state?.table)?.s
+  const fromRow=fromTable?.rows.find(r=>r.topic===id&&r.id===state?.row)
+  const backToTable=fromTable&&fromRow?sheetLink(fromTable,fromRow):undefined
+  const source=primaryOf(id)!
+  const readingPages=bookLinks(data.books,c.id,tp,t).filter(r=>r.b.kind==='讲义'&&r.b.id!==source.book)
+  const printed=printedFor(id)
+  const alternatives=printed.pages.filter(b=>!b.title.startsWith(mainBooks[source.book].author))
   const qs=original
   const currentRun=unfinishedLesson(h.recent,id,guided)
   const blockedRun=currentRun?.items.some(i=>data.holds.has(i.qid))
@@ -193,7 +220,8 @@ function LessonContents({tp}:{tp:Topic}){
     catch(e){report(e)}
   }
   const latest=h.recent.find(r=>r.lesson?.topic===id&&r.state==='done'&&!r.items.some(i=>data.holds.has(i.qid)))
-  const shortcuts=[['concept','概念讲解'],['diagram','互动图解'],['check','概念辨析'],['why','推导与追问'],['example','例题解析'],['tasks','随堂练习']]
+  const shortcuts=[['concept','概念与用途'],['diagram','互动图解'],['pitfall','易错点与辨误'],['check','概念辨析'],['why','推导与追问'],['example','例题解析'],['tasks','随堂练习']]
+  shortcuts.push(['more','其他教材与课程'])
   if(related.length)shortcuts.push(['papers','关联真题'])
   function setTimeoutScroll(){
     const target=document.querySelector<HTMLElement>('.toc-item[aria-current]'),box=target?.closest('.lesson-toc')
@@ -204,15 +232,18 @@ function LessonContents({tp}:{tp:Topic}){
     {items.map((v,i)=><Link className="toc-item" key={v.id} to={view(v.id)} aria-current={v===tp?'page':undefined}><span className="num">{String(i+1).padStart(2,'0')}</span>{v.title}{note('topic',v.id)?.read&&<Check/>}</Link>)}
     <Link className="toc-return" to={guided?catalogLink(unit.chapter.id):'/study'}><ArrowLeft/>{guided?'复习目录':'全部章节'}</Link>
   </>
+  const outlineMenu=outline&&<nav className="surface mobile-outline" onClick={e=>{if((e.target as Element).closest('a'))show(false)}}>{contents}</nav>
   return <div className={cx('lesson',focus&&'focused')}>
     <div className="reader-head">
       {focus?<Link className="text-link" to={'/chapter/'+c.id}><ArrowLeft/>{c.title}</Link>:
         <Crumbs items={[[subjectName(c.subject,t),'/study?subject='+c.subject],[c.title,'/chapter/'+c.id],tp.title]}/>}
       <div className="row">
         <button className="btn small mobile-toc" aria-expanded={outline} onClick={()=>show(v=>!v)}><BookOpen/>本章目录</button>
+        {focus&&<button type="button" className="icon lesson-search" onClick={()=>openSearch()} title="全站搜索 Ctrl K" aria-label="搜索"><Search/></button>}
         <ReadingSize/>
         <button className="btn small" onClick={setFocus}>{focus?<><Minimize/>退出专注</>:<><Maximize/>专注阅读</>}</button>
       </div>
+      {focus&&outlineMenu}
     </div>
     {guided&&<div className="course-reader">
       <Link to={catalogLink(unit.chapter.id)}><BookOpen/>全程复习</Link>
@@ -220,13 +251,14 @@ function LessonContents({tp}:{tp:Topic}){
       <div className="read-bar"><span style={{width:(position+1)*100/series.length+'%'}}/></div>
       <Link to={'/topic/'+id}>切换到查阅</Link>
     </div>}
-    {outline&&<nav className="surface mobile-outline">{contents}</nav>}
+    {!focus&&outlineMenu}
     <div className="lesson-grid">
       {!focus&&<nav className="lesson-toc">{contents}</nav>}
       <article className="stack lesson-body" ref={anchor}>
         <div className="surface lesson-paper" data-topic={id}>
           <div className="between wrap lesson-info">
-            <div className="eyebrow">{guided?'本单元':'考点'} {items.indexOf(tp)+1} / {items.length}　·　{scopeName(tp.scope)}</div>
+            {returning?<Link to={courseLink(returning.id)} state={{resumeAt:returning.id,y:marker.y}} className="text-link accent resume-course"><ArrowLeft/>继续顺读 · {returning.title}</Link>:
+              <div className="eyebrow">{guided?'本单元':'考点'} {items.indexOf(tp)+1} / {items.length}　·　{scopeName(tp.scope)}</div>}
             <div className="row"><button className={cx('text-link',read&&'mint')} aria-pressed={read} onClick={toggle}>{read?<Check/>:<Eye/>}{read?'已读':'标为已读'}</button><Star kind="topic" id={id}/></div>
           </div>
           <h1>{tp.title}</h1>
@@ -234,32 +266,64 @@ function LessonContents({tp}:{tp:Topic}){
           <div className="depth-row between wrap">
             <Segments label="讲义详略" value={depth} onChange={selectDepth} options={[['brief','考前速查'],['read','考点精读'],['full','完整讲解']]}/>
             <div className="actions lesson-locate">
-              <select aria-label="定位本节内容" value="" onChange={e=>{if(e.target.value)changeParams({section:e.target.value,...guided?{course:'1'}:{}},{replace:true})}}>
+              <div className="jump-menu" title="定位本节内容">
+              <ListTree aria-hidden/>
+              <select aria-label="定位本节内容" value="" onChange={e=>{if(e.target.value)changeParams({section:e.target.value,...guided?{course:'1'}:{}},{replace:true,state})}}>
                 <option value="" disabled>跳到本节…</option>
                 {shortcuts.map(([anchor,label])=><option value={anchor} key={anchor}>{label}</option>)}
               </select>
-              <Link className="text-link" to={'/print/notes/'+c.id+'?topic='+id}><Printer/>打印本页</Link>
+              </div>
+              <Link className="text-link print-topic" aria-label="打印本页" to={'/print/notes/'+c.id+'?topic='+id}><Printer/><span>打印本页</span></Link>
             </div>
           </div>
-          {depth!=='brief'&&<p className="intuition"><Rich s={tp.intuition}/></p>}
-          {depth!=='brief'&&<Concept key={id} id={id} chapter={tp.chapter} guided={guided}/>}
-          <div className="formula-in-lesson">
-            <div className="between"><span>关键公式</span><div className="row"><CopyFormula topic={tp}/><Star kind="formula" id={id}/></div></div>
-            <MathTex block s={tp.formula}/>
-          </div>
+          <PrincipleSection id={id} brief={depth==='brief'} book={section==='book'} bookPage={section==='book'?Number(params.get('page')):undefined}
+            onClose={()=>changeParams(guided?{course:'1'}:{},{replace:true,state})}>
+            <div className="formula-in-lesson">
+              <div className="between"><span>关键公式</span><div className="row"><CopyFormula topic={tp}/><Star kind="formula" id={id}/></div></div>
+              <TopicMath s={tp.formula}/>
+              {backToTable&&fromTable&&<Link className="text-link accent" to={backToTable} state={{resume:marker}}><ArrowLeft/>速查 · {fromTable.title}</Link>}
+            </div>
+          </PrincipleSection>
+          {depth!=='brief'&&<Concept key={id} id={id} chapter={tp.chapter}/>}
           <h2>解题思路</h2><p><Rich s={tp.guide}/></p>
-          <div className="trap"><TriangleAlert/><div><strong>容易出错的地方</strong><p><Rich s={tp.trap}/></p></div></div>
+          <div className="trap"><TriangleAlert/><div><strong>容易出错的地方</strong><p><Rich s={tp.trap}/></p><p className="boundary"><b>辨误</b><Rich s={principle(id).boundary}/></p></div></div>
           {depth!=='brief'&&<CheckConcept key={'check:'+id+':'+depth+':'+section+':'+variant} variant={variant} id={id} section={section} full={depth==='full'}/>}
           {depth!=='brief'&&<InsightPanel key={'why:'+id+':'+depth+':'+target} id={id} full={depth==='full'}/>}
           {depth!=='brief'&&tp.walk&&<Example id={tp.id} walk={tp.walk} key={'example:'+id+':'+depth+':'+example} openAll={depth==='full'}/>}
-          {(tools.length>0||readingPages.length>0)&&<div className="actions inline-links">
+          {tools.length>0&&<div className="actions inline-links">
             {tools.map(lab=><Link className="text-link accent" key={lab.id} to={'/lab/'+lab.id}><FlaskConical/>{lab.title}<ArrowUpRight/></Link>)}
-            {readingPages.map(({b,n,precise,title})=><Link className="text-link" key={b.id} to={pageUrl(b.id,n)}><BookOpen/>{b.id==='wu27'?'武忠祥基础篇':title} · {precise?'':'章首 '}PDF {n} <ArrowUpRight/></Link>)}
           </div>}
-          {links.length>0&&<div className="actions lesson-cross">
-            <span>关联考点</span>
+          <details className="reader-supplement" key={entry} open={section==='more'||backOffset!==undefined} onClickCapture={e=>{
+            const a=(e.target as Element).closest('a')
+            if(!a||a.target||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return
+            bookReturns.set(entry,e.currentTarget.getBoundingClientRect().top)
+            if(bookReturns.size>40)bookReturns.delete(bookReturns.keys().next().value!)
+          }}>
+            <summary>其他教材与课程</summary>
+            {readingPages.length>0&&<div className="side-links">
+              {readingPages.map(({b,n,precise,title,related})=><Link key={b.id+'-'+n} to={pageUrl(b.id,n)}>{b.id==='wu26'||b.id==='wu27'?b.title+' · '+b.edition:title}
+                <span>{related?'相关例题 ':precise?'':'章首 '}PDF {n} <ArrowUpRight/></span></Link>)}
+            </div>}
+            {!readingPages.length&&alternatives.length>0&&<div className="other-volumes">
+              {alternatives.map(b=><p key={b.title}><span>{b.title} · {b.edition}</span>
+                <strong>{printed.help?'先修页':source.kind==='相关原页'?'相关例题':'正文'} {b.n} 页</strong></p>)}
+              {printed.help&&<p>{printed.help.why}</p>}
+            </div>}
+            <div className="actions">
+              {website&&!data.books.length?<ShelfPicker key={id} inline after={()=>{
+                requestAnimationFrame(()=>anchor.current?.querySelector('.reader-supplement')?.scrollIntoView({block:'start'}))
+              }}/>:<Link className="text-link" to="/books"><BookOpen/>教材书架<ChevronRight/></Link>}
+              <Link className="text-link mobile-print-topic" to={'/print/notes/'+c.id+'?topic='+id}>打印本页<Printer/></Link>
+            </div>
+            {website&&!data.books.length&&<p className="meta shelf-hint">文件在电脑的「成品」→「仅本机使用」中。仅在当前标签页按需读取，无需上传。</p>}
+            <RelatedReading chapter={c.id} topic={id} paper={false}/>
+            <WorkbookLinks chapter={c.id} topic={tp}/>
+          </details>
+          <div className="actions lesson-cross">
+            <Link className="text-link accent" to={returnMap??mapLink(id)} title={returnMap?'返回刚才的回查路径':'从本节往前查'}>先修地图<ChevronRight/></Link>
+            {links.length>0&&<span>关联考点</span>}
             {links.map(item=><Link key={item.id} to={'/topic/'+item.id}>{item.title}<ChevronRight/></Link>)}
-          </div>}
+          </div>
           <div className="lesson-nav">
             {prev?<Link to={view(prev.id)} title={prev.title}><ArrowLeft/><span><small>上一个考点</small>{prev.title}</span></Link>:<div/>}
             {next?<Link to={view(next.id)} title={next.title}><span><small>{guided?(ordered.unitOf(next.id)===unit?'下一节':'下一单元'):next.chapter===c.id?'下一个考点':'下一章'}</small>{next.title}</span><ArrowRight/></Link>:<Link to={guided?'/course':'/study'}>返回目录 <ArrowRight/></Link>}
@@ -276,6 +340,7 @@ function LessonContents({tp}:{tp:Topic}){
           {blockedRun&&<p className="meta">你的随堂练习中有题正在考试，交卷后可继续。</p>}
           {latest&&<Link to={'/run/'+latest.id+'?view=report'} className="text-link lesson-score">上次随堂成绩 · 全对 {latest.items.filter(i=>i.points===i.earned).length} / {latest.items.length} 题<ChevronRight/></Link>}
           <div className="lesson-pick"><Link className="text-link accent" to={'/custom?topic='+id}>自选关联考点、题型与年份<ChevronRight/></Link>
+            <Link className="text-link" to={'/study/corrections?topic='+id}>找出第一处错误<ChevronRight/></Link>
             <Link className="text-link" to={'/mine?new=1&topic='+id}><PenLine/>给这个考点录题</Link></div>
           {!qs.length&&<p className="meta">本节练习正在考试中，交卷后可查看。</p>}
           {qs.map(q=><QLink key={q.id} q={q}/>)}
@@ -308,13 +373,11 @@ function LessonContents({tp}:{tp:Topic}){
         </div>}
       </article>
       {!focus&&<aside className="lesson-links stack">
-        <SeeAlso chapter={c.id} topic={tp}/>
         {sideNote&&<div className="surface pad-sm">{memo}</div>}
-        <div className="surface side-links">
-          <h3>本章复习</h3>
-          {tables.map(({s,r})=><Link to={sheetLink(s,r)} key={s.id}>速查 · {s.title}<ChevronRight/></Link>)}
+        <details key={id} className="surface side-links chapter-tools">
+          <summary>本章复习工具</summary>
+          {tables.filter(({s})=>!backToTable||s!==fromTable).map(({s,r})=><Link to={sheetLink(s,r)} key={s.id}>速查 · {s.title}<ChevronRight/></Link>)}
           <Link to={'/formulas?chapter='+c.id}>公式手册<ChevronRight/></Link>
-          <Link to={'/study/corrections?topic='+id}>找出第一处错误<ChevronRight/></Link>
           <Link to={'/study/today?topic='+id}>用这个考点上一课<ChevronRight/></Link>
           <Link to={'/study/figures?chapter='+c.id+'&at='+id}>本章图解<ChevronRight/></Link>
           <Link to={'/study/checks?chapter='+c.id}>概念辨析<ChevronRight/></Link>
@@ -322,7 +385,7 @@ function LessonContents({tp}:{tp:Topic}){
           {related.length>0&&<Link to={'/papers/solutions?topic='+id}>真题研读<ChevronRight/></Link>}
           <Link to={'/practice?chapter='+c.id}>专项练习<ChevronRight/></Link>
           <Link to={'/blueprints?target=t-'+id}>从此考点组卷<ChevronRight/></Link>
-        </div>
+        </details>
       </aside>}
     </div>
   </div>

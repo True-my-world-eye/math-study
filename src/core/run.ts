@@ -231,7 +231,16 @@ export function mockExam(track:Track,pool:Question[],source:Source,used=new Set<
       return Number(seen.has(uniqueKey(q)))*10000+Number(topics.has(q.topic))*150+Number(!!q.focus&&units.has(q.focus.method))*90+
         (times.get(q.chapter)??0)*12+Number(q.kind==='choice'&&!q.answer)*7+written
     }
-    const q=choices.reduce((a,b)=>cost(a)<=cost(b)?a:b)
+    let q=choices.reduce((a,b)=>cost(a)<=cost(b)?a:b)
+    if(source==='original'&&kind==='choice'&&!q.personal&&!q.paper&&q.answer){
+      // One shuffled representative per available key, only among exact ties.
+      // Never change an option or infer a quota from earlier answers.
+      const best=cost(q),ties=new Map<string,Question>()
+      for(const c of choices){
+        if(!c.personal&&!c.paper&&c.answer&&!ties.has(c.answer)&&cost(c)===best)ties.set(c.answer,c)
+      }
+      if(ties.size>1)q=Array.from(ties.values())[Math.floor(random()*ties.size)]
+    }
     selected.add(q.id)
     topics.add(q.topic)
     if(q.focus)units.add(q.focus.method)

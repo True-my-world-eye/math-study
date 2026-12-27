@@ -1,7 +1,7 @@
 import {useState,useRef} from 'react'
 import {Link} from 'react-router-dom'
 import {ArrowUpRight,Check,ChevronDown,CornerDownRight,RotateCcw,X} from 'lucide-react'
-import {checksUrl,classroomLink,quizLink,readingOf} from '../core/classroom'
+import {checksUrl,classroomLink,readingOf} from '../core/classroom'
 import {calendarLabel,checkProgress,checked,laneName,optionOrder,probeFor,recordCheck} from '../core/checks'
 import {localDay,type CheckLane} from '../core/history'
 import type {Probe,Reading} from '../core/teaching'
@@ -10,8 +10,8 @@ import {titleOf} from '../core/library'
 import {cx,Segments} from './Kit'
 import {useRoom} from './Room'
 import {Rich} from './Math'
+import {principle} from '../core/principles'
 import {Illustration} from './explain/Illustration'
-import {mapLink} from '../core/map-url'
 import {bridgeList} from '../core/bridge'
 import {foundationUrl} from '../core/foundations'
 
@@ -83,7 +83,7 @@ export function CheckView({id,reading,lane,ready}:{id:string,reading:Reading,lan
       <span role="status" className={cx('meta',lastResult==='ok'?'mint':lastResult!=='blank'&&'amber')}>
         {saving==='error'?'首答未保存':saving==='saving'?'保存中…':saved!==undefined?
           '今日'+outcomeLabel[lastResult]+(progress.next?' · '+calendarLabel(progress.next)+' 复习':''):
-          '每题每天只记首答，先看解析会记作看过。'}
+          progress.revised?'题目已更新，旧版首答可以在概念复习记录里回看。':'每题每天只记首答，先看解析会记作看过。'}
       </span>
       {saving==='error'&&<button type="button" onClick={()=>void store()} className="text-link accent">重试保存</button>}
       {!ready&&<Link className="text-link" to={checksUrl(id)}>概念复习记录<ArrowUpRight/></Link>}
@@ -91,22 +91,21 @@ export function CheckView({id,reading,lane,ready}:{id:string,reading:Reading,lan
   </div>
 }
 
-export function Concept({id,chapter,guided=false}:{id:string,chapter:string,guided?:boolean}){
-  const mode=guided?'&course=1':''
+export function Concept({id,chapter}:{id:string,chapter:string}){
   const reading=readingOf(id)
   if(!reading)return null
   const bridges=bridgeList.filter(v=>v.links.includes(id))
-  return <section className="concept">
+  const contrast=principle(id).contrast
+  return <section className="concept-case">
     <h2><Rich s={reading.title}/></h2>
     {reading.body.map((s,i)=><p key={i}><Rich s={s}/></p>)}
     <section className="example-figure"><Illustration chapter={chapter} id={id}/></section>
-    <div className="actions figure-shortcuts">
-      <Link to={'/study/figures?chapter='+chapter+'&at='+id} className="text-link accent">本章图解<ArrowUpRight/></Link>
-      <Link to={mapLink(id)} className="text-link">先修地图<ArrowUpRight/></Link>
-      <Link to={quizLink(id)+mode} className="text-link">辨析题</Link>
-      <Link to={'/topic/'+id+'?section=example'+mode} className="text-link">例题</Link>
-      <Link to={'/topic/'+id+'?section=tasks'+mode} className="text-link">练习与真题</Link>
-    </div>
+    {contrast&&<table className="principle-compare">
+      <caption><Rich s={contrast.caption}/></caption>
+      <tbody>{contrast.rows.map(({term,body})=><tr key={term}>
+        <th scope="row"><Rich s={term}/></th><td><Rich s={body}/></td>
+      </tr>)}</tbody>
+    </table>}
     {reading.needs.length>0&&<div className="actions needs">
       <span>先修回顾</span>
       {reading.needs.map(k=><Link className="text-link" key={k} to={classroomLink(k)}>{titleOf(k)}<ArrowUpRight/></Link>)}

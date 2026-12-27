@@ -74,8 +74,15 @@ const runSchema=z.object({
 const choice=z.int().min(-1).max(2).optional()
 const checkDay=z.object({day:z.string().refine(validDay),basic:choice,variant:choice})
   .strict().refine(d=>d.basic!==undefined||d.variant!==undefined)
-const checks=z.object({stamp:z.string().regex(/^[0-9a-f]{16}$/),days:z.array(checkDay).min(1).max(lastDays)})
-  .strict().refine(log=>log.days.every((d,i)=>!i||log.days[i-1].day>d.day))
+const checkFields={stamp:z.string().regex(/^[0-9a-f]{16}$/),days:z.array(checkDay).min(1).max(lastDays)}
+const checkVersion=z.object(checkFields).strict().refine(log=>log.days.every((d,i)=>!i||log.days[i-1].day>d.day))
+const checks=z.object({...checkFields,archive:z.array(checkVersion).min(1).max(lastDays-1).optional()})
+  .strict().refine(log=>{
+    const past=log.archive??[]
+    return log.days.every((d,i)=>!i||log.days[i-1].day>d.day)&&
+      new Set([log.stamp,...past.map(r=>r.stamp)]).size===past.length+1&&
+      past.reduce((n,r)=>n+r.days.length,log.days.length)<=lastDays
+  })
 const trail=z.object({
   stamp:z.string().regex(/^[0-9a-f]{16}$/),
   days:z.array(z.object({day:z.string().refine(validDay),line:z.int().min(-2).max(2)}).strict()).min(1).max(lastDays)

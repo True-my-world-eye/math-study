@@ -59,7 +59,16 @@ test('跨级往返、预备课、目标筛选、讲义与辨析相通',async t=>
   await visible(p.locator('.map-node.selected').filter({hasText:'辨析需回看'}))
   await select(p,'读当前考点')
   await select(p,'先修地图')
-  await visible(current(p,'hospital'))
+  await visible(current(p,'hospital','derivative'))
+  await go('study/map?goal=eigen&via=null-basis&pick=system-rank')
+  await visible(current(p,'null-basis','system-rank'))
+  await select(p,'读当前考点')
+  await visible(p.locator('[data-topic=null-basis]'))
+  await p.getByLabel('定位本节内容').selectOption('tasks')
+  await select(p,'先修地图')
+  await visible(current(p,'null-basis','system-rank'))
+  await visible(p.locator('.map-trail'))
+  await noOverflow(p)
 })
 for(const [n,k,s] of [[1,'empirical','数三'],[2,'test-variance','数一'],[3,'gauss','数一']]){
   test('数'+n+' 卷外考点需明确切换 '+k,async t=>{

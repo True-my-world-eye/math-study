@@ -4,7 +4,7 @@ import {ArrowRight,Bookmark,ChevronRight,FilePenLine,NotebookPen,Play} from 'luc
 import {useRoom} from '../ui/Room'
 import {Add,Crumbs,Empty,Loading,Memo,PageHead,SearchBox,Segments,Star} from '../ui/Kit'
 import {Pager} from '../ui/Filters'
-import {MathTex} from '../ui/Math'
+import {TopicMath} from '../ui/Math'
 import {match} from '../core/library'
 import {isHidden} from '../core/select'
 import {resolveNote,resourceName} from '../core/review'
@@ -67,7 +67,7 @@ export default function Saved(){
               </div>
             </div>
             {!masked&&edit===n.key?<div className="review-extra"><Memo kind={n.kind} id={n.id}/></div>:n.text&&<p className="saved-text">{n.text}</p>}
-            {formula&&<div className="saved-formula"><MathTex block s={formula}/></div>}
+            {formula&&<div className="saved-formula"><TopicMath s={formula}/></div>}
           </div>
         })}
       </section>

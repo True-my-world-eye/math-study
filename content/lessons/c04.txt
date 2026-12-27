@@ -10,31 +10,31 @@ primitive-exists|原函数存在性与导数介值性|123|94|跳跃间断点 可
 导数可以在某处振荡得没有极限，但从负斜率变到正斜率时，中间一定出现过零斜率。用这一条就能排除许多分段函数。
 F'(a)<\lambda<F'(b)\ \Longrightarrow\ \exists\,c\in(a,b),\ F'(c)=\lambda
 设 $F$ 在包含 $[a,b]$ 的开区间可导。对 $F(x)-\lambda x$ 找闭区间最小值，由端点导数判定最小值在内部。若导数从大到小跨过目标值，改找最大值。|可去间断和跳跃间断都会破坏导数的介值性。区间上可积也不能保证处处有原函数。
-下列哪个条件足以保证函数在整个开区间上有原函数？|函数连续|函数有界|函数单调|函数仅有一个跳跃间断点|连续函数有原函数。取在原点由 0 跳到 1 的阶跃函数，限制在 $(-1,1)$ 上，它同时有界、单调且仅有一个跳跃间断点，却没有原函数。
-设 $f(x)=\cos x$（$x\ne0$），$f(0)=a$。若它在实轴上有原函数，求 $a$。|1|当 $a\ne1$ 时为可去间断点，不可能是导数。取 $a=1$ 时原函数可取 $\sin x$。
+下列哪个条件足以保证函数在整个开区间上有原函数？|函数连续|函数有界|函数单调|函数仅有一个跳跃间断点|若 $f$ 连续，固定区间内一点 $a$，则 $F(x)=\int_a^x f(t)\,\mathrm dt$ 满足 $F'=f$。|在 $(-1,1)$ 上，令 $x<0$ 时 $f(x)=x$，$x\ge0$ 时 $f(x)=x+1$。它有界、严格递增且仅有一个跳跃间断点，却跳过了 $1/2$，违反导数的介值性。
+设 $f(x)=\cos x$（$x\ne0$），$f(0)=a$。若它在实轴上有原函数，求 $a$。|1|若 $F'=f$，对 $0$ 和 $h$ 之间的区间用中值定理，$\dfrac{F(h)-F(0)}h=\cos\xi$，其中 $\xi$ 在两端之间。|令 $h\to0$ 得 $a=F'(0)=1$。此时取 $F(x)=\sin x$ 即可，故条件也充分。
 设 $F$ 在实轴可导，$F'(0)=-1,\ F'(2)=3$。不假设导函数连续，证明存在 $\xi\in(0,2)$ 使 $F'(\xi)=1$。|令 $g(x)=F(x)-x$。则 $g'(0)=-2<0$，$g'(2)=2>0$。|据单侧差商的符号，在 0 右侧能找到更小的值，在 2 左侧也能找到更小的值，故两个端点都不能取最小值。|$g$ 在 $[0,2]$ 连续，最小值一定在内点取得。由费马引理 $g'(\xi)=0$，即 $F'(\xi)=1$。
 
 integral-table|基本积分与配方|123|96|积分公式 反正切 反正弦 对数
 先把被积函数写成认识的导数。二次分母没有实根时，配方后通常会遇到反正切。
 \int\frac{\mathrm dx}{a^2+x^2}=\frac1a\arctan\frac xa+C,\quad \int\frac{\mathrm dx}{\sqrt{a^2-x^2}}=\arcsin\frac xa+C\quad(a>0)
 对幂函数用 $\int x^m\mathrm dx=x^{m+1}/(m+1)+C$，其中 $m\ne-1$。遇到 $m=-1$ 改用对数，复合一次式还要除以内层斜率。|反正切公式外面有 $1/a$，反正弦公式没有这个系数。最后求一次导数可以查出多余的倍数。
-$1/(4+x^2)$ 的一个原函数是|\frac12\arctan(x/2)|2\arctan(x/2)|\arctan(x/2)|\frac14\ln(4+x^2)|代入 $a=2$，或直接求导核对系数。
-设 $F'(x)=1/(1+x^2)$ 且 $F(0)=0$，求 $F(1)$。|\pi/4|取 $F(x)=\arctan x$，代入 $1$。
+$1/(4+x^2)$ 的一个原函数是|\frac12\arctan(x/2)|2\arctan(x/2)|\arctan(x/2)|\frac14\ln(4+x^2)|分母提出 $4$，再令 $u=x/2$、$\mathrm dx=2\,\mathrm du$，原积分变为 $\dfrac24\int\dfrac{\mathrm du}{1+u^2}$。|得到 $\dfrac12\arctan(x/2)+C$。直接求导 $\arctan(x/2)$ 会得到 $2/(4+x^2)$，大了一倍。
+设 $F'(x)=1/(1+x^2)$ 且 $F(0)=0$，求 $F(1)$。|\pi/4|由导数知 $F(x)=\arctan x+C$，再用 $F(0)=0$ 得 $C=0$。|因此 $F(1)=\arctan1=\pi/4$。
 求 $\int(2x+3)/(x^2+2x+5)\,\mathrm dx$。|分子拆为 $(2x+2)+1$，第一部分是分母的导数。|第二部分分母配为 $(x+1)^2+4$，对应反正切公式。|相加得到 $\ln(x^2+2x+5)+\tfrac12\arctan((x+1)/2)+C$。
 
 substitute|第一类换元法|123|97|凑微分 复合积分 换元积分
 如果一部分看起来恰好是另一部分的导数，就把后者当成新变量。$2x\,\mathrm dx$ 可以连同微分符号一起看成 $\mathrm d(x^2)$。
 \int f(g(x))g'(x)\,\mathrm dx=F(g(x))+C,\quad F'=f
 先圈内层，再核对外面的微分因子。相差常数时可以补乘再除，含有 $x$ 的剩余因子则必须一并换掉。|只换括号不换 $\mathrm dx$ 会漏系数。换元完成后，被积式应只含一个自变量。
-$\int x e^{x^2}\,\mathrm dx$ 等于|\tfrac12e^{x^2}+C|e^{x^2}+C|2e^{x^2}+C|x e^{x^2}+C|令 $u=x^2$，则 $x\,\mathrm dx=\mathrm du/2$。
-求 $\int_0^1 x/(1+x^2)\,\mathrm dx$。|\ln(2)/2|用 $u=1+x^2$，上下限为 $1,2$，积分为 $\tfrac12\ln 2$。
+$\int x e^{x^2}\,\mathrm dx$ 等于|\tfrac12e^{x^2}+C|e^{x^2}+C|2e^{x^2}+C|x e^{x^2}+C|令 $u=x^2$，$\mathrm du=2x\,\mathrm dx$。原式中只有 $x\,\mathrm dx$，对应 $\mathrm du/2$。|积分为 $\tfrac12\int e^u\,\mathrm du=\tfrac12e^{x^2}+C$。若漏掉一半，求导时会多出系数 $2$。
+求 $\int_0^1 x/(1+x^2)\,\mathrm dx$。|\ln(2)/2|令 $u=1+x^2$，$\mathrm du=2x\,\mathrm dx$。当 $x$ 从 $0$ 变到 $1$，$u$ 从 $1$ 变到 $2$。|原积分为 $\dfrac12\int_1^2\dfrac{\mathrm du}{u}=\dfrac12(\ln2-\ln1)=\dfrac12\ln2$。
 求 $\int x^3\sqrt{1+x^2}\,\mathrm dx$。|令 $u=1+x^2$，保留 $x^2=u-1$，把 $x\,\mathrm dx$ 换成 $\mathrm du/2$。|得到 $\tfrac12\int(u^{3/2}-u^{1/2})\,\mathrm du=u^{5/2}/5-u^{3/2}/3+C$。|代回得 $(1+x^2)^{5/2}/5-(1+x^2)^{3/2}/3+C$。
 
 substitute-two|第二类换元法|123|98|三角代换 根式代换 倒代换
 当整个根式难以求导配对时，可以反过来为 $x$ 选择一个新表达式。圆形根式配正弦，平方和配正切。
 x=\varphi(t)\quad\Longrightarrow\quad\int f(x)\,\mathrm dx=\int f(\varphi(t))\varphi'(t)\,\mathrm dt
 取 $x=a\sin t$ 化简 $\sqrt{a^2-x^2}$ 时，令 $a>0$ 且 $-\pi/2\le t\le\pi/2$，这样 $\cos t\ge0$，回代也唯一。|根号下的平方还原后带绝对值。不要在未限定角度范围时直接去掉符号。
-令 $x=3\sin t,\ \lvert t\rvert<\pi/2$，则 $\sqrt{9-x^2}\,\mathrm dx$ 等于|9\cos^2 t\,\mathrm dt|3\cos t\,\mathrm dt|9\sin^2 t\,\mathrm dt|3\cos^2 t\,\mathrm dt|根式贡献 $3\cos t$，微分也贡献同一因子。
+令 $x=3\sin t,\ \lvert t\rvert<\pi/2$，则 $\sqrt{9-x^2}\,\mathrm dx$ 等于|9\cos^2 t\,\mathrm dt|3\cos t\,\mathrm dt|9\sin^2 t\,\mathrm dt|3\cos^2 t\,\mathrm dt|根式为 $3\sqrt{1-\sin^2 t}=3\lvert\cos t\rvert$。由 $\lvert t\rvert<\pi/2$ 知 $\cos t>0$，可以去掉绝对值。|微分还有一个因子，$\mathrm dx=3\cos t\,\mathrm dt$。相乘得 $9\cos^2 t\,\mathrm dt$。
 计算 $\int_0^1\sqrt{1-x^2}\,\mathrm dx$。|\pi/4|曲边区域是半径一的四分之一圆。令 $x=\sin t$ 也可得到 $\int_0^{\pi/2}\cos^2t\,\mathrm dt$。
 求 $x>0$ 时的 $\int 1/[\sqrt{x}(1+x)]\,\mathrm dx$。|令 $x=t^2$，$t>0$，则 $\mathrm dx=2t\,\mathrm dt$。|根式为 $t$，约分后得 $2\int\mathrm dt/(1+t^2)=2\arctan t+C$。|回代为 $2\arctan\sqrt x+C$，对结果求导能恢复原式。
 
@@ -42,23 +42,23 @@ parts|分部积分法|123|100|分部积分 udv 表格法
 把求导任务转给求导后更简单的因子，把求原函数的任务交给容易积分的因子。典型组合是多项式乘指数。
 \int u\,\mathrm dv=uv-\int v\,\mathrm du
 对数、反三角常作为 $u$。多项式每求导一次次数下降一阶。处理定积分时，先写出边界项 $[uv]_a^b$。|负号要作用于整个剩余积分。$\int\ln x\,\mathrm dx$ 可以看成 $\ln x$ 乘 $\mathrm dx$。
-$\int xe^x\,\mathrm dx$ 的结果是|(x-1)e^x+C|(x+1)e^x+C|xe^x+C|x^2e^x/2+C|取 $u=x$，$v=e^x$，则应从 $xe^x$ 中减去 $e^x$。
-计算 $\int_0^1x e^x\,\mathrm dx$。|1|代入原函数 $(x-1)e^x$，上端为零，下端为负一。
+$\int xe^x\,\mathrm dx$ 的结果是|(x-1)e^x+C|(x+1)e^x+C|xe^x+C|x^2e^x/2+C|令 $u=x$、$\mathrm dv=e^x\,\mathrm dx$，则 $\mathrm du=\mathrm dx$、$v=e^x$。|用 $\int u\,\mathrm dv=uv-\int v\,\mathrm du$ 得 $xe^x-e^x+C=(x-1)e^x+C$。写成加号会让求导后多出 $2e^x$。
+计算 $\int_0^1x e^x\,\mathrm dx$。|1|用分部积分把 $x$ 求导，原式为 $[xe^x]_0^1-\int_0^1e^x\,\mathrm dx$。|边界项为 $e$，剩下的积分为 $e-1$，所以结果是 $e-(e-1)=1$。
 求 $\int_1^e(\ln x)^2\,\mathrm dx$。|取 $u=(\ln x)^2,\ \mathrm dv=\mathrm dx$，边界项为 $e$。|剩余部分为 $-2\int_1^e\ln x\,\mathrm dx$，再次分部得 $\int_1^e\ln x\,\mathrm dx=[x\ln x-x]_1^e=1$。|所以结果为 $e-2$。
 
 cyclic-parts|循环分部与递推积分|123|101|指数三角 积分递推式 降幂
 有些积分做两次分部后会回到原式。把原积分当未知数，移项就能解出它。
 \int e^{ax}\cos bx\,\mathrm dx=\frac{e^{ax}(a\cos bx+b\sin bx)}{a^2+b^2}+C,\quad a^2+b^2>0
 先记 $I$ 为原积分。指数与三角可交替分部，幂次较高时可把 $I_n$ 化成 $I_{n-1}$ 或 $I_{n-2}$。|出现原积分后要移项合并。递推题必须给出初值，且注意递推适用的最小下标。
-$e^x\sin x$ 的一个原函数是|\tfrac12e^x(\sin x-\cos x)|\tfrac12e^x(\sin x+\cos x)|e^x\cos x|e^x\sin x|求导时两份正弦相加、余弦抵消，前面的 $1/2$ 正好消掉倍数。
-求 $\int_0^{\pi/2}\sin^3x\,\mathrm dx$。|2/3|写成 $(1-\cos^2x)\sin x$，令 $u=\cos x$，化为 $\int_0^1(1-u^2)\,\mathrm du$。
+$e^x\sin x$ 的一个原函数是|\tfrac12e^x(\sin x-\cos x)|\tfrac12e^x(\sin x+\cos x)|e^x\cos x|e^x\sin x|求导核对，$[e^x(\sin x-\cos x)]'=e^x(\sin x-\cos x)+e^x(\cos x+\sin x)$。|余弦相消，正弦相加，故要乘 $1/2$。括号内若为加号，乘 $1/2$ 后的导数是 $e^x\cos x$。
+求 $\int_0^{\pi/2}\sin^3x\,\mathrm dx$。|2/3|留出一个 $\sin x$ 配微分，$\sin^3x=(1-\cos^2x)\sin x$。令 $u=\cos x$，$\mathrm du=-\sin x\,\mathrm dx$。|上下限由 $1$ 到 $0$，交换后消去负号，得 $\int_0^1(1-u^2)\,\mathrm du=[u-u^3/3]_0^1=2/3$。
 设 $I_n=\int_0^1 x^ne^x\,\mathrm dx$，求递推关系并算出 $I_3$。|当 $n\ge1$ 时，分部积分给出 $I_n=[x^ne^x]_0^1-nI_{n-1}=e-nI_{n-1}$。|初值 $I_0=e-1$，故 $I_1=1$，$I_2=e-2$。|于是 $I_3=e-3(e-2)=6-2e$。
 
 rational|有理函数的部分分式|12|101|有理式 裂项 待定系数 重因子
 复杂分母常能拆成几个一次因子或不可约二次因子。把原分式拆开后，每一项都有熟悉的原函数。
 \frac1{(x-a)(x-b)}=\frac1{a-b}\left(\frac1{x-a}-\frac1{x-b}\right),\quad a\ne b
 假分式先做长除。重复一次因子要从一次列到最高次，不可约二次因子的分子一般设成一次式。|分母含 $(x-a)^2$ 时只设 $B/(x-a)^2$ 往往不够，还要留 $A/(x-a)$。
-把 $1/[x(x+2)]$ 分解，$1/x$ 前的系数是|1/2|-1/2|2|1|设 $1=A(x+2)+Bx$，令 $x=0$ 得 $A=1/2$。
+把 $1/[x(x+2)]$ 分解，$1/x$ 前的系数是|1/2|-1/2|2|1|设 $\dfrac1{x(x+2)}=\dfrac A{x}+\dfrac B{x+2}$。通分，分子须满足多项式恒等式 $1=A(x+2)+Bx$。|在恒等式中取 $x=0$ 得 $1=2A$，故 $A=1/2$。这里代入的是去分母后的恒等式。
 计算 $\int_1^2 1/[x(x+1)]\,\mathrm dx$。|\ln(4/3)|分解为 $1/x-1/(x+1)$，上下限代入得到 $\ln(2/3)-\ln(1/2)$。
 求 $\int 1/[x(x+1)^2]\,\mathrm dx$。|通分比较系数得 $1/x-1/(x+1)-1/(x+1)^2$。|逐项积分，最后一项的原函数是 $1/(x+1)$。|故结果为 $\ln\lvert x\rvert-\ln\lvert x+1\rvert+1/(x+1)+C$，分别在不跨奇点的区间成立。
 
@@ -74,6 +74,6 @@ radical|简单无理函数积分|12|104|根式有理化 分数幂 最小公倍�
 当 $x$ 同时带着平方根和立方根时，选择指数的公分母可以一次去掉两个根号。
 x=t^m,\quad x^{p/q}=t^{mp/q}\quad(x>0,\ t>0,\ q\mid m)
 先看是否可用根号内表达式作变量。多个同底分数幂则取各分母的最小公倍数，换元后做多项式除法。|将 $x=t^m$ 代回时，微分是 $mt^{m-1}\,\mathrm dt$。负半轴要重新检查实数根式的定义。
-同时把 $\sqrt x$ 与 $\sqrt[3]x$ 换成 $t$ 的整次幂，取 $x=t^m$ 时最小正整数 $m$ 为|6|2|3|5|$m/2$ 和 $m/3$ 应同时为整数，因此取最小公倍数 $6$。
-计算 $\int_0^1\mathrm dx/(1+\sqrt x)$。|2-2\ln 2|令 $t=\sqrt x$，积分为 $2\int_0^1[1-1/(1+t)]\,\mathrm dt$。
+同时把 $\sqrt x$ 与 $\sqrt[3]x$ 换成 $t$ 的整次幂，取 $x=t^m$（$t\ge0$）时最小正整数 $m$ 为|6|2|3|5|$m/2$ 和 $m/3$ 应同时为整数，因此取最小公倍数 $6$。
+计算 $\int_0^1\mathrm dx/(1+\sqrt x)$。|2-2\ln 2|令 $t=\sqrt x$，则 $x=t^2$，$\mathrm dx=2t\,\mathrm dt$，上下限仍是 $0,1$。|由 $2t/(1+t)=2-2/(1+t)$，原式为 $[2t-2\ln(1+t)]_0^1=2-2\ln2$。
 求 $x>0$ 时 $\int \sqrt x/(1+\sqrt x)\,\mathrm dx$。|令 $t=\sqrt x$，得 $\int 2t^2/(1+t)\,\mathrm dt$。|长除得到 $2t-2+2/(1+t)$，积分为 $t^2-2t+2\ln(1+t)+C$。|换回 $x$ 得 $x-2\sqrt x+2\ln(1+\sqrt x)+C$。

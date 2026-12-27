@@ -74,9 +74,9 @@ export function BankFilters({bank}:{bank:Bank}){
 }
 export function LocalMissing({books=false}:{books?:boolean}){
   const {loading,reload}=useRoom()
-  if(website)return loading?<Loading/>:<div className="surface"><Empty title={books?'本站不含私人教材':withExams?'未能读取真题文件':'通用版收录原创练习'} icon={<BookOpen/>}>
-    <p>{books?'从知识库按章查看讲解和学习资源。':withExams?'请检查网络，或确认网站的题库文件已与程序一起更新。':'历年题面收录在个人学习版中。本站可按考点选题，练习和打印原创题。'}</p>
-    <div className="actions">{!books&&withExams&&<button className="btn" onClick={reload}>重新加载</button>}<Link className="btn" to="/study">知识库</Link><Link className="btn" to="/practice?source=original">原创练习<ArrowRight/></Link></div>
+  if(website)return loading?<Loading/>:<div className="surface"><Empty title={books?'需要整本教材':withExams?'未能读取真题文件':'通用版收录原创练习'} icon={<BookOpen/>}>
+    <p>{books?'可在教材书架选择设备上的书架文件，也能回到知识库按考点查阅。':withExams?'请检查网络，或确认网站的题库文件已与程序一起更新。':'历年题面收录在个人学习版中。本站可按考点选题，练习和打印原创题。'}</p>
+    <div className="actions">{books&&<Link to="/books" className="btn">教材书架</Link>}{!books&&withExams&&<button className="btn" onClick={reload}>重新加载</button>}<Link className="btn" to="/study">知识库</Link><Link className="btn" to="/practice?source=original">原创练习<ArrowRight/></Link></div>
   </Empty></div>
   return loading?<Loading/>:<div className="surface"><Empty title={books?'本机教材尚未加载':'本机历年真题尚未加载'} icon={<BookOpen/>}>
     <p>请检查资料服务。没有原卷时也能练原创题、组卷和查看解析。</p>

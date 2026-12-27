@@ -8,11 +8,13 @@ import Find from './Find'
 import {TrackPick,cx} from './Kit'
 import {names} from '../core/model'
 import {website} from '../core/edition'
+import {hasPrimary} from '../core/primary'
+import {sheetsFor} from '../core/reference'
 const links=[
   ['首页','/','^/$'],['知识库','/study','^/(study|topic|chapter|scope|path|handouts)'],['全程复习','/course','^/course'],
   ['历年真题','/papers','^/paper'],['自定义练习','/custom','^/(practice|question|build|mock|same|methods|blueprints|custom|mine|sets)'],
   ['公式手册','/formulas','^/(formula|flash|tables)'],['实验室','/labs','^/lab'],
-  website?['资料','/resources','^/(resources|book|drill|workbooks)']:['教材','/books','^/(book|drill|workbooks)']
+  website&&!hasPrimary?['资料','/resources','^/(resources|book|drill|workbooks)']:['教材','/books','^/(resources|book|drill|workbooks)']
 ]
 export function Wordmark(){
   return <Link aria-label="考研数学复习室首页" className="wordmark" to="/">
@@ -35,7 +37,7 @@ export function Layout({children}:{children:ReactNode}){
   const lastLoc=useRef(key),lastPath=useRef(pathname)
   const chosen=p.tray.filter(id=>!isHidden(id,p.reserved)&&!data.holds.has(id)).length
   const annual=pathname.startsWith('/question/p')&&/^\/question\/p[123]-/.test(pathname)
-  const section=pathname==='/textbooks'?(website?'/resources':'/books'):annual?'/papers':pathname.startsWith('/topic/')&&new URLSearchParams(search).get('course')==='1'?'/course':pathname
+  const section=pathname==='/textbooks'?(website&&!hasPrimary?'/resources':'/books'):annual?'/papers':pathname.startsWith('/topic/')&&new URLSearchParams(search).get('course')==='1'?'/course':pathname
   const nav=useNavigate()
   const paper=pathname.startsWith('/print/')
   const home=pathname==='/'
@@ -52,7 +54,12 @@ export function Layout({children}:{children:ReactNode}){
     const pages:Record<string,string>={resources:'学习资源',textbooks:'纸书对照',settings:'设置与备份',sets:'我的题单',saved:'我的收藏',sources:'资料来源',agenda:'复习日历',review:'错题本',print:'打印',run:'作答与复盘'}
     const view=new URLSearchParams(search).get('view')
     const paper=annual||pathname==='/papers/solutions'
-    document.title=(pathname==='/textbooks'?'纸书对照':paper&&(view==='step'||view==='steps')?'真题关键一步':paper&&(view==='change'||view==='changes')?'真题变式':active?.[0]??pages[pathname.split('/')[1]]??'学习记录')+' · '+names[t]+' | 考研数学复习室'
+    const match=pathname.match(/^\/(topic|formula|chapter)\/([a-z0-9-]+)$/)
+    const name=match&&(match[1]==='chapter'?data.chapters.find(c=>c.id===match[2])?.title:data.topicsMap.get(match[2])?.title)
+    const table=pathname.startsWith('/tables/')?sheetsFor(t).find(s=>'/tables/'+s.id===pathname):undefined
+    const row=table?.rows.find(r=>r.id===Number(new URLSearchParams(search).get('row')))
+    const title=name?(match?.[1]==='formula'?name+' · 公式':name):table?(row?row.label+' · ':'')+table.title:undefined
+    document.title=(title??(pathname==='/textbooks'?'纸书对照':paper&&(view==='step'||view==='steps')?'真题关键一步':paper&&(view==='change'||view==='changes')?'真题变式':active?.[0]??pages[pathname.split('/')[1]]??'学习记录'))+' · '+names[t]+' | 考研数学复习室'
     show(false)
     if(!reader)full(false)
     const top=movement==='REPLACE'&&lastPath.current===pathname?window.scrollY:movement==='POP'&&lastLoc.current!==key?scrollMemory.get(key)??0:0
@@ -78,16 +85,17 @@ export function Layout({children}:{children:ReactNode}){
         <Wordmark/>
         <nav aria-label="主导航" className="primary-nav">{navItems}</nav>
         <div className="head-utilities">
-          {!home&&<button className="icon query-utility" aria-label="搜索" title="搜索 Ctrl K" onClick={()=>openSearch()}><Search/></button>}
+          {!home&&<button className="icon query-utility" aria-label="搜索" title="搜索 Ctrl K" onClick={()=>{show(false);openSearch()}}><Search/></button>}
           <TrackPick value={t} onChange={n=>switchTrack(n)}/>
           <span className="header-divider"/>
           <Link to="/records" className="icon records" aria-label="学习记录" title="学习记录"><History/><span>记录</span></Link>
-          <button type="button" className="icon" title={theme==='dark'?'切换浅色':'切换深色'} aria-label={theme==='dark'?'切换浅色':'切换深色'} onClick={toggleTheme}>{theme==='dark'?<Sun/>:<Moon/>}</button>
+          <button type="button" className={cx('icon',!home&&'theme-utility')} title={theme==='dark'?'切换浅色':'切换深色'} aria-label={theme==='dark'?'切换浅色':'切换深色'} onClick={toggleTheme}>{theme==='dark'?<Sun/>:<Moon/>}</button>
           <Link to="/settings" className="icon preferences" aria-label="设置与备份" title="设置与备份"><Settings2/></Link>
         </div>
       </div>
       {menu&&<><button className="menu-shade" onClick={()=>show(false)} aria-label="收起菜单"/><nav aria-label="移动导航" className="mobile-menu">
         <button className="mobile-search" onClick={()=>{show(false);openSearch()}}><Search/>全站搜索</button>
+        {!home&&<button className="mobile-search mobile-theme" onClick={()=>{show(false);toggleTheme()}}>{theme==='dark'?<Sun/>:<Moon/>}{theme==='dark'?'切换浅色':'切换深色'}</button>}
         {navItems}
         <Link to="/study/today"><BookOpenCheck/>今日一课</Link><Link to="/agenda"><CalendarDays/>复习日历</Link><Link to="/review"><BookMarked/>错题本</Link><Link to="/saved"><Bookmark/>我的收藏</Link>
         <Link to="/sets"><LibraryBig/>我的题单</Link><Link to="/build"><FilePenLine/>自定义组卷{chosen?' ('+chosen+')':''}</Link><Link to="/records"><History/>学习记录</Link>

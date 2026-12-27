@@ -95,7 +95,9 @@ for(const width of [1440,360,320])test(width+' 书架、按题定位、题面解
 test('原书文字搜索、书页书签、笔记、专注、章节互跳与缺图重试',{skip:!books},async t=>{
   const {page,go}=await room(t,browser,server.url,{serviceWorkers:'block'})
   await go('topic/equivalent')
-  await page.locator('.inline-links [href="#/book/wu27/40"]').click()
+  await page.locator('.principle .original-entry').click()
+  await pixels(page,'.sheet-scroll img')
+  await page.locator('.sheet-dialog [href="#/book/wu27/40"]').click()
   await pixels(page,'.page-inner img')
   await visible(page.getByText('正文 20 页 · PDF 40',{exact:true}))
   await button(page,'收藏').click()

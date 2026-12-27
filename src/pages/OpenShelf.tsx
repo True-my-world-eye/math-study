@@ -1,9 +1,11 @@
-import {useEffect,useRef,useState} from 'react'
-import {Link} from 'react-router-dom'
-import {ArrowRight,BookOpen,FolderOpen,ShieldCheck,FileSearch} from 'lucide-react'
+import {useRef} from 'react'
+import {ShelfPicker} from '../ui/ShelfPicker'
+import {Link,useParams} from 'react-router-dom'
+import {ArrowRight,BookOpen,ShieldCheck,FileSearch,FolderOpen} from 'lucide-react'
+import {OriginalEntry,SourceLibrary} from '../ui/OriginalPages'
+import {hasPrimary,primaryRows} from '../core/primary'
 import {PageHead} from '../ui/Kit'
 import {useRoom} from '../ui/Room'
-import {readShelf} from '../core/portable-books'
 import '../styles/shelf.css'
 
 function Volumes(){
@@ -29,41 +31,39 @@ function Volumes(){
   </svg>
 }
 export default function OpenShelf(){
-  const {selectShelf}=useRoom()
-  const input=useRef<HTMLInputElement>(null)
-  const [busy,lock]=useState(false),[error,warn]=useState('')
-  const id=useRef(0)
-  useEffect(()=>()=>{id.current++},[])
-  const open=async(file:File)=>{
-    const token=++id.current
-    lock(true);warn('')
-    try{
-      const reader=await readShelf(file)
-      if(id.current===token)selectShelf(reader)
-    }catch(e){if(id.current===token)warn((e as Error).message)}
-    finally{if(id.current===token)lock(false)}
-  }
+  const {data}=useRoom()
+  const shelf=useRef<HTMLElement>(null)
+  const {id:book,page}=useParams()
+  const n=page&&/^[1-9]\d{0,3}$/.test(page)?Number(page):0
+  const matches=hasPrimary&&book?primaryRows.filter(r=>r.book===book&&r.pages.includes(n)&&data.topicsMap.has(r.topic)):[]
+  const target=matches.find(r=>r.pages[0]===n)??matches[0]
   return <>
-    <PageHead title="随身书架" sub="从自己的设备打开教材，按考点读原页、查题号、核对原书解析。">
+    <PageHead title={hasPrimary?'教材书架':'随身书架'} sub={hasPrimary?'讲义原页按考点选读，也可以接入自己设备上的整本教材。':'从自己的设备打开教材，按考点读原页、查题号、核对原书解析。'}>
+      {hasPrimary&&!book&&<button className="btn" onClick={()=>{
+        shelf.current?.scrollIntoView({block:'start'})
+        shelf.current?.querySelector('button')?.focus({preventScroll:true})
+      }}><FolderOpen/>打开 .mathbooks</button>}
       <Link className="btn" to="/resources"><BookOpen/>学习资源</Link>
       <Link className="btn" to="/textbooks"><FileSearch/>纸书对照</Link>
     </PageHead>
-    <section className="surface file-shelf">
+    {target?<section className="surface pad linked-page">
+      <div className="between wrap"><Link className="text-link" to={'/topic/'+target.topic}>{data.topicsMap.get(target.topic)!.title}<ArrowRight/></Link>
+        <OriginalEntry key={book+'-'+n} id={target.topic} initial initialPage={n}/>
+      </div>
+    </section>:book&&<p className="info-copy" role="status">
+      {hasPrimary?'本卷所选原页里没有这张书页。':'这个链接指向整本教材。'}请用下方书架文件打开对应版本，再继续阅读。
+    </p>}
+    {!book&&<SourceLibrary/>}
+    <section className="surface file-shelf" ref={shelf}>
       <Volumes/>
       <div className="file-intro">
         <div className="row mint"><ShieldCheck/>仅读取本机文件</div>
         <h2>打开设备上的教材</h2>
         <p>选择复习室生成的 <bdi>.mathbooks</bdi> 文件。书页按需读取，不上传，不进入备份。</p>
         <div className="actions">
-          <input ref={input} type="file" hidden aria-label="选择书架文件" accept=".mathbooks" onChange={e=>{
-            const f=e.target.files?.[0]
-            e.target.value=''
-            if(f&&!busy)void open(f)
-          }}/>
-          <button className="btn primary" disabled={busy} onClick={()=>input.current?.click()}><FolderOpen/>{busy?'正在核对目录…':'选择书架文件'}</button>
+          <ShelfPicker/>
           <Link className="text-link" to="/textbooks">用纸书查页码<ArrowRight/></Link>
         </div>
-        {error&&<p role="alert" className="amber">{error}</p>}
         <p className="meta">文件只在此标签页打开。刷新、关闭或卸下书架后，请重新选择。笔记和阅读进度会保留。</p>
       </div>
     </section>

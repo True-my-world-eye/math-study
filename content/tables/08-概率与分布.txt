@@ -1,7 +1,7 @@
 @probability|事件、计数与条件概率|排列 组合 全概率 贝叶斯 独立 互斥 容斥|先定义事件，再判断样本点是否等可能。涉及分批、分组或不同来源时，先写出划分与先验概率。
 event|对立事件|P(\bar A)=1-P(A)|至少一次常由一次都没发生来算。
 event|两个事件的并|P(A\cup B)=P(A)+P(B)-P(AB)|$AB$ 表示交。互斥时交集概率为零。
-event|差事件|P(A\setminus B)=P(A)-P(AB)|只有 $B\subseteq A$ 才可直接减 $P(B)$。
+event|差事件|P(A\setminus B)=P(A)-P(AB)|若 $B\subseteq A$，可直接减 $P(B)$。只要 $P(B\setminus A)=0$ 也能这样算。
 event-count|排列数|A_n^k=\frac{n!}{(n-k)!}|从 $n$ 个不同对象中不放回选 $k$ 个，考虑顺序。
 event-count|组合数|\binom nk=\frac{n!}{k!(n-k)!}|不计顺序，$0\le k\le n$。
 classical|古典概型|P(A)=\frac{\#A}{\#\Omega}|有限个样本点且等可能。
@@ -32,9 +32,9 @@ uniform-dist|均匀分布|f(x)=\frac1{b-a},\quad a<x<b|$a<b$，概率等于落�
 uniform-dist|均匀的数字特征|E X=\frac{a+b}2,\quad D X=\frac{(b-a)^2}{12}|均值是区间中点。
 exponential|指数分布|f(x)=\lambda e^{-\lambda x},\quad P(X>x)=e^{-\lambda x}|$x\ge0$，$\lambda>0$ 为率参数。
 exponential|指数的数字特征|E X=\frac1{\lambda},\quad D X=\frac1{\lambda^2}|若题目给出均值，先取倒数得到率。
-exponential|无记忆性|P(X>s+t\mid X>s)=P(X>t)|$s,t\ge0$。
+exponential|无记忆性|P(X>s+t\mid X>s)=P(X>t)|$X\sim\operatorname{Exp}(\lambda)$，$s,t\ge0$。
 normal|正态密度|f(x)=\frac1{\sqrt{2\pi}\sigma}\exp\!\left[-\frac{(x-\mu)^2}{2\sigma^2}\right]|$X\sim N(\mu,\sigma^2)$ 且 $\sigma>0$。
-normal|标准化|P(X\le x)=\Phi\left(\frac{x-\mu}{\sigma}\right)|减均值除以标准差，$\Phi(-z)=1-\Phi(z)$。
+normal|标准化|P(X\le x)=\Phi\left(\frac{x-\mu}{\sigma}\right)|$X\sim N(\mu,\sigma^2)$，$\sigma>0$，减均值除以标准差，$\Phi(-z)=1-\Phi(z)$。
 transform-dist|分布函数法|F_Y(y)=P\{g(X)\le y\}|$Y=g(X)$。先判值域，函数不单调时分支解不等式。
 transform-dist|单调变换|f_Y(y)=f_X(h(y))\lvert h'(y)\rvert|$h=g^{-1}$，在值域内部可微，值域外取零。
 transform-dist|平方变换|f_{X^2}(y)=\frac{f_X(\sqrt y)+f_X(-\sqrt y)}{2\sqrt y}|$y>0$，两支都要检查是否落在支撑内。

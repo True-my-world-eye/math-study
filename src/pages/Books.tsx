@@ -4,6 +4,7 @@ import {ArrowLeft,ArrowRight,ArrowUpRight,BookOpen,ChevronLeft,ChevronRight,File
 import {PageSource} from '../ui/PageSource'
 import {website} from '../core/edition'
 import {useRoom} from '../ui/Room'
+import {SourceLibrary} from '../ui/OriginalPages'
 import {useFocusMode} from '../ui/Layout'
 import {cx,Empty,Img,Loading,Memo,Missing,PageHead,SearchBox,Segments,Star,SubjectArt} from '../ui/Kit'
 import {names,type Track,type Book,type TextRow} from '../core/model'
@@ -50,6 +51,9 @@ export function Books(){
       {website?<button className="btn" onClick={()=>selectShelf()}><X/>卸下书架</button>:<Link to="/settings" className="btn">离线管理<ArrowRight/></Link>}
     </PageHead>
     {website&&<p className="meta attached-books">从设备读取，仅本标签页可用。刷新或卸下后需重新选择文件。阅读进度和笔记仍保留在浏览器中。</p>}
+    {books.length>0&&<details className="surface pad source-switch">
+      <summary>按考点看原书</summary><SourceLibrary key={t}/>
+    </details>}
     {loading?<Loading/>:books.length?<>{cards.length>0&&<section className="surface pad tag-gateway">
       <div><h2>按考点练教材题</h2><p>本卷可按知识点筛选 {cards.length.toLocaleString('en-US')} 道习题，做完可接着看同考点的真题。</p></div>
       <Link className="btn primary" to="/books/topics"><Tags/>选择考点 <ArrowRight/></Link>
@@ -150,7 +154,7 @@ function BookIndex({b,n,jump,close}:{b:Book,n:number,jump:(n:number)=>void,close
     {panel==='text'&&<p className="meta">正文识别仅用于定位，公式请看原图。{query.trim()&&'共 '+found.length+' 页'}</p>}
     <div className="book-list" ref={ref}>
       {panel==='topics'?links.length?links.map(({topic,n:page})=><div className="index-topic" key={topic.id}>
-        <button className="book-ref" aria-current={n===page?'page':undefined} onClick={()=>jump(page)}><span>{topic.title}<small>{pageNumber(b,page)}</small></span></button>
+        <button className="book-ref" aria-current={n===page?'page':undefined} onClick={()=>jump(page)}><span>{topic.title}<small>{topic.id==='system-from-solutions'&&'相关例题 · '}{pageNumber(b,page)}</small></span></button>
         <Link className="text-link" aria-label={'精讲 · '+topic.title} to={'/topic/'+topic.id}>精讲<ArrowUpRight/></Link>
       </div>):<Empty title="没有匹配的考点">可切换到查正文，搜索本书全部章节。</Empty>:
       panel==='toc'&&numbers?(jumpTo?<button className="book-ref l1" onClick={()=>jump(jumpTo)}><span>{pageNumber(b,jumpTo)}<small>{pageTitle(b,jumpTo)}</small></span><ArrowRight/></button>:<Empty title="没有对应的正文页">本书可能略过扉页或空白页。也可在顶栏输入 PDF 页码。</Empty>):

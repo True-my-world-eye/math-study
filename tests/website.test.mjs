@@ -266,15 +266,22 @@ test('原站点更新到个人学习网站，保留旧笔记、草稿与离线�
   if(original){
     const {readdir}=await import('node:fs/promises')
     const {resolve,relative,sep}=await import('node:path')
-    const {appFile}=await import('../scripts/core-cache.mjs')
+    const {websiteFile}=await import('../scripts/core-cache.mjs')
     previous.clear()
     for(const file of await readdir(original,{recursive:true,withFileTypes:true})){
       if(!file.isFile())continue
       const path=resolve(file.parentPath,file.name),key=relative(original,path).split(sep).join('/')
-      if(!appFile(key)&&key!=='sw.js')continue
+      if(!websiteFile(key))continue
       previous.set('dist/'+key,await readFile(path))
     }
     assert(previous.has('dist/sw.js'))
+    // A previous website may precache paper files as well as application assets.
+    const manifest=previous.get('dist/sw.js').toString().match(/^const FILES=(\{.+\})$/m)
+    if(manifest)for(const [name,digest] of Object.entries(JSON.parse(manifest[1]))){
+      const body=previous.get('dist/'+name)
+      assert(body,'旧站离线资源缺失 '+name)
+      assert.equal(integrity(body),digest,'旧站离线资源不匹配 '+name)
+    }
   }
   const {page:p,go,server,context}=await session(t,{files:previous},'/',true,1300)
   await go('topic/equivalent')
@@ -291,13 +298,14 @@ test('原站点更新到个人学习网站，保留旧笔记、草稿与离线�
   // Older local builds may still look for a private library before migration.
   assert(server.missing.every(p=>p.startsWith('/local/')||p.startsWith('/documents/')),server.missing.join(','))
   server.missing.length=0
-  server.files=release.files
+  const next=process.env.MATH_UPGRADE_OWNER==='1'?await websiteFiles(false,true):release
+  server.files=next.files
   await p.evaluate(async()=>{await (await navigator.serviceWorker.ready).update()})
   await p.waitForFunction(async()=>!!(await navigator.serviceWorker.ready).waiting,null,{timeout:35000})
   assert.equal(await field.inputValue(),'32/3')
   // Load the published document, not another hash on the legacy Settings page.
   await p.goto(server.entry+'?updated=1#/settings?tab=offline')
-  const freshScript=release.files.get('dist/index.html').toString().match(/src="([^"]*assets\/index-[^"]+\.js)"/)[1]
+  const freshScript=next.files.get('dist/index.html').toString().match(/src="([^"]*assets\/index-[^"]+\.js)"/)[1]
   assert.equal(await p.locator('script[type=module]').getAttribute('src'),freshScript)
   const apply=button(p,'应用新版本')
   await visible(apply)
@@ -317,6 +325,8 @@ test('原站点更新到个人学习网站，保留旧笔记、草稿与离线�
   await go('topic/equivalent')
   await visible(memo)
   assert.equal(await memo.inputValue(),'跨版本笔记')
+  await visible(p.locator('.principle-text'))
+  if(process.env.MATH_UPGRADE_OWNER==='1')await visible(p.locator('button.original-entry'))
   await go('question/p2-2026-17?view=guide')
   await visible(p.locator('.walkthrough'))
   await noOverflow(p)

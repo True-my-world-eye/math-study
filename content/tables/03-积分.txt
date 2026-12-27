@@ -1,16 +1,16 @@
-@antiderivative|常用原函数|不定积分表 基本积分 原函数表|右栏给出条件或配凑方法。下列原函数省略积分常数，写最终结果时在每个连通区间上补上 C。
-integral-table|幂函数|\int x^\alpha\,dx=\frac{x^{\alpha+1}}{\alpha+1}|$\alpha\ne-1$，一般实指数取 $x>0$。
-integral-table|倒数|\int\frac{dx}{x}=\ln\lvert x\rvert|$x\ne0$，不可漏绝对值。
-integral-table|指数函数|\int e^x dx=e^x,\quad\int a^x dx=\frac{a^x}{\ln a}|$a>0,a\ne1$。
-integral-table|正弦与余弦|\int\sin x\,dx=-\cos x,\quad\int\cos x\,dx=\sin x|对答案求导检验负号。
-integral-table|正切与余切|\int\tan x\,dx=-\ln\lvert\cos x\rvert,\quad\int\cot x\,dx=\ln\lvert\sin x\rvert|区间内相应的分母非零。
-integral-table|正割与余割平方|\int\sec^2 x\,dx=\tan x,\quad\int\csc^2 x\,dx=-\cot x|和三角恒等式配合。
-integral-table|正割|\int\sec x\,dx=\ln\lvert\sec x+\tan x\rvert|同乘同除 $\sec x+\tan x$。
-integral-table|余割|\int\csc x\,dx=\ln\lvert\csc x-\cot x\rvert|注意减号。
-integral-table|平方和作分母|\int\frac{dx}{a^2+x^2}=\frac1a\arctan\frac xa|$a>0$。系数是 $1/a$。
-integral-table|平方差作分母|\int\frac{dx}{x^2-a^2}=\frac1{2a}\ln\left\lvert\frac{x-a}{x+a}\right\rvert|$a>0$，$x\ne\pm a$，可拆分式。
-integral-table|根号下平方差|\int\frac{dx}{\sqrt{a^2-x^2}}=\arcsin\frac xa|$a>0$，$\lvert x\rvert<a$。
-integral-table|根号下二次式|\int\frac{dx}{\sqrt{x^2\pm a^2}}=\ln\left\lvert x+\sqrt{x^2\pm a^2}\right\rvert|$a>0$，根号内严格为正。
+@antiderivative|常用原函数|不定积分表 基本积分 原函数表|C 为任意常数。在不同的连通区间上，积分常数可以分别选取。
+integral-table|幂函数|\int x^\alpha\,dx=\frac{x^{\alpha+1}}{\alpha+1}+C|$\alpha\ne-1$，一般实指数取 $x>0$。
+integral-table|倒数|\int\frac{dx}{x}=\ln\lvert x\rvert+C|$x\ne0$，不可漏绝对值。
+integral-table|指数函数|\int e^x dx=e^x+C,\quad\int a^x dx=\frac{a^x}{\ln a}+C|$a>0,a\ne1$。
+integral-table|正弦与余弦|\int\sin x\,dx=-\cos x+C,\quad\int\cos x\,dx=\sin x+C|对答案求导检验负号。
+integral-table|正切与余切|\int\tan x\,dx=-\ln\lvert\cos x\rvert+C,\quad\int\cot x\,dx=\ln\lvert\sin x\rvert+C|区间内相应的分母非零。
+integral-table|正割与余割平方|\int\sec^2 x\,dx=\tan x+C,\quad\int\csc^2 x\,dx=-\cot x+C|和三角恒等式配合。
+integral-table|正割|\int\sec x\,dx=\ln\lvert\sec x+\tan x\rvert+C|同乘同除 $\sec x+\tan x$。
+integral-table|余割|\int\csc x\,dx=\ln\lvert\csc x-\cot x\rvert+C|注意减号。
+integral-table|平方和作分母|\int\frac{dx}{a^2+x^2}=\frac1a\arctan\frac xa+C|$a>0$。系数是 $1/a$。
+integral-table|平方差作分母|\int\frac{dx}{x^2-a^2}=\frac1{2a}\ln\left\lvert\frac{x-a}{x+a}\right\rvert+C|$a>0$，$x\ne\pm a$，可拆分式。
+integral-table|根号下平方差|\int\frac{dx}{\sqrt{a^2-x^2}}=\arcsin\frac xa+C|$a>0$，$\lvert x\rvert<a$。
+integral-table|根号下二次式|\int\frac{dx}{\sqrt{x^2\pm a^2}}=\ln\left\lvert x+\sqrt{x^2\pm a^2}\right\rvert+C|$a>0$，根号内严格为正。
 
 @methods|换元与分部积分|第二类换元 万能代换 递推积分 威利斯 点火公式|换元时把变量、微分和积分上下限一起换掉。变量变换为递减函数时，微分和上下限各带来一次反向。
 substitute|凑微分|\int f(g(x))g'(x)\,dx=F(g(x))+C|$F'=f$。先比对内层导数差的常数。
@@ -20,7 +20,7 @@ radical|根号中作差|x=a\sin t,\quad\sqrt{a^2-x^2}=a\cos t|$a>0$，取 $\lver
 radical|根号中作和|x=a\tan t,\quad\sqrt{a^2+x^2}=a\sec t|$a>0$，取 $\lvert t\rvert<\pi/2$。
 trig-integral|正切半角代换|\sin x=\frac{2t}{1+t^2},\quad\cos x=\frac{1-t^2}{1+t^2},\quad dx=\frac{2dt}{1+t^2}|$t=\tan(x/2)$，跨越无定义点需分段。
 rational|重根因子|\frac{A_1}{x-a}+\cdots+\frac{A_m}{(x-a)^m}|分母含 $m$ 重线性因子时各次幂写全。
-parts|分部积分|\int u\,dv=uv-\int v\,du|先判断求导后是否变简单。
+parts|分部积分|\int u\,dv=uv-\int v\,du|取 $u=\ln x$ 时，$\int\ln x\,dx=x\ln x-x+C$，$x>0$。
 integral-parts|定积分分部|\int_a^b u\,dv=[uv]_a^b-\int_a^b v\,du|边界项常决定结果的符号。
 cyclic-parts|指数乘正弦|\int e^{ax}\sin bx\,dx=\frac{e^{ax}(a\sin bx-b\cos bx)}{a^2+b^2}+C|$a^2+b^2>0$，两次分部后移项。
 integral-parts|正弦幂递推|I_n=\int_0^{\pi/2}\sin^n x\,dx,\quad I_n=\frac{n-1}{n}I_{n-2}|整数 $n\ge2$，$I_0=\pi/2,I_1=1$。

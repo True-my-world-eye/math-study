@@ -71,3 +71,28 @@ test('严格模式不复用未交卷题，解答题优先来自专题',async()=>
     expect(r[0].items.slice(16).filter(q=>q.qid.startsWith('m-')).length).toBeGreaterThanOrEqual(3)
   }finally{await db.delete()}
 })
+
+test('抽新原创卷只打破同优先级平局，保留知识覆盖、选择项与题源',()=>{
+  let state=77239233
+  const random=()=>((state=Math.imul(1664525,state)+1013904223>>>0)/4294967296)
+  for(const track of tracks){
+    const d=dataFor(track,[],[],[]),keys=['A','B','C','D'],counts=[0,0,0,0]
+    const pool=d.original.filter(q=>q.kind==='choice')
+    const answers=pool.map(q=>[q.id,q.answer,...q.options!])
+    const coverage=new Set<string>()
+    for(let j=0;j<100;j++){
+      const items=mockExam(track,d.bank,'original',new Set(),random)
+      const chosen=items.map(e=>d.byId.get(e.qid)!)
+      expect(new Set(chosen.map(q=>q.topic)).size).toBe(22)
+      expect(pointsSum(items)).toBe(150)
+      for(const q of chosen.filter(q=>q.kind==='choice')){
+        counts[keys.indexOf(q.answer!)]++
+        coverage.add(q.id)
+      }
+    }
+    // Aggregate sanity check only. Any individual paper may repeat answers.
+    expect(Math.max(...counts)).toBeLessThan(325)
+    expect(coverage.size).toBeGreaterThan(.91*pool.length)
+    expect(pool.map(q=>[q.id,q.answer,...q.options!])).toEqual(answers)
+  }
+})

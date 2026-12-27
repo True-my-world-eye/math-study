@@ -16,4 +16,12 @@ location ^~ /math/ {
     add_header X-Content-Type-Options "nosniff" always;
     add_header Referrer-Policy "no-referrer" always;
     location = /math/start { try_files /math/start.html =404; }
+    # Keep private textbooks out of HTTP caches too. Inherit authentication.
+    location ^~ /math/reading/ {
+        try_files $uri =404;
+        types { image/webp webp; }
+        add_header Cache-Control "private, no-store" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Referrer-Policy "no-referrer" always;
+    }
 }

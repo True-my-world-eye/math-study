@@ -8,6 +8,12 @@
 .mix-head{padding:19px 22px 14px}
 .mix-head>span{color:var(--muted);font-size:13px}
 .mix-head button{margin-left:auto}
+.mix-head .mix-skip{display:none}
+@media(max-width:960px){
+ .mix-head .mix-skip{display:inline-flex;min-height:32px;font-size:13px}
+ .mix-head .mix-skip+button{margin-left:0}
+ .mix-draw{scroll-margin-top:calc(var(--topbar) + 12px)}
+}
 .mix-tabs,.mix-selection{flex-wrap:wrap;justify-content:space-between;padding:0 22px 14px}
 .mix-tabs .actions{gap:21px}
 .mix-tabs button{font-size:14.5px;font-weight:550;gap:4px;color:var(--sub);padding-block:6px;border-bottom:2px solid transparent}

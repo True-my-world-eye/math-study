@@ -4,6 +4,7 @@ import {lstat,readFile,writeFile,readdir,mkdir,mkdtemp,rename,rm} from 'node:fs/
 import {createHash} from 'node:crypto'
 import {parseArgs} from 'node:util'
 import {unzipSync} from 'fflate'
+import {checkOwnerPages} from './web-pages.mjs'
 import {websiteFile} from './core-cache.mjs'
 
 const hash=b=>createHash('sha256').update(b).digest('hex')
@@ -11,13 +12,14 @@ const root=resolve(import.meta.dirname,'..')
 const required=['index.html','start.html','sw.js','initial-theme.js','manifest.webmanifest','mark.svg','licenses.txt']
 const extra=new Set(['部署说明.md','nginx.conf.example','SHA256SUMS.txt'])
 
-export function readPackage(bytes,name,sum,clean){
+export function readPackage(bytes,name,sum,clean,include=false){
+  assert(!include||!clean,'通用网站禁止收录原页')
   const fingerprint=hash(bytes)
   assert.equal(sum.trim(),fingerprint+'  '+name,'压缩包与校验值不符，请重新构建。')
   const used=new Set()
   let total=0
   const entries=unzipSync(bytes,{filter:({name:key,originalSize})=>{
-    assert(extra.has(key)||key.startsWith('dist/')&&websiteFile(key.slice(5)),'网站包中有非预期文件。')
+    assert(extra.has(key)||key.startsWith('dist/')&&websiteFile(key.slice(5),include),'网站包中有非预期文件。')
     assert(!used.has(key.toLowerCase()),'网站包中有重复文件名。')
     used.add(key.toLowerCase())
     total+=originalSize
@@ -35,6 +37,7 @@ export function readPackage(bytes,name,sum,clean){
   }
   for(const key of [...extra,...required.map(k=>'dist/'+k)])assert(content.has(key),'网站包不完整。')
   const files=new Map([...content].filter(([key])=>key.startsWith('dist/')))
+  checkOwnerPages(files,include)
   const papers=[...files.keys()].filter(k=>k.startsWith('dist/papers/'))
   if(clean)assert.equal(papers.length,0,'通用网站中出现了个人题库。')
   else for(const n of [1,2,3]){
@@ -78,7 +81,8 @@ async function checkDirectory(base,files){
   assert(!left.size,'已有待部署目录缺少文件。请先将其另行保留。')
 }
 
-export async function stage(parent,label,files){
+export async function stage(parent,label,files,include=false){
+  checkOwnerPages(files,include)
   assert(/^[\p{L}0-9.-]+$/u.test(label)&&!label.startsWith('.'))
   assert(await directory(dirname(parent)))
   if(!await directory(parent)){
@@ -94,7 +98,7 @@ export async function stage(parent,label,files){
   const working=await mkdtemp(resolve(parent,'.prepare-'))
   try{
     for(const [key,bytes] of files){
-      assert(key==='.openai/hosting.json'||key.startsWith('dist/')&&websiteFile(key.slice(5)),'输出路径超出范围。')
+      assert(key==='.openai/hosting.json'||key.startsWith('dist/')&&websiteFile(key.slice(5),include),'输出路径超出范围。')
       const file=resolve(working,key)
       await mkdir(dirname(file),{recursive:true})
       await writeFile(file,bytes,{flag:'wx'})
@@ -118,13 +122,14 @@ export async function stage(parent,label,files){
 }
 
 if(import.meta.main){
-  const {values:flags}=parseArgs({options:{public:{type:'boolean'},'sites-from':{type:'string'}}})
+  const {values:flags}=parseArgs({options:{public:{type:'boolean'},'with-pages':{type:'boolean'},'sites-from':{type:'string'}}})
   const version=JSON.parse(await readFile(resolve(root,'package.json'))).version
-  const edition=flags.public?'通用网站':'个人学习网站'
+  const include=!!flags['with-pages']
+  const edition=flags.public?'通用网站':include?'仅本人网站-含教材原页':'个人学习网站'
   const name='考研数学复习室-'+version+'-'+edition+'.zip'
   const path=resolve(root,'成品',name)
   const zip=await readFile(path)
-  const {files,fingerprint}=readPackage(zip,name,await readFile(path+'.sha256','utf8'),flags.public)
+  const {files,fingerprint}=readPackage(zip,name,await readFile(path+'.sha256','utf8'),flags.public,include)
   let label=edition+'-'+version+'-'+fingerprint.slice(0,12)
   if(flags['sites-from']){
     const conf=resolve(flags['sites-from'],'.openai/hosting.json')
@@ -132,7 +137,7 @@ if(import.meta.main){
     files.set('.openai/hosting.json',binding)
     label+='-sites-'+hash(binding).slice(0,8)
   }
-  const result=await stage(resolve(root,'成品/待部署'),label,files)
+  const result=await stage(resolve(root,'成品/待部署'),label,files,include)
   console.log(result.created?'待部署目录已生成。':'已复核现有待部署目录。',files.size,'个文件，未联网发布。')
   console.log(result.path)
   console.log('静态服务器的站点目录',resolve(result.path,'dist'))

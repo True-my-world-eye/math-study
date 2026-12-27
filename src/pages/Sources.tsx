@@ -3,6 +3,7 @@ import {ArrowRight,ExternalLink,FileText,LibraryBig,ListChecks} from 'lucide-rea
 import {useRoom} from '../ui/Room'
 import {Crumbs,PageHead,Section} from '../ui/Kit'
 import {independent} from '../core/library'
+import {primaryRows,hasPrimary,pageFiles} from '../core/primary'
 import {names,origin} from '../core/model'
 import {labs} from '../labs/catalog'
 import {edition,website,withExams} from '../core/edition'
@@ -27,12 +28,13 @@ export default function Sources(){
   const pages=data.books.reduce((n,b)=>n+b.count,0)
   return <>
     <Crumbs items={['资料来源与使用说明']}/>
-    <PageHead title="资料来源与使用说明" sub={'复习室 3.1 · '+edition+'　｜　收录至 2027 招生年度'}><Link className="btn" to="/scope"><ListChecks/>三卷范围</Link></PageHead>
+    <PageHead title="资料来源与使用说明" sub={'复习室 3.2 · '+(hasPrimary?'本人网站（含教材选页）':edition)+'　｜　收录至 2027 招生年度'}><Link className="btn" to="/scope"><ListChecks/>三卷范围</Link></PageHead>
     <div className="study-columns">
       <div className="stack">
         <section className="surface pad source-doc">
           <Section title="当前资料"/>
           <h3>站内讲义与题目</h3>
+          <p>讲义由复习室按考点独立编写，先说明定义、前提与用途，再用图解和例题说明。高数主要对照武忠祥《高等数学基础篇》，部分考点参照张宇《基础 30 讲》，线代和概率统计对照方浩《就这点事》基础篇。「其他教材与课程」可查其他讲义和公开课。</p>
           <p><Link className="text-link accent" to="/resources">学习资源<ArrowRight/></Link> 按章提供 {Object.keys(openings).length} 篇导读，配有变式与推导。全库关联 {Object.keys(chineseCourses).length} 个中文课程入口、{new Set(further.map(r=>r.url)).size} 个英文小节。外部资料用于延伸阅读，开放时间及登录要求由各站点决定。</p>
           <p>三卷共用一套考点索引，包含 {independent.topics.length} 个考点、{independent.questions.length} 道独立编写的练习和 {labs.length} 个交互实验与工具。当前{names[t]}可见 {data.topics.length} 个考点和 {data.original.length} 道原创题。复习范围按公开资料整理，报考以当年正式考试大纲为准。</p>
           <p>从<Link className="text-link accent" to="/study/basics">预备课</Link>补基础，或到<Link className="text-link accent" to="/study/map">先修地图</Link>查前一步。考点讲解配图解、两道辨析和一题找错。它们与卷面成绩分开记录，查看提示和独立做对也会区分。</p>
@@ -44,7 +46,10 @@ export default function Sources(){
           <h3>按考点找题</h3>
           <p><Link className="text-link accent" to="/textbooks">纸书对照</Link> 标出六册讲义的正文页，引用 2027 年版武忠祥《高等数学基础篇》、张宇《基础 30 讲》和方浩《就这点事》系列。按题号查阅的 1000 题均为 2027 版，660 题中数三用 2026 版，数一和数二用 2027 版。这里记录的是页码和考点线索，印次不同时请核对章节。</p>
           <p>一道真题可以同时关联多个考点。例如需要先求拐点再算旋转体体积的题，从两个考点都能找到。章节练习按题目去重，成绩统计只记主考点所在的章节。早年试卷保留重复出现的题目和原编号。</p>
-          {website?<><h3>讲义与延伸阅读</h3><p>本站含完整讲义、公式与例题，章内附公开课程入口。网站不含私人教材。要看原页和配套习题，请在<Link className="text-link accent" to="/books">随身书架</Link>选择自己设备上的书架文件。原页不上传，刷新后需要重新选择。</p></>:<><h3>教材原页</h3>
+          {website?<><h3>教材原页</h3>
+            {hasPrimary&&<p>本版选收 {Object.keys(pageFiles??{}).length} 张教材原页，仅限本人使用，打开时联网读取。
+              {primaryRows.filter(v=>v.kind==='主讲原页').length} 个考点可查主讲页。「二元函数二阶泰勒公式」「经济模型中的微分方程」「单位球面上的二次型最值」提供先修阅读，「由解反求方程组」提供相关例题，完整方法见站内讲义。</p>}
+            <p>要看整本教材、全文检索或配套习题，请在<Link className="text-link accent" to="/books">{hasPrimary?'教材书架':'随身书架'}</Link>选择设备上的书架文件。本机文件按需读取，不上传，刷新后需要重新选择。</p></>:<><h3>教材原页</h3>
           <p>{pages?'已接入个人提供的 '+data.books.length+' 本扫描教材，共 '+pages.toLocaleString('en-US')+' 页。':'当前未加载个人教材。'}讲义标明参考书对应小节或章首，教材配练可按卷种和考点找题。个人书架包含武忠祥、张宇、方浩等老师的资料。张宇《经典 1000 题》与《基础过关 660》按手头版本逐题配对，数三的 660 使用 2026 版。题库名中的数字和实收题量会有差异。文字识别用于关键词索引，尤其要回到原图核对上下标、根号、积分限和条件。</p></>}
           <h3>判分与实验</h3>
           <p>单选、判断按当前选项顺序核对。原创与部分历年单值填空可输入分数、根式等算式。计算结果按相对误差十亿分之一核对，接近零时允许绝对误差 10⁻¹²。建议保留精确值。区间、多空、解答题及无法识别的写法请对照解析自评。原创题分步建议分与早年练习估分仅供练习。计算器、函数图与近似数值用于验证思路，证明题仍需完整论证。</p>
@@ -65,7 +70,7 @@ export default function Sources(){
         <div className="surface side-links"><h3><LibraryBig/>个人学习</h3>
           <p>真题整理供个人学习。分享练习时请使用空白同卷码，接收方需要有相应题目。学习记录可在不同站点之间用备份文件转移。</p>
           <Link to="/settings">设置、备份与离线副本<ArrowRight/></Link>
-          {!website&&<Link to="/books">教材书架<ArrowRight/></Link>}
+          {(!website||hasPrimary)&&<Link to="/books">教材书架<ArrowRight/></Link>}
         </div>
       </aside>
     </div>

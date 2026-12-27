@@ -3,15 +3,15 @@ triple|三重积分与区域投影|1|211|先一后二 先二后一 立体区域
 \iiint_\Omega f\,\mathrm dV=\iint_D\left[\int_{z_1(x,y)}^{z_2(x,y)} f(x,y,z)\,\mathrm dz\right]\mathrm dA
 先通过上下曲面相交或不等式相容性求投影。若水平截面更简单，也可先积 $x,y$ 再积 $z$。|不要把投影面积直接当成体积。上下界互换的部位必须切开，保证每段下界不高于上界。
 第一卦限内 $x+y+z\le1$ 投影到 $xy$ 面后的面积为|1/2|1/6|1|1/3|投影为两直角边均为一的直角三角形，$1/6$ 是原立体体积。
-在单位立方体 $[0,1]^3$ 上求 $\iiint (x+y+z)\,\mathrm dV$。|3/2|三个变量的积分对称，每项为 $1/2$。
+在单位立方体 $[0,1]^3$ 上求 $\iiint (x+y+z)\,\mathrm dV$。|3/2|三项在立方体上的积分相等。以 $x$ 项为例，固定 $x$ 时截面积为 $1$，所以积分为 $\int_0^1x\,\mathrm dx=1/2$。|总积分为 $3\cdot1/2=3/2$。
 求 $\Omega=\{x,y,z\ge0:x+y+z\le1\}$ 上的 $\iiint_\Omega z\,\mathrm dV$。|固定 $z$ 时，水平截面为直角边长 $1-z$ 的等腰直角三角形。|因此积分为 $\tfrac12\int_0^1 z(1-z)^2\,\mathrm dz$。|展开积分得 $\tfrac12(1/2-2/3+1/4)=1/24$。
 
 cylindrical|柱面坐标与球面坐标|1|212|柱坐标 球坐标 体积元 极角
 绕轴对称时用半径、高度和方位角。若区域围绕球心分布，可用到球心的距离、从 $z$ 轴正向量取的极角和方位角。
 \mathrm dV=r\,\mathrm dr\,\mathrm d\theta\,\mathrm dz=\rho^2\sin\varphi\,\mathrm d\rho\,\mathrm d\varphi\,\mathrm d\theta
 约定 $\varphi$ 是与 $z$ 正轴的夹角，$z=\rho\cos\varphi$，$r=\rho\sin\varphi$。球给半径界，圆锥常给角度界。|球坐标的 $\rho$ 是到原点的距离，柱面坐标的 $r$ 是到轴的距离。体积元的系数不同。
-单位球的上半球体，对应极角 $\varphi$ 的范围为|[0,\pi/2]|[0,\pi]|[\pi/2,\pi]|[0,2\pi]|上半球 $z\ge0$，要求 $\cos\varphi\ge0$ 且 $\varphi\in[0,\pi]$。
-求圆柱 $x^2+y^2\le1,\ 0\le z\le2$ 上 $\iiint (x^2+y^2)\,\mathrm dV$。|\pi|化成 $2\cdot2\pi\int_0^1 r^3\,\mathrm dr$。
+单位球的上半球体，从 $z$ 轴正方向开始度量的球坐标极角 $\varphi$ 的范围为|[0,\pi/2]|[0,\pi]|[\pi/2,\pi]|[0,2\pi]|上半球 $z\ge0$，要求 $\cos\varphi\ge0$ 且 $\varphi\in[0,\pi]$。
+求圆柱 $x^2+y^2\le1,\ 0\le z\le2$ 上 $\iiint (x^2+y^2)\,\mathrm dV$。|\pi|柱坐标下 $x^2+y^2=r^2$，$\mathrm dV=r\,\mathrm dr\,\mathrm d\theta\,\mathrm dz$。半径从 $0$ 到 $1$，绕一周，高度为 $2$。|积分为 $2\cdot2\pi\int_0^1r^3\,\mathrm dr=4\pi\cdot1/4=\pi$。
 求半径为 $R$ 的实心球上 $\iiint(x^2+y^2+z^2)\,\mathrm dV$，球心在原点。|球坐标下被积函数为 $\rho^2$，乘体积元得到 $\rho^4\sin\varphi$。|两个角分别遍历 $[0,2\pi]$ 和 $[0,\pi]$，角积分乘积为 $4\pi$。|径向积分为 $R^5/5$，故结果是 $4\pi R^5/5$。
 
 line-one|第一类曲线积分|1|215|对弧长积分 线密度 质量
@@ -19,7 +19,7 @@ line-one|第一类曲线积分|1|215|对弧长积分 线密度 质量
 \int_L f\,\mathrm ds=\int_\alpha^\beta f(r(t))\lVert r'(t)\rVert\,\mathrm dt,\qquad \alpha<\beta
 先选不重复描线的分段光滑参数式。将坐标与弧微元全部换成参数，按增大的参数方向积分。|弧微元使用速度的模，换向不变。不能把 $\mathrm ds$ 直接当作 $\mathrm dx$。
 同一条简单曲线反向后，$\int_L f\,\mathrm ds$ 怎样变化？|不变|一定变号且值改变|变为原来的两倍|始终变成零|弧长是非负几何量，同一处的函数值也未变。
-单位圆上 $\oint_L x^2\,\mathrm ds$ 等于多少？|\pi|由对称性它等于 $\oint_L(x^2+y^2)\,\mathrm ds$ 的一半。
+单位圆上 $\oint_L x^2\,\mathrm ds$ 等于多少？|\pi|单位圆关于 $y=x$ 对称，故 $x^2$ 与 $y^2$ 对弧长的积分相等。|两积分之和为 $\oint_L(x^2+y^2)\,\mathrm ds=\oint_L1\,\mathrm ds=2\pi$，所以各为 $\pi$。
 求抛物线 $y=x^2,\ 0\le x\le1$ 上的 $\int_L x\,\mathrm ds$。|用 $x$ 作参数，$\mathrm ds=\sqrt{1+4x^2}\,\mathrm dx$。|令 $u=1+4x^2$，得到 $\tfrac18\int_1^5 u^{1/2}\,\mathrm du$。|结果为 $(5\sqrt5-1)/12$。
 
 line-two|第二类曲线积分与功|1|216|对坐标曲线积分 环流 有向曲线
@@ -27,39 +27,39 @@ line-two|第二类曲线积分与功|1|216|对坐标曲线积分 环流 有向�
 \int_L P\,\mathrm dx+Q\,\mathrm dy+R\,\mathrm dz=\int_a^b\boldsymbol F(r(t))\cdot r'(t)\,\mathrm dt
 先确认起点、终点与方向。将每个坐标和对应微分分别代入。也可取单位切向量与向量场点积后对弧长积分。|沿水平线 $\mathrm dy=0$，沿竖直线 $\mathrm dx=0$。并非所在直线上的所有坐标和函数值都为零。
 路径从 $(0,0)$ 到 $(1,0)$ 沿横轴，$\int_L x\,\mathrm dx+y\,\mathrm dy$ 为|1/2|1|-1/2|0|沿横轴 $\mathrm dy=0$，剩下 $\int_0^1 x\,\mathrm dx=1/2$。
-沿单位圆逆时针一周计算 $\oint_L x\,\mathrm dy-y\,\mathrm dx$。|2\pi|参数化后被积式为 $(\cos^2t+\sin^2t)\,\mathrm dt$。
+沿单位圆逆时针一周计算 $\oint_L x\,\mathrm dy-y\,\mathrm dx$。|2\pi|逆时针取 $x=\cos t$、$y=\sin t$，其中 $0\le t\le2\pi$，得 $\mathrm dx=-\sin t\,\mathrm dt$、$\mathrm dy=\cos t\,\mathrm dt$。|代入得 $x\,\mathrm dy-y\,\mathrm dx=(\cos^2t+\sin^2t)\,\mathrm dt=\mathrm dt$。积分一周得 $2\pi$。
 沿抛物线 $y=x^2$ 从 $(0,0)$ 到 $(1,1)$ 求 $\int_L y\,\mathrm dx+2x\,\mathrm dy$。|令 $x=t,y=t^2$，$0\le t\le1$ 与方向一致。|代入得 $t^2+2t(2t)=5t^2$。|积分为 $5/3$，沿反向则为 $-5/3$。
 
 green|格林公式与正向边界|1|217|Green 面积 环量 正向 补线
 把区域切成很多小块，相邻边上的环流方向相反而抵消，最后只留下外边界和孔洞边界。
 \oint_{\partial D^+}P\,\mathrm dx+Q\,\mathrm dy=\iint_D(Q_x-P_y)\,\mathrm dA
 区域边界分段光滑，$P,Q$ 在包含区域的开集上有连续一阶偏导。正向行进时区域在左边，外圈逆时针、内圈顺时针。|开曲线要先补成闭路并扣回补线积分。若区域内有奇点，不能直接跨过奇点使用公式。
-顺时针绕单位圆计算 $\oint x\,\mathrm dy$。|-\pi|\pi|2\pi|0|逆时针时 $Q_x-P_y=1$，积分等于圆面积，反向取负。
-逆时针绕矩形 $[0,2]\times[0,3]$ 计算 $\oint(-y\,\mathrm dx+x\,\mathrm dy)$。|12|旋度标量为二，乘面积六。
+顺时针绕单位圆计算 $\oint x\,\mathrm dy$。|-\pi|\pi|2\pi|0|令 $P=0,Q=x$，有 $Q_x-P_y=1$。按格林公式的正向，即逆时针积分，结果为单位圆盘面积 $\pi$。|题目要求顺时针，第二类曲线积分反向变号，故为 $-\pi$。
+逆时针绕矩形 $[0,2]\times[0,3]$ 计算 $\oint(-y\,\mathrm dx+x\,\mathrm dy)$。|12|取 $P=-y,Q=x$，偏导连续，且矩形边界为逆时针正向。格林公式中的 $Q_x-P_y=1-(-1)=2$。|于是 $\oint(P\,\mathrm dx+Q\,\mathrm dy)=\iint_D2\,\mathrm dA=2\cdot2\cdot3=12$。
 沿上半单位圆从 $(1,0)$ 到 $(-1,0)$，求 $\int_L (x-y)\,\mathrm dx+(x+y)\,\mathrm dy$。|沿横轴从 $-1$ 补到 $1$，形成上半圆的正向边界。|$Q_x-P_y=2$，故闭路积分为 $2\cdot\pi/2=\pi$。|补线段积分为 $\int_{-1}^1x\,\mathrm dx=0$，原积分即 $\pi$。
 
 potential|路径无关与势函数|1|217|全微分 原函数 保守场 闭曲线
 一旦找到势函数，积分只需要知道起点和终点。路径怎样绕行便不再重要。
 P=U_x,\ Q=U_y\Rightarrow\int_A^B P\,\mathrm dx+Q\,\mathrm dy=U(B)-U(A)
 在单连通区域内，$P,Q$ 有连续一阶偏导时，$P_y=Q_x$ 可推出路径无关。先对 $P$ 积分，再用 $Q$ 补齐。|挖去原点的平面并非单连通。局部旋度为零不自动保证绕孔一周的环流为零。
-$P=2xy,\ Q=x^2+3y^2$ 的势函数可以取|x^2y+y^3|xy^2+y^3|2xy+x^2|x^2y+3y^2|对 $x^2y+y^3$ 分别求两偏导便恢复 $P,Q$。
-求任意分段光滑路径上 $\int_{(0,0)}^{(1,2)}y\,\mathrm dx+x\,\mathrm dy$。|2|微分式恰为 $\mathrm d(xy)$，取终点值减起点值。
+$P=2xy,\ Q=x^2+3y^2$ 的势函数可以取|x^2y+y^3|xy^2+y^3|2xy+x^2|x^2y+3y^2|由 $U_x=2xy$ 得 $U=x^2y+g(y)$。对 $y$ 求导，$U_y=x^2+g'(y)$。|与 $Q=x^2+3y^2$ 比较，得 $g(y)=y^3+C$。取 $C=0$ 得 $U=x^2y+y^3$。
+求任意分段光滑路径上 $\int_{(0,0)}^{(1,2)}y\,\mathrm dx+x\,\mathrm dy$。|2|用乘积微分公式认出 $y\,\mathrm dx+x\,\mathrm dy=\mathrm d(xy)$。势函数 $xy$ 在全平面有定义，故积分与路径无关。|终点值减起点值为 $1\cdot2-0\cdot0=2$。
 在不含原点的平面，分析 $\frac{-y\,\mathrm dx+x\,\mathrm dy}{x^2+y^2}$ 是否全局路径无关。|逐项求导可验 $P_y=Q_x=(y^2-x^2)/(x^2+y^2)^2$。|取逆时针单位圆 $x=\cos t,y=\sin t$，积分化成 $\int_0^{2\pi}1\,\mathrm dt=2\pi$。|闭路积分非零，故并不全局路径无关。原点处的空洞是关键。
 
 surface-one|第一类曲面积分|1|222|对面积曲面积分 面密度 曲面面积
 把一小块曲面投影到平面，投影一般比原面小。面积因子负责把这部分缩小补回来。
 z=g(x,y),\quad \mathrm dS=\sqrt{1+g_x^2+g_y^2}\,\mathrm dx\,\mathrm dy
 曲面能写成单值图形时，先求投影，再把被积式中的 $z$ 换成 $g(x,y)$。多层曲面分开计算。|第一类积分不需要定向，不能因为取下侧而添加负号。若投影重叠，要检查是否已分层。
-平面 $z=x+y$ 上的面积微元是|\sqrt3\,\mathrm dx\,\mathrm dy|\sqrt2\,\mathrm dx\,\mathrm dy|3\,\mathrm dx\,\mathrm dy|\mathrm dx\,\mathrm dy|两个偏导均为一，根号内是 $1+1+1$。
+平面 $z=x+y$ 上的面积微元是|\sqrt3\,\mathrm dx\,\mathrm dy|\sqrt2\,\mathrm dx\,\mathrm dy|3\,\mathrm dx\,\mathrm dy|\mathrm dx\,\mathrm dy|曲面为 $z=z(x,y)$ 时，面积元是 $\sqrt{1+z_x^2+z_y^2}\,\mathrm dx\,\mathrm dy$。|本题 $z_x=z_y=1$，故为 $\sqrt3\,\mathrm dx\,\mathrm dy$。只写 $\mathrm dx\,\mathrm dy$ 得到的是水平投影面积元。
 半径二的球面上 $\iint_S 1\,\mathrm dS$ 等于多少？|16\pi|球面积是 $4\pi R^2$。
 求 $z=x+y$ 在 $x\ge0,y\ge0,x+y\le1$ 上方那部分的 $\iint_S z\,\mathrm dS$。|面积微元为 $\sqrt3\,\mathrm dx\,\mathrm dy$，$z$ 换成 $x+y$。|利用三角形对称性化为 $2\sqrt3\int_0^1 x(1-x)\,\mathrm dx$。|结果为 $\sqrt3/3$。
 
 flux|第二类曲面积分与通量|1|223|有向曲面 对坐标曲面积分 法向量 流量
 通量只累加穿过曲面的那部分向量。如果把曲面的正侧翻过来，同样的流动就从流出变成流入。
-\iint_S\boldsymbol F\cdot\boldsymbol n\,\mathrm dS=\iint_D(-Pg_x-Qg_y+R)\,\mathrm dx\,\mathrm dy
+S:z=g(x,y)\ \text{取上侧},\quad\iint_S\boldsymbol F\cdot\boldsymbol n\,\mathrm dS=\iint_D(-Pg_x-Qg_y+R)\,\mathrm dx\,\mathrm dy
 右式用于 $z=g(x,y)$ 的上侧，$\boldsymbol n$ 为单位法向量，场为 $(P,Q,R)$。取下侧时整式变号。|使用 $(-g_x,-g_y,1)$ 已经包含面积伸缩，不要再乘一次面积因子。
 常向量场 $(0,0,2)$ 穿过单位水平正方形向上侧的通量为|2|-2|0|4|法向为 $(0,0,1)$，点积为二，面积为一。
-向量场 $(0,0,1)$ 穿过单位上半球面外侧的通量为多少？|\pi|投影到单位圆盘后积分为面积 $\pi$。
+向量场 $(0,0,1)$ 穿过单位上半球面外侧的通量为多少？|\pi|外法向量的竖直分量 $n_z$ 非负，故 $\boldsymbol F\cdot\boldsymbol n\,\mathrm dS=n_z\,\mathrm dS=\mathrm dx\,\mathrm dy$。|上半球在水平面投影成单位圆盘，通量为 $\iint_{x^2+y^2\le1}1\,\mathrm dx\,\mathrm dy=\pi$。
 求场 $(x,y,z)$ 穿过第一卦限平面片 $x+y+z=1$ 上侧的通量。|把 $z$ 写为 $1-x-y$，有向面积向量为 $(1,1,1)\,\mathrm dx\,\mathrm dy$。|点积为 $x+y+z=1$。|投影为面积 $1/2$ 的三角形，故通量为 $1/2$。
 
 oriented|两类曲线积分与曲面积分的转换|1|223|方向余弦 单位切向量 单位法向量 第一类 第二类 关系
@@ -74,24 +74,24 @@ gauss|高斯公式与补面|1|224|Gauss 散度定理 通量 封闭曲面
 闭曲面的净流出量等于体内各点局部源强的总和。缺一片面时，先把缺口封住，再减掉补面通量。
 \oiint_{\partial\Omega}\boldsymbol F\cdot\boldsymbol n\,\mathrm dS=\iiint_\Omega(P_x+Q_y+R_z)\,\mathrm dV
 场在包含立体的邻域连续可微，边界分片光滑，法向取外侧。先检查奇点，再算散度与体积积分。|补底面时外法向可能向下。若原曲面指定内侧，先统一向外计算再变号。
-$\boldsymbol F=(x,y,z)$ 通过单位球面外侧的通量为|4\pi|4\pi/3|0|12\pi|散度为三，乘球体积 $4\pi/3$。
-求 $(2x,-y,z)$ 通过单位立方体外侧的总通量。|2|散度恒为 $2-1+1=2$，体积为一。
+$\boldsymbol F=(x,y,z)$ 通过单位球面外侧的通量为|4\pi|4\pi/3|0|12\pi|球面封闭、法向向外，场处处光滑。由高斯公式，通量等于球体内散度的三重积分。|$\nabla\cdot\boldsymbol F=1+1+1=3$，故通量为 $3(4\pi/3)=4\pi$。$4\pi/3$ 只算出了体积。
+求 $(2x,-y,z)$ 通过单位立方体外侧的总通量。|2|立方体表面封闭且取外侧，可用高斯公式。逐分量求导得 $\nabla\cdot\boldsymbol F=2-1+1=2$。|体积为 $1$，总通量为 $\iiint_V2\,\mathrm dV=2$。
 求 $\boldsymbol F=(x,y,z+1)$ 通过单位上半球面外侧的通量。|补底圆盘 $z=0$ 得闭面，散度为三，半球体积为 $2\pi/3$，闭面通量为 $2\pi$。|底面外法向向下，通量为 $-\pi$。|所求曲面通量为 $2\pi-(-\pi)=3\pi$。
 
 stokes|斯托克斯公式|1|218|Stokes 空间闭路 环流 旋度通量
 空间闭路的环流可以用跨在它上面的任意合适曲面来算。若边界本身是平面曲线，选平面片通常最省事。
 \oint_{\partial S}\boldsymbol F\cdot\mathrm d\boldsymbol r=\iint_S(\nabla\times\boldsymbol F)\cdot\boldsymbol n\,\mathrm dS
 场在曲面附近连续可微，曲面可定向且分片光滑。右手四指沿边界方向弯曲时，大拇指给出相应的法向。|选新曲面前先检查是否穿过奇点。换了法向也必须换边界方向。
-从上看，沿平面 $z=0$ 的单位圆逆时针一周，场 $(-y,x,0)$ 的环流为|2\pi|\pi|0|-2\pi|向上法向对应逆时针，旋度为 $(0,0,2)$，点积乘圆面积即可。
-场 $(-y/2,x/2,0)$ 沿半径二的水平圆从上看逆时针一周，求环流。|4\pi|旋度的第三分量为一，通量等于圆的面积。
+从上看，沿平面 $z=0$ 的单位圆逆时针一周，场 $(-y,x,0)$ 的环流为|2\pi|\pi|0|-2\pi|从上看逆时针，对应向上的单位法向量 $(0,0,1)$。由斯托克斯公式，环流等于旋度穿过圆盘的通量。|旋度的竖直分量为 $1-(-1)=2$，所以环流为 $2\pi$。法向若向下，边界的正向也会反过来。
+场 $(-y/2,x/2,0)$ 沿半径二的水平圆从上看逆时针一周，求环流。|4\pi|以水平圆盘为曲面，按右手定则取向上法向。$\boldsymbol F=(-y/2,x/2,0)$ 的旋度为 $(0,0,1/2-(-1/2))=(0,0,1)$。|由斯托克斯公式，环流为 $\iint_D1\,\mathrm dA$，即半径 $2$ 的圆盘面积 $4\pi$。
 求 $\boldsymbol F=(z,x,y)$ 沿第一卦限平面 $x+y+z=1$ 的边界从上看逆时针的环流。|旋度为 $(1,1,1)$，取该平面三角形作跨界曲面。|向上的面积向量为 $(1,1,1)\,\mathrm dx\,\mathrm dy$，点积为三。|投影三角形面积为 $1/2$，故答案为 $3/2$。
 
 field|散度与旋度|1|229|向量场 div curl 场论
 散度是一个数，描述局部净流出。旋度是一个向量，记录局部旋转的方向和强弱。先看结果应是什么类型。
 \nabla\cdot F=P_x+Q_y+R_z,\qquad\nabla\times F=(R_y-Q_z,P_z-R_x,Q_x-P_y)
 把向量场按 $P,Q,R$ 顺序写出。散度取同坐标偏导相加，旋度按循环次序交叉相减。|旋度中间分量是 $P_z-R_x$。某点散度为零并不意味着该点向量场为零。
-场 $F=(-y,x,0)$ 的旋度为|(0,0,2)|(0,0,0)|(0,0,-2)|(1,1,0)|第三分量为 $1-(-1)=2$，其余两个分量为零。
-求 $F=(x^2,xy,yz)$ 在 $(1,2,3)$ 的散度。|5|散度为 $2x+x+y$，代入得五。
+场 $F=(-y,x,0)$ 的旋度为|(0,0,2)|(0,0,0)|(0,0,-2)|(1,1,0)|设 $\boldsymbol F=(P,Q,R)$。本题 $R=0$ 且 $P,Q$ 均不含 $z$，故旋度的前两分量均为零。|第三分量按 $Q_x-P_y$ 的顺序计算，为 $1-(-1)=2$，故旋度为 $(0,0,2)$。
+求 $F=(x^2,xy,yz)$ 在 $(1,2,3)$ 的散度。|5|散度按分量对应的变量求偏导再相加，$\nabla\cdot\boldsymbol F=\partial_x(x^2)+\partial_y(xy)+\partial_z(yz)=2x+x+y$。|在 $(1,2,3)$ 处为 $2\cdot1+1+2=5$。末项对 $z$ 求导后只剩 $y$。
 设标量函数 $u$ 的二阶偏导连续，证明 $\nabla\times(\nabla u)=0$。|令 $P=u_x,Q=u_y,R=u_z$。|旋度三个分量分别为 $u_{zy}-u_{yz}$、$u_{xz}-u_{zx}$、$u_{yx}-u_{xy}$。|由连续混合偏导可以交换顺序，每个分量都等于零。
 
 inertia|重积分与转动惯量|1|227|质量矩 物理应用 面密度 转轴
@@ -99,5 +99,5 @@ inertia|重积分与转动惯量|1|227|质量矩 物理应用 面密度 转轴
 J_L=\int r_\perp^2\,\mathrm dm,\quad J_z=\iint_D(x^2+y^2)\rho(x,y)\,\mathrm dA
 面密度对应面积微元，体密度对应体积微元。质心是一阶矩除以总质量，转动惯量是二阶矩，不再除以质量。|绕横轴时用到横轴的垂距。在平面内这个距离是 $\lvert y\rvert$，不是 $\lvert x\rvert$。
 位于 $(3,4,0)$ 的质量为二的质点，绕 $z$ 轴转动惯量为|50|25|10|32|到 $z$ 轴的距离为五，平方后乘以二。
-单位正方形 $[0,1]^2$ 面密度为一，求绕横轴的转动惯量。|1/3|积分为 $\int_0^1\int_0^1 y^2\,\mathrm dy\,\mathrm dx$。
+单位正方形 $[0,1]^2$ 面密度为一，求绕横轴的转动惯量。|1/3|点 $(x,y)$ 到横轴的距离为 $y$，面密度为 $1$，所以转动惯量微元为 $y^2\,\mathrm dx\,\mathrm dy$。|先积 $y$，$\int_0^1y^2\,\mathrm dy=1/3$，再积 $x$ 得 $(1/3)\cdot1=1/3$。
 均匀圆盘质量 $M$、半径 $R$，求绕过圆心且垂直盘面轴线的转动惯量。|面密度 $\rho=M/(\pi R^2)$，用极坐标表示盘面。|有 $J=\rho\int_0^{2\pi}\int_0^Rr^3\,\mathrm dr\,\mathrm d\theta=\rho\pi R^4/2$。|代入密度得 $MR^2/2$。

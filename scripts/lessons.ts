@@ -35,9 +35,9 @@ export function readLessons(){
       const [id,title,scopeText,pg,aliases='']=l[0].split('|')
       const fail=(m:string):never=>{throw Error(file+' / '+id+' '+m)}
       if(l.length!==7)fail('应有 7 行，实际 '+l.length)
-      const fields=(i:number,n:number)=>{
+      const fields=(i:number,n:number,multi=false)=>{
         const a=l[i].split('|').map(s=>s.trim())
-        if(a.length!==n||a.some(x=>!x))fail('第 '+(i+1)+' 行应有 '+n+' 栏，实际 '+a.length+' '+l[i])
+        if((multi?a.length<n:a.length!==n)||a.some(x=>!x))fail('第 '+(i+1)+' 行应有'+(multi?'至少':' ')+n+' 栏，实际 '+a.length+' '+l[i])
         return a
       }
       const scope=scopeText as Scope
@@ -48,8 +48,8 @@ export function readLessons(){
       const [guide,trap]=fields(3,2)
       const topic={id,title,chapter,scope,page,aliases,intuition:l[1],formula:l[2],guide,trap}
       topics.push(topic)
-      const [mc,right,b,c,d,reason]=fields(4,6)
-      const [fill,answer,why]=fields(5,3)
+      const [mc,right,b,c,d,...reason]=fields(4,6,true)
+      const [fill,answer,...why]=fields(5,3,true)
       const [written,...steps]=l[6].split('|').map(s=>s.trim())
       if(steps.length<2||steps.some(s=>!s))fail('解答步骤不全')
       const options=[right,b,c,d].map(mathValue)
@@ -60,8 +60,8 @@ export function readLessons(){
       }
       const base={scope,chapter,topic:id}
       questions.push(
-        {...base,id:id+'-c',kind:'choice',points:5,prompt:mc,options,answer:answerLetters[options.indexOf(mathValue(right))],steps:[reason]},
-        {...base,id:id+'-f',kind:'fill',points:5,prompt:fill,answer:mathValue(answer),steps:[why]},
+        {...base,id:id+'-c',kind:'choice',points:5,prompt:mc,options,answer:answerLetters[options.indexOf(mathValue(right))],steps:reason},
+        {...base,id:id+'-f',kind:'fill',points:5,prompt:fill,answer:mathValue(answer),steps:why},
         {...base,id:id+'-w',kind:'written',points:12,prompt:written,steps},
       )
     }

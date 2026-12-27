@@ -8,7 +8,8 @@ export type Resource='repair'|'foundation'|'check'|'topic'|'formula'|'question'|
 // -1 records an explanation viewed before answering. Other values are stable choice indices.
 export type CheckLane='basic'|'variant'
 export type CheckDay={day:string,basic?:number,variant?:number}
-export type CheckLog={stamp:string,days:CheckDay[]}
+export type CheckRevision={stamp:string,days:CheckDay[]}
+export type CheckLog=CheckRevision&{archive?:CheckRevision[]}
 export type SingleAnswer={response:string,flag:boolean,paperWork:boolean}
 export type ChangeLog={stamp:string,days:{day:string,line:number,text?:string}[]}
 export type ChangeDraft={stamp:string,day:string,text:string,token:string}

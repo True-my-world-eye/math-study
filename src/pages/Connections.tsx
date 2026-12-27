@@ -37,7 +37,7 @@ function Choose({close}:{close:()=>void}){
   </Dialog>
 }
 
-function Example({item,current}:{item:Connection,current:string}){
+function Example({item,current,returnMap}:{item:Connection,current:string,returnMap:string}){
   const [open,show]=useState(false)
   const {from,why,ask,answer}=item
   return <article className="surface pad map-case" data-from={from} data-to={current}>
@@ -54,9 +54,9 @@ function Example({item,current}:{item:Connection,current:string}){
       {open&&<div className="map-derivation"><Rich s={answer}/></div>}
     </div>
     <div className="actions map-actions">
-      <Link className="btn" to={readSource(from)}><BookOpen/>{foundationTitles.has(from)?'读预备课':'回看先修讲义'}</Link>
+      <Link className="btn" to={readSource(from)} state={{returnMap}}><BookOpen/>{foundationTitles.has(from)?'读预备课':'回看先修讲义'}</Link>
       {!foundationTitles.has(from)&&<Link to={quizLink(from)} className="btn">测测基础</Link>}
-      <Link className="btn primary" to={readSource(current)}>读当前考点<ArrowRight/></Link>
+      <Link className="btn primary" to={readSource(current)} state={{returnMap}}>读当前考点<ArrowRight/></Link>
     </div>
   </article>
 }
@@ -69,6 +69,7 @@ function Connections({view:v}:{view:MapView}){
   const future=destinations(data,current.id)
   const status=(id:string)=>statusOf(data,h,id,today)
   const move=(source:string,via=trail)=>mapLink(goal.id,source,via,paper?.id)
+  const returnMap=move(pick.from)
   const prev=(i:number)=>move(path[i+1]?.id??'',trail.slice(0,i))
   const deep=trail.length>0
   const prior=!foundationTitles.has(pick.from)
@@ -85,7 +86,7 @@ function Connections({view:v}:{view:MapView}){
       <div className="actions">
         {paper&&<Link to={solutionLink(paper.id)} className="text-link accent map-return"><CornerDownLeft/>回到 {origin(paper)}</Link>}
         <Link className="btn" to={'/study/today?topic='+goal.id}>学这一课</Link>
-        <Link className="btn" to={readSource(goal.id)}>目标讲义<ArrowUpRight/></Link>
+        <Link className="btn" to={readSource(goal.id)} state={{returnMap}}>目标讲义<ArrowUpRight/></Link>
       </div>
     </div>
     {deep&&<nav className="map-trail" aria-label="回查路径">
@@ -111,7 +112,7 @@ function Connections({view:v}:{view:MapView}){
         {prior?<Link className="text-link accent map-further" to={move('',[...trail,pick.from])}><GitBranch/>继续往前查<ArrowRight/></Link>:
           <Link className="text-link accent map-further" to={readSource(pick.from)}>从这节预备课开始<ArrowRight/></Link>}
       </section>
-      <Example item={pick} current={current.id} key={current.id+'-'+pick.from}/>
+      <Example item={pick} current={current.id} returnMap={returnMap} key={current.id+'-'+pick.from}/>
     </div>
     <div className="map-more">
       {past.length>1&&<details className="surface pad map-order">
@@ -122,7 +123,7 @@ function Connections({view:v}:{view:MapView}){
             <span className="meta">{String(i+1).padStart(2,'0')}</span>
             <Link to={mapLink(goal.id,'',trace(goal.id,id),paper?.id)}>{titleOf(id)}</Link>
             <span className="meta">{status(id)}</span>
-            <Link to={readSource(id)} className="text-link">讲义<ArrowUpRight/></Link>
+            <Link to={readSource(id)} state={{returnMap}} className="text-link">讲义<ArrowUpRight/></Link>
           </li>)}
         </ol>
       </details>}
