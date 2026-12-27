@@ -1,0 +1,41 @@
+@ode|微分方程的识别与通解|可分离 一阶线性 齐次方程 常系数 特征方程 特解|先判断阶数、线性与齐次性。一阶方程先找变量代换，高阶常系数线性方程先写特征多项式。
+separate|可分离变量|y'=g(x)h(y)\Rightarrow\int\frac{dy}{h(y)}=\int g(x)\,dx+C|除以 $h(y)$ 时另查 $h(y)=0$ 的常值解。
+homogeneous|一阶齐次方程|y'=F(y/x),\quad y=ux\Rightarrow xu'=F(u)-u|在 $x\ne0$ 的区间内讨论。
+linear-ode|积分因子|y'+P(x)y=Q(x),\quad \mu=e^{\int P(x)\,dx}|两边乘 $\mu$，左端成为 $(\mu y)'$。
+linear-ode|一阶线性通解|y=\mu^{-1}\left[\int\mu Q\,dx+C\right]|$P,Q$ 连续。初值只在最后代入一次。
+bernoulli|伯努利方程|y'+Py=Qy^n,\quad z=y^{1-n}|$n\ne0,1$，除幂时注意零解与取值域。
+exact-ode|全微分方程|P\,dx+Q\,dy=0,\quad P_y=Q_x|单连通域且偏导连续，找 $u_x=P,u_y=Q$，令 $u=C$。
+order-reduce|缺自变量|p(y)=y',\quad y''=p\,dp/dy|局部可用 $y$ 作自变量。若缺 $y$，令 $p(x)=y'$。
+characteristic|两不同实根|y=C_1e^{r_1 x}+C_2e^{r_2 x}|二阶常系数齐次，特征根 $r_1\ne r_2$。
+characteristic|二重实根|y=(C_1+C_2 x)e^{rx}|第二个解多乘一个 $x$。
+characteristic|共轭根|y=e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)|特征根 $\alpha\pm i\beta$，$\beta\ne0$。
+particular|指数乘多项式|P_m(x)e^{ax}\ \leadsto\ y_p=x^s Q_m(x)e^{ax}|$s$ 为 $a$ 的特征根重数。非根取零，$Q_m$ 从常数项写全。
+superposition|非齐次通解|y=y_h+y_p|齐次通解加任一特解，最后代初值。
+
+@series|级数收敛与求和|常数项级数 交错级数 收敛半径 幂级数 傅里叶级数|判敛先看通项是否趋于零，再分正项、变号与幂级数。幂级数收敛半径不包含对端点的判断。
+series|通项必要条件|\sum a_n\text{ 收敛}\Rightarrow\lim a_n=0|逆命题不成立，调和级数是反例。
+geometric|等比级数|\sum_{n=0}^\infty aq^n=\frac a{1-q}|$\lvert q\rvert<1$。从 $n=1$ 开始要去掉首项。
+series-compare|幂函数标尺|\sum_{n=1}^{\infty}n^{-p}\text{ 收敛}\iff p>1|常与正项极限比较法搭配。
+ratio-root|比值与根值|L=\lim\left\lvert\frac{a_{n+1}}{a_n}\right\rvert\quad\text{或}\quad L=\lim\sqrt[n]{\lvert a_n\rvert}|极限存在，$L<1$ 绝对收敛，$L>1$ 发散，等于一另判。
+alternating|交错余项|\left\lvert\sum_{k=n+1}^\infty(-1)^k b_k\right\rvert\le b_{n+1}|$b_k$ 非负、单调递减到零。
+radius|收敛半径|R=\lim\left\lvert\frac{a_n}{a_{n+1}}\right\rvert|对 $\sum a_n(x-x_0)^n$，比值有定义且极限存在。
+power-sum|几何级数求导|\sum_{n=1}^{\infty} n x^{n-1}=\frac1{(1-x)^2}|$\lvert x\rvert<1$，错位后校对下标。
+maclaurin|对数幂级数|\ln(1+x)=\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}n x^n|$-1<x\le1$，右端条件收敛。
+binomial-series|二项展开|(1+x)^a=\sum_{n=0}^\infty\binom an x^n|$\lvert x\rvert<1$，非负整数幂时截成多项式。
+fourier|傅里叶余弦系数|a_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos(nx)\,dx|周期 $2\pi$，常数项为 $a_0/2$，奇函数时全为零。
+fourier|傅里叶正弦系数|b_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin(nx)\,dx|$n\ge1$，偶函数时全为零。
+dirichlet|间断点处的和|S(x)=\frac{f(x-0)+f(x+0)}2|周期延拓满足狄利克雷条件，端点也取两侧平均。
+
+@economics|经济应用与逐期变化|价格 弹性 边际 成本 需求 利润 剩余 差分方程|先固定自变量。以价格为变量和以销量为变量时，收益函数的导数有不同的单位和经济意义。
+marginal|总收益|R(q)=q\,p(q)|$q$ 为销量，$p(q)$ 为反需求函数。
+marginal|边际收益|R'(q)=p(q)+q p'(q)|不要把对价格求导当成对产量求导。
+marginal|利润最大|\Pi(q)=R(q)-C(q),\quad\Pi'(q)=0|内部可导极大值的必要条件，另查边界与可行域。
+marginal|平均成本|\bar C(q)=\frac{C(q)}q,\quad\bar C'=\frac{qC'-C}{q^2}|$q>0$。内部驻点上边际成本等于平均成本。
+elasticity|需求价格弹性|E(p)=-\frac{p Q'(p)}{Q(p)}|采用下降需求弹性为正的约定，$p,Q>0$。
+elasticity|价格与收益|\frac d{dp}[pQ(p)]=Q(p)[1-E(p)]|$E>1$ 时微量提价使收益下降。
+surplus|还原成本|C(q)=C(0)+\int_0^q MC(u)\,du|边际成本求积分后加固定成本。
+surplus|消费者剩余|CS=\int_0^{q_*}p_d(q)\,dq-p_*q_*|均衡价格 $p_*$ 下需求曲线与价格线夹域面积。
+surplus|生产者剩余|PS=p_*q_*-\int_0^{q_*}p_s(q)\,dq|$p_s$ 为反供给函数。
+economic-ode|连续调整|p'=k(p_*-p),\quad p(t)=p_*+(p_0-p_*)e^{-kt}|$k>0$ 时趋向均衡价格。
+difference|常系数一阶差分|y_{n+1}=ay_n+b,\quad y_n=a^ny_0+b\frac{1-a^n}{1-a}|$a\ne1$。$a=1$ 时 $y_n=y_0+nb$。
+difference-force|逐期输入|y_n=a^n y_0+\sum_{j=0}^{n-1}a^{n-1-j}g_j|对应 $y_{j+1}=ay_j+g_j$，最新输入的系数为一。

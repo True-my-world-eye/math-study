@@ -1,0 +1,19 @@
+# Insert both locations inside the HTTPS server block. Include the standard
+# mime.types in http. Copy dist/ contents into /srv/www/math/, or change root
+# and the /math/ prefix together. Keep the password file outside the web root.
+location = /math { return 301 /math/; }
+location ^~ /math/ {
+    auth_basic "Math study";
+    auth_basic_user_file /etc/nginx/math.htpasswd;
+    root /srv/www;
+    index index.html;
+    try_files $uri $uri/ =404;
+    autoindex off;
+    gzip on;
+    gzip_vary on;
+    gzip_types text/css text/javascript application/javascript application/json image/svg+xml application/manifest+json;
+    add_header Cache-Control "private, no-cache" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "no-referrer" always;
+    location = /math/start { try_files /math/start.html =404; }
+}

@@ -1,0 +1,40 @@
+@derivatives|基本导数与求导法则|求导表 初等函数求导 反函数 复合函数|先辨认最外层运算。换成复合函数 u(x) 后，外层求导结果还要乘内层导数。
+derivative-rules|常数与幂|(C)'=0,\quad(x^\alpha)'=\alpha x^{\alpha-1}|一般实指数先看 $x>0$。
+derivative-rules|指数函数|(e^x)'=e^x,\quad(a^x)'=a^x\ln a|$a>0$ 为常数。
+derivative-rules|对数函数|(\ln\lvert x\rvert)'=\frac1x,\quad(\log_a x)'=\frac1{x\ln a}|前式 $x\ne0$。后式 $x>0,a>0,a\ne1$。
+derivative-rules|正弦与余弦|(\sin x)'=\cos x,\quad(\cos x)'=-\sin x|余弦求导带负号。
+derivative-rules|正切与余切|(\tan x)'=\sec^2 x,\quad(\cot x)'=-\csc^2 x|排除各自分母为零的点。
+derivative-rules|正割与余割|(\sec x)'=\sec x\tan x,\quad(\csc x)'=-\csc x\cot x|由倒数法则可推出。
+inverse-derivative|反正弦与反余弦|(\arcsin x)'=-(\arccos x)'=\frac1{\sqrt{1-x^2}}|$-1<x<1$。
+inverse-derivative|反正切|(\arctan x)'=\frac1{1+x^2}|定义域为全体实数。
+derivative-rules|乘法与除法|(uv)'=u'v+uv',\quad\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}|商的分母 $v\ne0$。
+chain|复合与反函数|[f(g(x))]'=f'(g(x))g'(x),\quad(f^{-1})'(y)=\frac1{f'(x)}|后式 $y=f(x)$，反函数连续且 $f'(x)\ne0$。
+log-diff|幂指函数|(u^v)'=u^v\left(v'\ln u+v\frac{u'}u\right)|$u>0$，底与指数都随自变量改变。
+higher|莱布尼茨公式|(uv)^{(n)}=\sum_{k=0}^n\binom nk u^{(k)}v^{(n-k)}|多项式超过自身次数的导数为零。
+
+@analysis|中值定理与导数应用|罗尔 柯西 洛必达 单调 凹凸 渐近线|先画出区间并标注端点、驻点和不可导点。定理要求的连续区间和可导区间往往不同。
+derivative|导数定义|f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}h|内点的两侧极限相同且有限。
+tangent|切线方程|y-f(a)=f'(a)(x-a)|斜率有限。过已知点时先确认切点。
+parametric|参数方程|\frac{dy}{dx}=\frac{\dot y}{\dot x},\quad\frac{d^2y}{dx^2}=\frac{\ddot y\dot x-\dot y\ddot x}{\dot x^3}|对参数求导，$\dot x\ne0$。
+implicit|隐函数|y'=-\frac{F_x}{F_y}|$F(x,y)=0$，偏导连续，$F_y\ne0$。
+rolle|罗尔定理|f(a)=f(b)\Rightarrow f'(\xi)=0|闭区间连续，开区间可导，$\xi\in(a,b)$。
+lagrange|拉格朗日中值定理|f(b)-f(a)=f'(\xi)(b-a)|同样的连续与可导条件，$a<\xi<b$。
+cauchy|柯西中值定理|\Delta f\,g'(\xi)=\Delta g\,f'(\xi)|两函数均满足区间条件。写成交叉乘积避免除零。
+extrema|二阶判别|f'(a)=0,\quad f''(a)>0\Rightarrow\text{极小}|内点二阶可导。小于零为极大，等于零需另判。
+concavity|拐点检查|f''(x):\ +\longleftrightarrow -|连续点两侧凹凸性发生变化。单独 $f''(a)=0$ 不够。
+asymptote|斜渐近线|k=\lim\frac{f(x)}x,\quad b=\lim[f(x)-kx]|分别令 $x\to\pm\infty$。两极限有限且 $k\ne0$。
+curvature|平面曲线曲率|K=\frac{\lvert y''\rvert}{[1+(y')^2]^{3/2}},\quad \rho=\frac1K|曲率半径公式要求 $K>0$。
+
+@multi|多元微分与极值|偏微分 偏导 梯度 条件极值 二阶微分|判断极值先检查函数定义域和约束，再分内部、边界与端点。二阶判别针对无约束的内部驻点。
+partial|偏导数|f_x(a,b)=\lim_{h\to0}\frac{f(a+h,b)-f(a,b)}h|固定其他变量，检查定义域。
+total|全微分|\mathrm dz=f_x\,\mathrm dx+f_y\,\mathrm dy|函数在该点可微。两个偏导存在不足以保证。
+multi-chain|复合函数|\frac{dz}{dt}=f_x x'(t)+f_y y'(t)|$z=f(x(t),y(t))$，各层可微。
+multi-chain|二阶链式法则|z''=f_{xx}x'^2+2f_{xy}x'y'+f_{yy}y'^2+f_x x''+f_y y''|$f$ 二阶连续可微，路径二阶可导。
+mixed|交换求导次序|f_{xy}=f_{yx}|混合偏导在该点邻域内连续是充分条件。
+implicit-multi|一个隐方程|z_x=-\frac{F_x}{F_z},\quad z_y=-\frac{F_y}{F_z}|$F(x,y,z)=0$，$F$ 连续可微且 $F_z\ne0$。
+implicit-system|隐方程组|J_{(u,v)}\binom{u_x}{v_x}=-\binom{F_x}{G_x}|隐方程 $F=G=0$，偏导连续，雅可比矩阵可逆。
+hessian|二阶判别式|D=f_{xx}f_{yy}-f_{xy}^2|在二阶偏导连续的内部驻点，$D<0$ 为鞍点。
+hessian|极小或极大|D>0,\quad f_{xx}>0\Rightarrow\text{极小}|$D>0$ 且 $f_{xx}<0$ 为极大。$D=0$ 另判。
+lagrange-mult|拉格朗日乘子|f_x=\lambda g_x,\quad f_y=\lambda g_y,\quad g=0|光滑约束，$(g_x,g_y)\ne(0,0)$。另查奇点。
+gradient|方向导数|D_{\boldsymbol e}f=\nabla f\cdot\boldsymbol e|函数可微，方向向量 $\boldsymbol e$ 要单位化。
+taylor-two|二阶主部|\Delta f=\nabla f^T h+\tfrac12 h^T Hh+o(\lVert h\rVert^2)|在基点取梯度与海森矩阵，函数二阶连续可微。

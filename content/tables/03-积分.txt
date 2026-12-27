@@ -1,0 +1,66 @@
+@antiderivative|常用原函数|不定积分表 基本积分 原函数表|右栏给出条件或配凑方法。下列原函数省略积分常数，写最终结果时在每个连通区间上补上 C。
+integral-table|幂函数|\int x^\alpha\,dx=\frac{x^{\alpha+1}}{\alpha+1}|$\alpha\ne-1$，一般实指数取 $x>0$。
+integral-table|倒数|\int\frac{dx}{x}=\ln\lvert x\rvert|$x\ne0$，不可漏绝对值。
+integral-table|指数函数|\int e^x dx=e^x,\quad\int a^x dx=\frac{a^x}{\ln a}|$a>0,a\ne1$。
+integral-table|正弦与余弦|\int\sin x\,dx=-\cos x,\quad\int\cos x\,dx=\sin x|对答案求导检验负号。
+integral-table|正切与余切|\int\tan x\,dx=-\ln\lvert\cos x\rvert,\quad\int\cot x\,dx=\ln\lvert\sin x\rvert|区间内相应的分母非零。
+integral-table|正割与余割平方|\int\sec^2 x\,dx=\tan x,\quad\int\csc^2 x\,dx=-\cot x|和三角恒等式配合。
+integral-table|正割|\int\sec x\,dx=\ln\lvert\sec x+\tan x\rvert|同乘同除 $\sec x+\tan x$。
+integral-table|余割|\int\csc x\,dx=\ln\lvert\csc x-\cot x\rvert|注意减号。
+integral-table|平方和作分母|\int\frac{dx}{a^2+x^2}=\frac1a\arctan\frac xa|$a>0$。系数是 $1/a$。
+integral-table|平方差作分母|\int\frac{dx}{x^2-a^2}=\frac1{2a}\ln\left\lvert\frac{x-a}{x+a}\right\rvert|$a>0$，$x\ne\pm a$，可拆分式。
+integral-table|根号下平方差|\int\frac{dx}{\sqrt{a^2-x^2}}=\arcsin\frac xa|$a>0$，$\lvert x\rvert<a$。
+integral-table|根号下二次式|\int\frac{dx}{\sqrt{x^2\pm a^2}}=\ln\left\lvert x+\sqrt{x^2\pm a^2}\right\rvert|$a>0$，根号内严格为正。
+
+@methods|换元与分部积分|第二类换元 万能代换 递推积分 威利斯 点火公式|换元时把变量、微分和积分上下限一起换掉。变量变换为递减函数时，微分和上下限各带来一次反向。
+substitute|凑微分|\int f(g(x))g'(x)\,dx=F(g(x))+C|$F'=f$。先比对内层导数差的常数。
+substitute|对数导数|\int\frac{f'(x)}{f(x)}\,dx=\ln\lvert f(x)\rvert+C|区间内 $f\ne0$。
+substitute-two|根号作变量|t=\sqrt[n]{ax+b},\quad dx=\frac n a t^{n-1}dt|$a\ne0$，选定允许的根值和区间。
+radical|根号中作差|x=a\sin t,\quad\sqrt{a^2-x^2}=a\cos t|$a>0$，取 $\lvert t\rvert\le\pi/2$。
+radical|根号中作和|x=a\tan t,\quad\sqrt{a^2+x^2}=a\sec t|$a>0$，取 $\lvert t\rvert<\pi/2$。
+trig-integral|正切半角代换|\sin x=\frac{2t}{1+t^2},\quad\cos x=\frac{1-t^2}{1+t^2},\quad dx=\frac{2dt}{1+t^2}|$t=\tan(x/2)$，跨越无定义点需分段。
+rational|重根因子|\frac{A_1}{x-a}+\cdots+\frac{A_m}{(x-a)^m}|分母含 $m$ 重线性因子时各次幂写全。
+parts|分部积分|\int u\,dv=uv-\int v\,du|先判断求导后是否变简单。
+integral-parts|定积分分部|\int_a^b u\,dv=[uv]_a^b-\int_a^b v\,du|边界项常决定结果的符号。
+cyclic-parts|指数乘正弦|\int e^{ax}\sin bx\,dx=\frac{e^{ax}(a\sin bx-b\cos bx)}{a^2+b^2}+C|$a^2+b^2>0$，两次分部后移项。
+integral-parts|正弦幂递推|I_n=\int_0^{\pi/2}\sin^n x\,dx,\quad I_n=\frac{n-1}{n}I_{n-2}|整数 $n\ge2$，$I_0=\pi/2,I_1=1$。
+symmetry|正弦余弦幂|\int_0^{\pi/2}\cos^n x\,dx=I_n|令 $t=\pi/2-x$。偶次带 $\pi/2$，奇次不带。
+
+@definite|定积分与反常积分|变限积分 积分中值 反常积分 p判别 对称性|先看区间和奇点。遇到内部奇点分别求两侧反常积分，不能把两个发散部分相抵。
+riemann|等分求和|\lim_{n\to\infty}\frac1n\sum_{k=1}^n f\left(\frac kn\right)=\int_0^1 f(x)\,dx|$f$ 在 $[0,1]$ 上黎曼可积。
+newton|牛顿–莱布尼茨|\int_a^b f(x)\,dx=F(b)-F(a)|$f$ 连续且 $F'=f$。
+variable-limit|变动两端|\frac d{dx}\int_{u(x)}^{v(x)}f(t)\,dt=f(v)v'-f(u)u'|$f$ 连续，两端可导，内层只含积分变量。
+def-change|换元公式|\int_{\alpha}^{\beta} f(g(t))g'(t)\,dt=\int_{g(\alpha)}^{g(\beta)}f(x)\,dx|$f$ 连续，$g$ 连续可导。
+mean-integral|积分平均值|\frac1{b-a}\int_a^b f(x)\,dx=f(\xi)|$f$ 在 $[a,b]$ 连续，$a<b$，$\xi\in[a,b]$。
+integral-bound|绝对值估计|\left\lvert\int_a^b f\right\rvert\le\int_a^b\lvert f\rvert\le M(b-a)|$a\le b$ 且 $\lvert f\rvert\le M$。
+symmetry|关于中点对称|\int_a^b f(x)\,dx=\int_a^b f(a+b-x)\,dx|两式相加常可消去分母。
+symmetry|奇偶性|\int_{-a}^a f(x)\,dx=\int_0^a [f(x)+f(-x)]\,dx|$a>0$。奇函数为零，偶函数取两倍。
+improper|无穷区间|\int_1^{\infty}\frac{dx}{x^p}=\frac1{p-1}\quad(p>1)|$p\le1$ 发散。
+singular|零点奇性|\int_0^1\frac{dx}{x^p}=\frac1{1-p}\quad(p<1)|$p\ge1$ 发散。与无穷区间相反。
+comparison-integral|极限比较|\lim\frac{f(x)}{g(x)}=c,\quad0<c<\infty|奇点附近 $f,g>0$，两积分同敛散。
+
+@geometry|积分的几何与物理应用|平面面积 旋转体 圆环法 弧长 旋转曲面 功 压力 形心|把对象切成薄片，先写出一片的面积、体积或受力。若相交、换边或跨轴，先分段再积分。
+area|两曲线夹面积|S=\int_a^b\lvert f(x)-g(x)\rvert\,dx|竖直切片，上减下。
+polar-area|极坐标面积|S=\tfrac12\int_\alpha^\beta[R^2(\theta)-r^2(\theta)]\,d\theta|外半径 $R\ge r\ge0$，区域恰扫一次。
+volume|旋转体圆环法|V=\pi\int_a^b(R^2-r^2)\,dx|垂直旋转轴切，半径量到轴的距离。
+shell|圆柱壳法|V=2\pi\int_a^b x h(x)\,dx|区域在 $x\ge0$ 一侧，绕 $y$ 轴转，$h$ 为壳高。
+section|已知横截面|V=\int_a^b S(x)\,dx|$S(x)$ 取垂直于 $x$ 轴的截面积。
+arc|直角坐标弧长|s=\int_a^b\sqrt{1+[y'(x)]^2}\,dx|分段光滑，$a<b$。
+arc|参数与极坐标弧元|ds=\sqrt{\dot x^2+\dot y^2}\,dt,\quad ds=\sqrt{r^2+(r')^2}\,d\theta|参数递增，极径对角度求导。
+surface-area|旋转曲面面积|S=2\pi\int_L R\,ds|$R$ 为到轴的距离，排除重复覆盖。
+work|变力做功|W=\int_a^b F(x)\,dx|$F$ 是沿位移正向的分量，符号有意义。
+pressure|液体静压力|P=\rho g\int_a^b h(y)w(y)\,dy|竖直平板，$h$ 是距液面的深度，$w$ 是条宽。
+centroid|均匀薄片形心|\bar x=\frac{\iint_D x\,dA}{S},\quad\bar y=\frac{\iint_D y\,dA}{S}|$S$ 为非零面积。对称轴可直接确定一个坐标。
+
+@double|二重积分与换序|积分区域 二重积分 极坐标 对称性 二重反常积分|换序前把内外层上下限写成联立不等式，再做新方向的投影。切片遇到边界交点时检查是否需要分段。
+double|区域面积|S=\iint_D 1\,dx\,dy|可用来验证换序后的范围。
+cartesian|先积纵坐标|\int_a^b dx\int_{u(x)}^{v(x)}f(x,y)\,dy|固定 $x$，从下界 $u$ 到上界 $v$。
+order|先积横坐标|\int_c^d dy\int_{s(y)}^{t(y)}f(x,y)\,dx|固定 $y$，从左界 $s$ 到右界 $t$。
+order|三角域换序|\int_0^1dx\int_0^x f\,dy=\int_0^1dy\int_y^1 f\,dx|原区域 $0\le y\le x\le1$。$f$ 连续。
+polar|极坐标|x=r\cos\theta,\quad y=r\sin\theta,\quad dA=r\,dr\,d\theta|$r\ge0$，面积元多乘一个 $r$。
+polar|偏心圆|x^2+y^2\le 2ax\iff0\le r\le2a\cos\theta|$a>0$，取 $-\pi/2\le\theta\le\pi/2$。
+double-sym|交换对称性|\iint_D f(x,y)\,dA=\iint_D f(y,x)\,dA|$D$ 关于 $y=x$ 对称。
+double-sym|轴对称奇函数|\iint_D f(x,y)\,dA=0|例如 $D$ 关于 $y$ 轴对称且 $f(-x,y)=-f(x,y)$。
+double-mean|积分中值|\iint_D f\,dA=f(\xi,\eta)S|有界闭连通区域上连续，面积 $S>0$。
+double|矩形上分离|\iint_{I\times J} g(x)h(y)\,dA=\int_I g\,dx\int_J h\,dy|范围是直积，函数可分离且积分存在。
+double-improper|圆外区域|\iint_{r\ge1}r^{-p}\,dA=2\pi\int_1^\infty r^{1-p}dr|无穷远处收敛条件是 $p>2$。

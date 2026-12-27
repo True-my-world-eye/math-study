@@ -1,0 +1,55 @@
+@trig|三角恒等式|倍角 和差化积 积化和差 正余弦 反三角|三角函数求导和取极限都用弧度制。先看能否降幂或消去相同的项。
+elementary-function|基本关系|\sin^2x+\cos^2x=1,\quad1+\tan^2x=\sec^2x|有正切的等式要排除 $\cos x=0$。
+elementary-function|和差角正弦|\sin(a\pm b)=\sin a\cos b\pm\cos a\sin b|符号和左侧一致。
+elementary-function|和差角余弦|\cos(a\pm b)=\cos a\cos b\mp\sin a\sin b|右侧符号与左侧相反。
+elementary-function|和差角正切|\tan(a\pm b)=\frac{\tan a\pm\tan b}{1\mp\tan a\tan b}|各正切有定义，分母非零。
+trig-limit|二倍角|\sin 2x=2\sin x\cos x,\quad\cos 2x=\cos^2x-\sin^2x|看见正弦余弦相乘可尝试合并。
+trig-limit|降幂|\sin^2x=\frac{1-\cos2x}{2},\quad\cos^2x=\frac{1+\cos2x}{2}|平方积分与 $1-\cos x$ 常用。
+integral-table|积化和差 · 正弦|\sin a\sin b=\tfrac12[\cos(a-b)-\cos(a+b)]|两项相减。
+integral-table|积化和差 · 余弦|\cos a\cos b=\tfrac12[\cos(a-b)+\cos(a+b)]|两项相加。
+integral-table|积化和差 · 混合|\sin a\cos b=\tfrac12[\sin(a+b)+\sin(a-b)]|先写正弦的角。
+elementary-function|和差化积|\sin a-\sin b=2\cos\frac{a+b}{2}\sin\frac{a-b}{2}|两个相近的正弦值相减。
+elementary-function|余弦之差|\cos a-\cos b=-2\sin\frac{a+b}{2}\sin\frac{a-b}{2}|开头有负号。
+inverse-derivative|反三角主值|\arcsin x+\arccos x=\frac{\pi}{2}|$-1\le x\le1$，反余弦值在 $[0,\pi]$。
+
+@algebra|代数变形与数列求和|因式分解 完全平方 等比数列 等差数列|求极限前先化简，遇到根式考虑乘共轭式，遇到取对数先查真数。
+rationalize|平方差|a^2-b^2=(a-b)(a+b)|有理化时留意共轭式是否为零。
+rationalize|幂差|a^n-b^n=(a-b)\sum_{k=0}^{n-1}a^{n-1-k}b^k|$n$ 为正整数。
+higher|二项式定理|(a+b)^n=\sum_{k=0}^n\binom nk a^{n-k}b^k|$n$ 为非负整数，系数可直接用于高阶导。
+elementary-function|对数换底|\log_a x=\frac{\ln x}{\ln a}|$a>0$ 且 $a\ne1$，$x>0$。
+log-diff|对数运算|\ln(xy)=\ln x+\ln y,\quad\ln x^a=a\ln x|此处取 $x,y>0$。
+recurrence|等差前项和|S_n=\frac{n(a_1+a_n)}2|公差不变，项数按首尾都计。
+recurrence|等比前项和|\sum_{k=0}^{n-1}q^k=\frac{1-q^n}{1-q}|$q\ne1$。若 $q=1$，和为 $n$。
+riemann|自然数求和|\sum_{k=1}^n k=\frac{n(n+1)}2|除以 $n^2$ 后极限为 $1/2$。
+riemann|平方和|\sum_{k=1}^n k^2=\frac{n(n+1)(2n+1)}6|最高次项为 $n^3/3$。
+riemann|立方和|\sum_{k=1}^n k^3=\left[\frac{n(n+1)}2\right]^2|先求和，再平方。
+inequality|均值不等式|\frac{a+b}{2}\ge\sqrt{ab}|$a,b\ge0$，等号当且仅当 $a=b$。
+squeeze|三角不等式|\big\lvert\lvert a\rvert-\lvert b\rvert\big\rvert\le\lvert a-b\rvert\le\lvert a\rvert+\lvert b\rvert|用上界夹逼，用下界排除分母趋零。
+
+@limits|常用等价无穷小|等价代换 同阶 高阶 无穷小 抵消|以下均取 u 趋于零。乘除因子可用等价量替换，加减项先检查主项是否抵消。
+equivalent|一次三角函数|\sin u\sim u,\quad\tan u\sim u|角度必须以弧度计。
+equivalent|一次反三角函数|\arcsin u\sim u,\quad\arctan u\sim u|允许复合内层 $u=u(x)$。
+equivalent|余弦缺项|1-\cos u\sim\tfrac12u^2|二阶，交换减数与被减数要变号。
+equivalent|指数与对数|e^u-1\sim u,\quad\ln(1+u)\sim u|对数真数趋于 $1$。
+equivalent|一般指数|a^u-1\sim u\ln a|$a>0$，$a\ne1$ 为常数。
+equivalent|一般幂|(1+u)^\alpha-1\sim\alpha u|$\alpha\ne0$ 为常数。
+taylor-limit|正弦与自变量|u-\sin u\sim\tfrac16u^3|一次项消去，保留三次项。
+taylor-limit|正切与自变量|\tan u-u\sim\tfrac13u^3|正号。反过来相减需变号。
+taylor-limit|正切与正弦|\tan u-\sin u\sim\tfrac12u^3|也可提取 $\tan u(1-\cos u)$。
+taylor-limit|反三角余项|\arcsin u-u\sim\frac{u^3}6,\quad u-\arctan u\sim\frac{u^3}3|注意两式减法的前后顺序。
+taylor-limit|指数与对数余项|e^u-1-u\sim\tfrac12u^2,\quad u-\ln(1+u)\sim\tfrac12u^2|相减后从二次项判断阶数。
+power-limit|幂指型|a(x)^{b(x)}=\exp[b(x)\ln a(x)]|$a(x)>0$。若 $a\to1$，检查 $b(a-1)$。
+
+@taylor|零点附近的展开|麦克劳林 泰勒 皮亚诺 展开式|以下自变量都趋于零。小 o 表示与标明的幂相比高阶，保留到第一次出现非零系数为止。
+taylor-limit|自然指数|e^x=\sum_{k=0}^{n}\frac{x^k}{k!}+o(x^n)|每阶系数为 $1/k!$。
+taylor-limit|自然对数|\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\frac{x^4}4+o(x^4)|符号交替，分母是次数。
+taylor-limit|正弦|\sin x=x-\frac{x^3}{6}+\frac{x^5}{120}+o(x^5)|仅出现奇次幂。
+taylor-limit|余弦|\cos x=1-\frac{x^2}{2}+\frac{x^4}{24}-\frac{x^6}{720}+o(x^6)|常数项不能丢。
+taylor-limit|正切|\tan x=x+\frac{x^3}3+\frac{2x^5}{15}+o(x^5)|可由正弦除以余弦得到。
+taylor-limit|反正切|\arctan x=x-\frac{x^3}3+\frac{x^5}5+o(x^5)|先展开导数，再积分。
+taylor-limit|反正弦|\arcsin x=x+\frac{x^3}6+\frac{3x^5}{40}+o(x^5)|与正弦的三次项异号。
+taylor-limit|倒数|\frac1{1-x}=1+x+x^2+\cdots+x^n+o(x^n)|换成 $1+x$ 作分母时令 $x\mapsto-x$。
+taylor-limit|平方根|\sqrt{1+x}=1+\tfrac12x-\tfrac18x^2+\tfrac1{16}x^3+o(x^3)|复合代入后按原变量重新排序。
+taylor-limit|实数幂|(1+x)^a=1+ax+\frac{a(a-1)}{2}x^2+o(x^2)|$a$ 固定，零点附近取正底。
+coefficient|读高阶导|f^{(n)}(0)=n!a_n|$a_n$ 为麦克劳林多项式中 $x^n$ 的系数。
+taylor-bound|误差上界|\lvert R_n(x)\rvert\le\frac{M}{(n+1)!}\lvert x-a\rvert^{n+1}|区间上有 $n+1$ 阶导数，其绝对值不超过 $M$。

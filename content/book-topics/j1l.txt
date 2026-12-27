@@ -1,0 +1,150 @@
+361 det-row vandermonde
+362 det-sign cofactor pre-poly
+363 det-row cofactor
+364 det-recursive det-sign det-row
+365 elementary det-product
+366 det-linear det-sign
+367 det-product det-linear
+368 elementary mat-multiply
+369 rank-one mat-power
+370 mat-power block
+371 inverse mat-power
+372 mat-multiply inverse
+373 inverse elementary
+374 inverse mat-multiply
+375 rank det-row
+376 mat-power block
+377 adjoint det-product
+378 adjoint inverse
+379 inverse mat-power
+380 mat-power inverse pre-seq
+381 inverse span
+382 inverse mat-multiply
+383 elementary rank
+384 rank-product inverse
+385 independent rank
+386 independent det-product
+387 span independent
+388 max-independent rank
+389 max-independent elementary
+390 independent pre-all
+391 equivalent-group independent
+392 span elementary
+393 span parameter-system
+394 max-independent span
+395 transition vector-space
+396 max-independent span
+397 inner-product null-basis
+398 null-basis rank
+399 adjoint null-basis
+400 particular-system system-from-solutions
+401 common-solutions parameter-system
+402 null-basis mat-multiply
+403 rank-product null-basis
+404 orthogonal particular-system
+405 eigen eigen-transform inverse
+406 eigen-transform trace
+407 reconstruct diagonalize
+408 similarity det-product
+409 eigen similarity
+410 diagonalize eigen
+411 rank-one eigen-transform
+412 spectral inner-product
+413 similarity eigen
+414 similarity rank
+415 similarity eigen
+416 spectral rank-one eigen-transform
+417 spectral reconstruct
+418 orth-form trace quadratic-matrix
+419 congruence complete-square
+420 positive quadratic-matrix
+421 det-sign pre-poly
+422 det-row roots
+423 cofactor det-row
+424 block det-sign
+425 det-linear det-row
+426 adjoint det-product
+427 det-linear block
+428 det-product det-linear
+429 cofactor det-row
+430 det-product adjoint
+431 adjoint det-product
+432 mat-multiply adjoint
+433 mat-multiply adjoint pre-logic
+434 inverse det-product pre-logic
+435 block inverse
+436 symmetric mat-multiply adjoint
+437 elementary mat-multiply
+438 elementary inverse
+439 elementary rank
+440 adjoint rank det-recursive
+441 rank pre-logic
+442 rank elementary
+443 rank-product null-basis
+444 rank-product null-basis
+445 rank-product rank
+446 rank-product gram
+447 adjoint rank
+448 inverse rank-product pre-logic
+449 adjoint cofactor
+450 adjoint cofactor
+451 inverse mat-multiply
+452 elementary mat-multiply
+453 block inverse
+454 elementary inverse
+455 rank-product null-basis
+456 adjoint independent
+457 rank-product adjoint independent
+458 independent span
+459 independent rank
+460 independent rank pre-logic
+461 independent span pre-logic
+462 independent pre-logic
+463 independent det-product
+464 span system-rank
+465 independent rank
+466 independent span pre-logic
+467 max-independent independent
+468 independent elementary
+469 max-independent elementary
+470 independent rank
+471 independent rank
+472 independent block
+473 independent det-product
+474 span independent
+475 max-independent system-rank plane
+476 equivalent-group elementary
+477 inner-product max-independent vector-space
+478 null-basis max-independent
+479 particular-system null-basis
+480 null-basis independent
+481 null-basis rank
+482 null-basis independent
+483 parameter-system null-basis
+484 null-basis independent span
+485 null-basis rank
+486 system-from-solutions null-basis
+487 null-basis gram pre-logic
+488 null-basis independent
+489 eigen eigen-transform
+490 eigen eigen-transform
+491 diagonalize eigen
+492 similarity diagonalize
+493 eigen-transform eigen rank
+494 eigen-transform trace rank
+495 similarity pre-logic
+496 adjoint eigen eigen-transform
+497 eigen rank
+498 similarity block
+499 rank-one eigen
+500 diagonalize eigen
+501 diagonalize independent
+502 quadratic-matrix rank
+503 complete-square congruence
+504 congruence quadratic-matrix
+505 congruence complete-square
+506 congruence gram
+507 congruence similarity
+508 congruence complete-square
+509 positive symmetric
+510 positive eigen-transform

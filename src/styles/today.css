@@ -1,0 +1,147 @@
+.daily-spot{display:grid;grid-template-columns:minmax(0,1fr) minmax(575px,1.18fr);margin:-5px 0 23px;overflow:hidden}
+.daily-pick{display:flex;align-items:center;gap:15px;padding:18px 21px;min-width:0;color:var(--mint);background:var(--tint);border-right:1px solid var(--line)}
+.daily-stamp{width:39px;height:39px;display:grid;place-items:center;border-radius:50%;background:var(--green);flex:none}
+.daily-stamp svg{width:21px;height:21px}
+.daily-desc{flex:1;min-width:0}
+.daily-desc>div{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600}
+.daily-desc span,.daily-desc strong,.daily-desc p{white-space:nowrap}
+.daily-desc strong,.daily-desc p{overflow:hidden;text-overflow:ellipsis}
+.daily-desc strong{font-size:17px;line-height:1.5}
+.daily-desc p{color:var(--sub);font-size:13.5px;margin-top:3px;line-height:1.6}
+.daily-desc .math-inline{font-size:inherit}
+.daily-go{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
+.daily-go svg{width:16px;transition:transform .18s}
+.daily-pick:hover .daily-go svg{transform:translateX(4px)}
+.daily-pick:hover,.daily-links a:hover{background:var(--green)}
+.daily-links{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.daily-links a{font-size:14px;text-align:left;color:var(--bright);display:flex;align-items:center;justify-content:center;gap:10px;line-height:1.6;font-weight:560}
+.daily-links a small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:2px}
+.daily-links svg{width:21px;height:21px;color:var(--mint)}
+.daily-spot a:focus-visible{outline-offset:-3px}
+@media(max-width:1230px){
+  .daily-spot{grid-template-columns:minmax(0,1fr) minmax(480px,1.12fr)}
+  .daily-links a{display:grid;text-align:center;justify-items:center;align-content:center;gap:6px;font-size:13.5px}
+  .daily-links a small{display:none}
+  .daily-pick{padding-inline:17px;gap:11px}
+  .daily-stamp{display:none}
+}
+@media(min-width:1041px) and (max-height:830px){.daily-pick{padding-block:12px}.daily-spot{margin:0 0 17px}}
+@media(max-width:960px){
+  .daily-spot{grid-template-columns:minmax(0,1fr);margin-bottom:18px}
+  .daily-pick{border:none;border-bottom:1px solid var(--line);padding:12px 17px}
+  .daily-links a{display:flex;gap:7px;min-height:50px}
+  .daily-links svg{width:18px}
+  .daily-stamp{display:grid}
+}
+@media(max-width:680px){
+  .daily-pick{padding:12px 14px}
+  .daily-stamp{display:none}
+  .daily-links{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .daily-links a{display:flex;gap:6px;min-height:43px;font-size:13px}
+  .daily-links svg{width:19px;height:19px}
+  .daily-desc strong{font-size:15px}
+  .daily-desc>div{gap:9px}
+  .daily-desc p{font-size:12.5px}
+  .daily-go{font-size:0;gap:0}
+  .daily-go svg{width:18px}
+}
+
+.today-screen{max-width:1160px;margin:auto}
+.day-breadcrumb{margin:0 0 20px;font-size:14px;color:var(--muted)}
+.day-breadcrumb strong{font-size:16px}
+.day-breadcrumb>.actions{gap:14px}
+.day-swap{padding:15px 20px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px}
+.day-swap .actions{min-width:0;flex:1 1 auto}
+.day-swap select{max-width:min(100%,350px);font-size:14px}
+.day-swap a{white-space:normal}
+.day-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(246px,27%);gap:22px;align-items:start}
+.day-desk{min-width:0;--day-pad:clamp(19px,2.5vw,36px)}
+.day-heading{padding:20px var(--day-pad) 22px}
+.day-heading h1{font-size:clamp(23px,2vw,30px);margin:9px 0}
+.day-heading .eyebrow:hover{color:var(--mint)}
+.day-heading .sub{min-width:0}
+.day-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);padding:0 var(--day-pad);scroll-margin-top:calc(var(--topbar) + 12px)}
+.day-switch button{display:flex;gap:10px;align-items:center;justify-content:center;min-height:58px;color:var(--muted);position:relative}
+.day-switch button[aria-pressed=true]{color:var(--mint);font-weight:650}
+.day-switch button:hover{background:var(--tint)}
+.day-switch button[aria-pressed=true]:after{content:"";background:currentColor;height:2px;position:absolute;bottom:-1px;inset-inline:0}
+.day-switch button span,.day-seq{border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;flex:none;width:23px;height:23px;line-height:1.15;color:var(--muted);border:1px solid var(--line2)}
+.day-switch button[aria-pressed=true] span,.day-seq{color:var(--mint);border-color:var(--green);background:var(--green)}
+.day-switch button svg{color:var(--mint);width:15px;height:15px}
+.day-body{padding:26px var(--day-pad) 28px}
+.day-body h2{margin-bottom:10px}
+.day-body .check-view{font-size:var(--reading-size)}
+.day-body .quick-ask{margin-top:11px}
+.day-check h2{margin-bottom:0;font-size:18px}
+.day-foot{border-top:1px solid var(--line);margin-top:22px;padding-top:20px}
+.day-feedback{font-size:14px;border-left:2px solid var(--mint);padding:7px 14px;color:var(--sub);margin-top:14px}
+.day-lecture.lesson-paper{padding:0 var(--day-pad) 26px}
+.day-trap{font-size:.92em;margin-top:18px;color:var(--sub)}
+.day-trap strong{margin-right:10px;color:var(--gold)}
+.day-rowlist{display:grid;margin:18px 0 24px}
+.day-practice-row{display:flex;align-items:center;gap:16px;min-width:0;padding:18px 0;border-bottom:1px solid var(--line)}
+.day-practice-row:first-child{border-top:1px solid var(--line)}
+.day-practice-row>div{flex:1}
+.day-practice-row p{margin-top:5px}
+.day-practice-row strong{color:var(--sub);font-size:14px}
+a.day-practice-row:hover h4{color:var(--mint)}
+.day-hint{margin-top:15px}
+.day-side{display:grid;gap:18px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.day-side>.surface:first-child{padding-inline:21px;min-width:0}
+.day-note,.day-log,.day-refs{padding:20px 0;min-width:0}
+.day-log:not(:first-child),.day-refs:not(:first-child){border-top:1px solid var(--line)}
+.day-side h3{font-size:16px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.day-side h3 svg{color:var(--mint);width:17px}
+.day-refs>a{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:8px 0;font-size:14px;color:var(--sub)}
+.day-refs>a:last-child{padding-bottom:0}
+.day-refs>a:hover{color:var(--mint)}
+.day-refs>a svg{width:15px}
+.day-refs small{display:block;color:var(--muted);font-size:12.5px;margin-top:1px}
+.day-log p+p,.day-miss p{margin-top:3px;font-size:14px;color:var(--text)}
+.day-log a,.day-miss .actions{margin-top:6px}
+.day-miss+.day-miss{margin-top:13px}
+.day-miss .actions{gap:15px}
+.day-miss+.text-link{margin-top:13px}
+@media(max-width:900px){
+  .day-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  .day-side{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+}
+@media(max-width:670px){
+  .day-desk{--day-pad:16px}
+  .day-breadcrumb{margin-bottom:13px}
+  .day-breadcrumb .actions{gap:10px;font-size:13px}
+  .day-breadcrumb .actions:last-child>.text-link{display:none}
+  .day-grid,.day-side{grid-template-columns:minmax(0,1fr)}
+  .day-body{padding-block:18px}
+  .day-heading{padding-block:14px}
+  .day-heading h1{font-size:22px}
+  .day-heading .sub{font-size:13px}
+  .day-switch{padding:0}
+  .day-switch button{font-size:13px;gap:5px;min-height:50px}
+  .day-switch button span{width:19px;height:19px;font-size:12px}
+  .day-foot{margin-top:16px;padding-top:15px}
+  .day-body .btn,.day-lecture .btn{font-size:13.5px;height:auto;min-height:40px;white-space:normal}
+  .day-practice-row{padding-block:13px;gap:10px}
+  .day-practice-row h4{font-size:14px}
+  .day-swap{padding:13px}
+}
+@media(max-width:370px){
+  .day-breadcrumb .actions:first-child>span:last-child{display:none}
+  .day-switch button{font-size:12.5px;gap:3px}
+  .day-switch button span{width:17px;height:17px}
+  .day-heading .between:first-child{gap:4px}
+  .day-heading .row{gap:5px}
+}
+@media(max-width:670px){
+  .day-heading .between:first-child{display:grid;grid-template-columns:minmax(0,1fr) auto}
+  .day-heading .eyebrow{font-size:12px;letter-spacing:0;line-height:1.45}
+  .day-heading .reading-size button{min-height:28px;padding-inline:6px}
+  .day-heading .reading-size span{min-width:17px}
+  .day-heading .icon{width:27px;height:29px}
+  .day-heading .between:last-child{gap:7px;align-items:start}
+  .day-heading .sub{flex:1}
+  .day-heading h1{margin:7px 0}
+  .day-heading .text-link{font-size:12px;gap:4px;margin-top:3px}
+  .day-heading .text-link svg{width:13px}
+  .day-check .check-view .quick-foot{gap:8px}
+}

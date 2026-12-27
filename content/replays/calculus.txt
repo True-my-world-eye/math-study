@@ -1,0 +1,271 @@
+# 题目编号 | 实验 | 参数 | 要观察什么
+domain-f|function|x+4/x 2 0.5 6|只看正半轴。把观察点从 2 移到两边，比较切线斜率的符号。
+domain-w|function|2*x/(1+x^2) 1 -4 4|先检查正半轴的极大值，再把观察点改为 $-1$，利用奇对称核对另一端。
+compose-f|function|((x+1)/2)^2+1 5 -5 6|把 $2x-1$ 换成新自变量，检查还原出的函数在 5 处的值。
+compose-w|function|(2*x-1)/(x+1) 2 -0.85 12|左端接近 $-1$，右端向 2 靠近。反函数定义域由这里的值域决定。
+elementary-function-f|function|atan(tan(x)) 3*pi/4 -pi pi|反正切的主值落在 $(-\pi/2,\pi/2)$。图上每一支的端点都不取。
+elementary-function-w|function|asin(sin(x)) pi 0 2*pi|看折点所在的两处横坐标，分别写出相邻直线段的方程。
+parity-f|function|((x^3+2*x^2-1)+((-x)^3+2*(-x)^2-1))/2 2 -3 3|观察点改成 $-2$，检验偶部在两个对称点的函数值是否相同。
+period-f|function|sin(2*x)+cos(2*x) pi -pi 2*pi|横坐标先取 0 再取 $\pi$，比较函数值和切线方向。最小性还要用三角合成说明。
+limit-def-f|limit|(3+x*cos(pi/x))/(2+x) 0|先分子分母除以 $n$，再设 $x=1/n$。表中的右侧数值只是一条子列，振荡项的上界才是证明的关键。
+limit-sides-f|limit|x/sqrt(x^2) 0|本题只用左列。对照右列，想想为何不能把根式直接换成 $x$。
+limit-sides-w|limit|sin(1/x) 0|看右边一列随步长缩小怎样振荡，再自己构造两列取到不同值的点。
+recurrence-f|fixed|5 0.5 1.5 9|工具从第 0 期计数，此处第 0 期对应 $a_1$。观察各项与不动点的距离。
+recurrence-w|bisection|sqrt(2+x)-x 1 2.5 32|若数列收敛，极限是该差函数的零点。先用区间找候选点，再证明单调有界。
+small-order-f|limit|expm1(x^2)/x^2 0|用 expm1 计算指数减一，减少小量相减损失。改动分母次数，观察是否仍趋于 1。
+small-order-w|limit|-1/(2*(1+sqrt(1+x))^2) 0|原式除以 $x^2$ 再两次有理化，得到表中的稳定形式。注意系数符号。
+equivalent-f|limit|2*sin(1.5*x)^2/(x*sin(2*x)) 0|先将分子写成半角正弦的平方。试着换回 1−cos(3x)，比较末几行的有效数字。
+equivalent-w|limit|sin(x)*2*sin(x/2)^2/(cos(x)*x^3) 0|把差写成 $\sin x(1-\cos x)/\cos x$，再用半角公式。看比值是否趋近同一常数。
+trig-limit-f|limit|sin(2*sin(x/2)^2)/x^2 0|内层用半角公式改写。保留外层正弦，比较两侧数值。
+trig-limit-w|limit|2*sin(3.5*x)*sin(1.5*x)/x^2 0|和差化积后两个正弦都应保留。试着调换两个余弦的相减顺序。
+power-limit-f|limit|exp(log1p(3*x)/x) 0|已把幂写成指数形式。log1p 表示 $\ln(1+u)$，负侧只看满足底数为正的行。
+power-limit-w|limit|e*expm1(log1p(x)/x-1)/x 0|先提出 $e$ 再计算指数减一。留意为什么只用 $\ln(1+x)\sim x$ 不够。
+rationalize-f|limit|6/(sqrt(1+6*x)+1) 0|有理化后用表中的 $x$ 代替原自变量的倒数，取右侧极限。
+hospital-f|limit|x*ln(x) 0|定义域只在原点右侧。比较右列正负号，判断从哪边接近零。
+hospital-w|limit|(log1p(x)-x+x^2/2)/x^3 0|中间几行能看清主项，末行接近浮点精度边界。请用三阶展开验证。
+taylor-limit-f|limit|(log1p(x)-x)/x^2 0|减去一次项后除以平方，观察对数展开的二次项系数。
+taylor-limit-w|limit|(expm1(sin(x))-x-x^2/2)/x^3 0|三次项也会抵消。比较中间数行，再看末两行的舍入误差，勿据此断定极限不存在。
+continuity-f|limit|sin(4*x)/x 0|表首的点值无定义。把两侧共同趋势与所需的补定义值相对照。
+discontinuity-f|limit|(x^2-1)/(x^2-x) 1|先看 1 附近，再把趋近点换成 0。分母为零不一定都能约掉。
+discontinuity-w|limit|sin(pi*x)/(x*(x-1)^2) 1|观察左右符号，再把趋近点改成 0。用正弦在两个点的一阶展开核实。
+ivt-f|bisection|x^3+x-1 0 1 24|检查端点异号后逐次减半。数表能定位一个根，唯一性还需证明严格单调。
+differentiable-f|limit|log1p(x)/x 0|右列是右差商；可导要求左段的斜率与它的极限相等。左列只表示对数式的延拓。
+differentiable-w|limit|x*sin(1/x) 0|函数已除以 $x$ 变成差商，比较它与导函数中的振荡项。
+join-diff-f|function|x^3 1 0 2|在 1 处读出右段的值和斜率，左段直线要同时满足这两个条件。
+join-diff-w|function|ln(1+2*x) 0 -0.25 1|只需右支在 0 处的值和斜率。再由左支的一阶导数确定参数。
+tangent-f|function|exp(x) 0 -2 1.4|取值和斜率决定切线，用线性方程求横截距。
+tangent-w|function|x^2 2 -3 3|横坐标先取 2，再改成 $-2$。看两条切线是否都通过同一个给定点。
+differential-f|function|sqrt(x) 4 2 6|使用观察点处的斜率作线性近似。将观察点移至 4.04 后比较实际函数值。
+differential-w|function|ln(x) 1 0.4 2|比较曲线与 1 处切线的高低，再代入 1.02 验证估计方向。
+derivative-rules-f|function|2^x+ln(x)/ln(2) 1 0.1 2|对数用换底公式输入。核对指数与对数对导数的两部分贡献。
+chain-f|function|x*exp(2*x) 0 -1.5 0.7|检查原点切线斜率，解释为什么有一项在此为零。
+inverse-derivative-f|function|x^3+x 1 -1.5 1.5|原函数在 1 处的值为 2。用此处斜率的倒数检验反函数的导数。
+inverse-derivative-w|function|x+exp(x) 0 -1.5 1.4|先确定原函数取值为 1 的点，核对反函数一阶导数；二阶导数还要再用一次链式法则。
+implicit-f|function|sqrt(25-x^2) 3 -5 5|点在上半圆，已解出对应分支。看切线与从原点出发的半径是否垂直。
+parametric-f|function|2*ln(x)/x 1 0.5 3|消参后 $y=(\ln x)^2$。工具输入的是一阶导数，因此切线斜率给出二阶导数。
+log-diff-f|function|(1+x)^x 0 -0.6 1.2|观察零点附近的切线。也可将表达式改成 exp(x*ln(1+x))。
+log-diff-w|function|x^(1/x) e 0.1 8|从 $e$ 向两侧移动，核对极大点的位置与最优值。
+fermat-f|function|x^4-2*x^2 1 -1.65 1.65|比较三个驻点，尤其要区分原点和两侧的极值类型。
+lagrange-f|function|x^3 sqrt(3) 0 3|比较切线斜率和区间两端的割线斜率。再检查中值点是否在开区间内。
+lagrange-w|function|ln(1+x)-x/(1+x) 0 0 4|先观察左侧不等式的差函数，换成 x−ln(1+x) 可检验另一侧。证明要用导数符号或中值定理。
+cauchy-f|function|x^3-(7/3)*x^2 14/9 1 2|已减去按增量之比配出的二次项，找辅助函数在开区间内的水平切线。
+taylor-bound-f|scalar|0.1^4/24|先算四阶余项的上界，再输入 abs(cos(0.1)−1+0.1^2/2) 对照实际误差。
+monotone-f|stationary|1 0 -12 0|用两个临界横坐标夹出递减区间，再求它们的距离。
+monotone-w|stationary|1 3 3 0|当前 $a=3$ 是临界情形。把二次项依次改为 2 和 4，看导数有没有两个不同实根。
+extrema-f|function|x^4-4*x+5 1 -0.8 2|核对唯一驻点的函数值，结合导数符号判断全局最小值。
+extrema-w|function|x^4-2*x^2 0 -1.6 1.6|先看 $a=1$。改成 x^4 和 x^4+2*x^2，比较三种情况下原点两侧的函数值。
+concavity-f|function|(1-x)*exp(-x) 2 -0.3 5|已输入一阶导数，观察它在 2 处斜率为零且两侧变号。
+concavity-w|function|-2*x/(1+x^2)^2 1/sqrt(3) -2 2|图中是一阶导数。比较两个驻点附近的变化，以判断原函数的拐点。
+asymptote-f|function|1/(sqrt(x^2+1)+x) 10 0 30|先有理化再绘图。增加右端和观察点，比较与横轴的距离。
+asymptote-w|function|sqrt(x^2+2*x+3)-abs(x+1) 14 -18 18|输入曲线到两条候选斜渐近线的竖直差。比较两端是否都趋近 0。
+sketch-f|function|x/(1+x^2) 1 -4 4|用两侧对称的极值点检查单调区间。
+sketch-w|function|1/(x-1)^2 2 -3 5|点 $x=1$ 无定义，两个分支关于它对称。图中靠近渐近线的部分会截断。
+roots-f|function|exp(x)-x-1 0 -2 1.4|在零点处检验切线与函数值。两侧不变号，因此二分法不适合直接找这个根。
+roots-w|function|x-ln(x) 1 0.04 5|水平线 $y=a$ 与曲线交点的个数就是根数，重点读最低点。
+inequality-f|function|ln(x)-x 1 0.05 5|把不等式移项，比较差函数的最大值与所求常数。
+inequality-w|series-plot|1 3 1.5|图中是正弦及其三次泰勒多项式。图只覆盖局部，全区间结论还要证明。
+optimization-f|function|x*(10-x) 5 0 10|以一边为自变量，检查面积函数的开口和顶点。
+curvature-f|curve|2 0 0 0|读取曲率半径，区分它与曲率的数值。
+curvature-w|curve|0.5 0 0 1|看圆心在切线哪一侧，再用曲率半径核对圆心到曲线上该点的距离。
+m-c01-1|limit|(log1p(x)-x+x^2/2)/(sin(x)-x) 0|代入能消去二次项的参数，查看中间几行比值。末端两处小量相减都会损失精度。
+m-c01-2|limit|exp(ln(cos(x))/x^2) 0|以对数化后的式子检验第一问。步长极小时余弦可能被舍入成 1，需回到展开式。
+m-c02-1|bisection|x^2-2 1 2 26|由递推的正不动点得到方程，核对候选极限。迭代的收敛速度需另外证明。
+m-c02-2|limit|1/log1p(x)-1/x 0|这是相邻两项倒数之差的函数形式。只用右列，再由差值极限推回原数列。
+m-c02-3|limit|1/sin(x)^2-1/x^2 0|改看相邻项平方倒数的差。先看中间几行，用泰勒公式确认常数。
+m-c03-1|limit|expm1(2*x)/x 0|左列核对接点处的左极限。确定右侧常数后，再按导数定义匹配一阶项。
+m-c06-1|function|ln(x)^2/x e^2 0.7 18|先观察大于 1 的分支的峰值，再把左端改小，看小于 1 的部分。
+m-c06-2|limit|(exp(x)+exp(-x)-2)/x^2 0|令原自变量为 $e^x$，数表给出最佳系数的候选上界。充分性还要证明。
+m-c06-3|function|ln(x)/(x-1) 2 0.1 4|约掉 $x-1$ 后只研究非平凡根。$x=1$ 处应另作讨论。
+primitive-f|integral|3*x^2 1 2 8|积分只给出 $F(2)-F(1)$。在数值结果上加回题设的初值。
+primitive-exists-f|limit|cos(x) 0|先确定两边共同的极限。排除其他点值还要用导数的介值性。
+integral-table-f|integral|1/(1+x^2) 0 1 32|积分值就是端点处原函数的增量。和反正切的主值对照。
+integral-table-w|function|ln(x^2+2*x+5)+atan((x+1)/2)/2 0 -4 3|已输入一个候选原函数。比较 0 处导数与原被积函数，再换一处核验系数。
+substitute-f|integral|x/(1+x^2) 0 1 24|用原式直接积分，对照凑微分后产生的系数。
+substitute-w|function|(1+x^2)^(5/2)/5-(1+x^2)^(3/2)/3 1 -2 2|已输入换元得到的原函数，比较 1 处导数与原被积函数。
+substitute-two-f|integral|cos(x)^2 0 pi/2 32|令原变量为正弦，根式与微分各给一个余弦因子。这样端点附近更平滑。
+substitute-two-w|function|2*atan(sqrt(x)) 1 0.1 4|核对候选原函数的导数。把点换为 4，留意链式求导中的根号因子。
+parts-f|parts|1|看一阶项怎样由零阶递推得到，检查乘积在下端的取值。
+parts-w|integral|ln(x)^2 1 e 48|直接估算原定积分，核对分部两次后下限给出的常数。
+cyclic-parts-f|integral|sin(x)^3 0 pi/2 32|对照降幂递推的结果。改成一次幂，检查两个积分的比值。
+cyclic-parts-w|parts|3|表中依次检查 $I_0$ 到 $I_3$，注意每一步的减号。
+rational-f|integral|1/(x*(x+1)) 1 2 48|用原分式估算，检验部分分式相减的顺序。
+rational-w|function|ln(abs(x))-ln(abs(x+1))+1/(x+1) 1 0.2 3|已输入分解后的一组原函数。检查正半轴导数，再把绘图区间移到其他连通区间。
+trig-integral-f|integral|sin(x)^2*cos(x)^2 0 pi/2 24|直接估算并与二倍角、降幂后的结果比较。
+trig-integral-w|integral|1/(1+cos(x)) 0 pi/2 32|用原式核对半角换元的积分。注意上限变换后不是 $\pi/2$。
+radical-f|integral|2*x/(1+x) 0 1 24|令原变量等于新变量的平方，带入后的被积函数在零点光滑。
+radical-w|function|x-2*sqrt(x)+2*ln(1+sqrt(x)) 1 0.02 4|检查换元得到的原函数，比较 1 处与 4 处的导数。
+riemann-f|integral|x^2 0 1 8|把每项写成 $(k/n)^2/n$，按右端点和还原到单位区间。
+riemann-w|integral|log1p(x) 0 1 32|对原乘积取对数后才得到这个积分，最后要取指数。
+newton-f|integral|abs(x) -1 2 18|分点 0 与网格对齐。改成 20 等分，比较折点落在小区间内部时的误差。
+newton-w|integral|abs(x^2-1) 0 2 16|观察在 1 处折回的曲线，手算应分成两段。
+integral-bound-f|integral|3*x^2 0 2 6|已代入可能达到上界的常函数。要说明最优，仍需证明其他允许的函数不会超过它。
+integral-bound-w|integral|1/(1+x^2) 0 1 32|数值用来确认上下界的方向，严格不等式仍需给出可比较的被积函数。
+mean-integral-f|integral|sin(x)/pi 0 pi 32|已将区间长度除入被积函数，数值结果直接对应平均值。
+variable-limit-f|function|exp(2*x)-exp(x) 0 -1 1|先用原函数代入上下限，再取原点斜率。比较与变上限公式是否一致。
+symmetry-f|integral|x*sin(x) 0 pi 40|改用 (pi−x)*sin(x) 重算，核对镜像前后面积不变。
+symmetry-w|integral|sin(x)^4/(sin(x)^4+cos(x)^4) 0 pi/2 64|把分子换成余弦的四次方，两个结果应相等并且和为区间长度。
+def-change-f|integral|exp(x)/(1+exp(x)) 0 ln(2) 24|保留原上下限核对换元结果，注意分母在下端不为 1。
+def-change-w|integral|abs(cos(x))*exp(sin(x)) 0 pi 64|观察绝对值在中点产生的折角。可把上限改为 pi/2，只算一半再乘 2。
+integral-parts-f|integral|x*atan(x) 0 1 32|用原积分核对分部结果，特别注意反正切留下的常数。
+integral-parts-w|integral|sin(x)^6 0 pi/2 32|先验算 $n=6$。把指数改成 4，检查两次结果之比是否为 $5/6$。
+improper-f|integral|exp(-2*x) 0 10 128|这里只截到 10。用尾积分公式估计遗漏量，再增加积分上限，区分截断误差和数值误差。
+improper-w|integral|x*exp(-x) 0 24 256|这里只算有限段。把上限从 24 改为 12，比对剩余量和边界项的量级。
+singular-f|powers|2/3|读取零点一侧的积分结论，对比同一幂次在无穷远处的情形。
+singular-w|powers|0.5|左右平移后是两份相同的零点积分。先试 $p=1/2$，再检查 $p=1$ 与 $p>1$。
+comparison-integral-f|powers|2|令 $t=\ln x$，原积分就对应从 1 到无穷远一栏的二次幂。
+area-f|integral|4-x^2 -2 2 8|用两个零点确定左右端点。阴影在横轴上方，积分等于面积。
+area-w|integral|2-x-x^2 -2 1 12|工具横坐标表示原题的 $y$。每一条水平切片取右边界减左边界。
+polar-area-f|integral|(3^2-1^2)/2 0 pi/2 8|先沿半径积分，横坐标现在表示角度。检查外、内半径是否都平方。
+polar-area-w|integral|(1+cos(x))^2/2 0 2*pi 32|横坐标表示极角，阴影高度是半径平方的一半。取一周角度，避免重复积分。
+volume-f|integral|pi*(2^2-1^2) 0 3 8|截面是同样大小的圆环。对照图形检查内半径产生的孔洞是否扣掉。
+volume-w|integral|pi*((1+x)^2-(1+x^2)^2) 0 1 20|转轴下移 1，外半径和内半径都要增加 1。这里核对圆环面积沿轴累加的结果。
+shell-f|integral|2*pi*x*x^2 0 1 12|逐项辨认壳的周长、壳高与厚度，检查与圆环法的结果是否一致。
+shell-w|integral|2*pi*(2-x)*exp(-x) 0 1 32|转轴在区域右侧，壳半径应为 $2-x$。可改成 x 比较换轴后的差异。
+arc-f|length|2 0 90|输入角采用度，读取弧长一栏。半径固定时弧长与角度差成正比。
+arc-w|integral|sqrt(1+x) 0 3 40|已把导数代入弧长微元。检查积分下端根号内的常数项。
+surface-area-f|integral|2*pi*x*sqrt(2) 0 1 8|直线段的弧长微元是横向微元的 $\sqrt2$ 倍。
+surface-area-w|length|1 0 180|用单位半圆绕横轴旋转，检查曲面面积。改变半径验证面积与半径平方成正比。
+section-f|integral|1-x^2 -1 1 8|图中纵坐标是截面积，横向累加得到体积。
+section-w|integral|(1-x)^2 0 1 16|高度和底面积均归一化，横坐标是从底部算起的相对高度。结果再乘 $Sh$。
+work-f|integral|3*x^2+2 0 2 8|力与运动方向相同。改上下限顺序，比较功的符号。
+work-w|integral|1-x 0 0.5 8|取池底为原点，按池深归一化。结果需乘 $\rho gSH^2$，且水只占下半池。
+pressure-f|integral|10*x*2 1 3 8|横坐标表示液面下深度。改变起止深度，观察总压力的变化。
+pressure-w|integral|x*(2+x) 0 3 8|板宽随水深线性增长。图中先计算除去 $\rho g$ 后的积分。
+centroid-f|integral|2*x^2 0 1 8|已输入对原点的一次矩。再算总质量并相除，判断质心偏向哪一端。
+centroid-w|integral|1/(1+x^2)^(3/2) -1 1 32|水平分量抵消。将竖直分量积分后乘回引力常数、质点质量和线密度。
+m-c07-1|integral|x^3*exp(x^2)/(1+x^2)^2 0 1 32|取 1 作检查点，积分结果给出 $F(1)-F(0)$，核对常数项。
+m-c07-2|integral|atan(abs(x)) 0 -1 32|先核对负半轴的积分方向；再把上限改为 1 比较奇偶性。
+m-c07-3|integral|exp(2*x)*sin(x) 0 pi 96|令 $x=e^t$ 并选 $n=2$，数值核对两次分部积分的结果。
+m-c08-1|integral|(2*x^2+3)/(x*(x^2+1)^2) 1 sqrt(3) 32|保留原分式与原上下限，检查部分分式分解和换元中的系数。
+m-c08-2|integral|4*x^3/(sqrt(x^4+1)+x^2)^2 0 1 32|取 $a=1$，先有理化再令原变量等于新变量的四次方，减小端点数值误差。
+m-c08-3|integral|1/(2+sin(x)) 0 pi 40|先估算辅助积分 $J$，再用它核对原题的对称变换。
+m-c10-1|integral|x/(1+sin(x)) 0 pi 40|直接计算原式，注意中点处的分母并没有变成零。
+m-c11-1|powers|0.5|先研究 $p=0$、$a=1/2$。对照零点积分，再让 $a$ 取到临界值 1。
+m-c12-1|integral|2*pi*x*((1+x)^2-(1+x^4)^2) 0 1 32|以原横坐标的平方根为新变量。核对绕 $y=-1$ 旋转所得圆环体积，最后的 $2x$ 来自换元。
+m-c12-2|integral|2*pi*(2-exp(-x))*x*exp(-2*x) 0 24 256|令原横坐标为 $e^{-t}$，工具使用变量 x 表示 t。仅积分至 24，尾部需另作估计。
+m-c12-3|integral|pi*((x^2+abs(x^2-2))/2)^2 1 2 128|转轴穿过截面后，半径取 1 与 $x^2-1$ 的较大者。要算全体积，另加 $[0,1]$ 的圆环段。
+m-c13-1|integral|pi*(x^3+1/x) 1 2 64|先化简弧长微元，再乘 $2\pi x$。数值对应绕纵轴旋转的侧面积。
+m-c13-2|integral|2*sin(x)*cos(x)^2 0 pi/2 32|以半径归一化深度，再用正弦换元。结果乘回 $\rho g R^3$ 得压力。
+m-c13-3|integral|x^2*(1-x) cbrt(0.5) 1 12|用相对高度作变量。给出的下限来自剩余水量恰好一半。把下限改为 0 可核对抽干全池的功与两者之比。
+separate-f|function|3*exp(x^2) 1 -1.5 1.5|从初值求出解曲线后，再核对 1 处函数值。比较斜率与 $2xy$ 是否相等。
+separate-w|function|tan(x+pi/4) 0 -2.3 0.73|角度平移后核对初值。向两侧延伸到最近两个极点，方程的这一支不能跨越极点。
+homogeneous-f|function|2*x*ln(x) e 0.1 4|从代换 $u=y/x$ 还原解，看曲线经过的初值点和 $x=e$ 处的值。
+homogeneous-w|function|x/(1-ln(x)) 1 0.1 2.4|用初值检查解的斜率。试着把观察点靠近 $e$，留意解的区间。
+linear-ode-f|function|1-exp(-x) ln(2) 0 4|核对初值和指定横坐标处的函数值。比较斜率与 1 减函数值的差。
+linear-ode-w|function|x^3+x^2 1 0 2|核对初值，代回 $xy'-2y$ 看是否等于 $x^3$。
+order-reduce-f|function|x^3+2*x+1 1 -1.5 1.5|两次积分后先把观察点改成 0，检查函数值和切线斜率，再核对 1 处。
+order-reduce-w|function|-ln(cos(x)) 0 -1.5 1.5|先检查初始函数值与导数，再观察接近两侧端点的趋势。
+characteristic-f|ode|0 4 1 0|先核对特征根与初值解，再代入题设时刻求函数值。
+characteristic-w|ode|-2 5 2 0|观察指数因子对初始斜率的贡献，它也参与正弦项系数的确定。
+ode-model-f|function|80*exp(-ln(2)*x/2) 6 0 8|横坐标是小时数。比较 0、2、4、6 时的值是否按相同倍数衰减。
+ode-model-w|function|20+80*exp(-ln(2)*x/10) 20 0 35|改变观察时刻，核对每十分钟减半的量是温差还是物体温度。
+bernoulli-f|function|1/(1-x) 0.5 -1 0.8|读出半点处的函数值与斜率。右边界有奇点，不能随意延长解区间。
+bernoulli-w|function|1/(1+exp(x)) 0 -5 5|核对初值、斜率和两端的趋势，检验代换复原后的正负号。
+exact-ode-f|integral|6*x 0 1 8|从原点沿 $x=y=t$ 积分，全微分化成 $6t\,dt$，检查路径终点的函数值。
+euler-ode-w|ode|-2 1 1 3|令 $t=\ln x$ 得到二阶常系数方程。实验中自变量对应 t，复原时记得再换回 x。
+multi-limit-w|multi-limit|2 1 0.15|保持第二个函数，沿直线与抛物线分别趋近原点。比较两列值。
+partial-f|function|2*exp(2*x) 0 -0.6 0.6|固定原来的 $x=2$，绘图横坐标代表 y。读取原点的导数。
+partial-w|multi-limit|1 0 0.3|先沿横轴，再把斜率调到 1。比较趋近值与原点的定义值。
+total-f|function|(1+x)^2*(2-x)+3*(2-x) 0 -0.5 0.5|沿给定增量方向放大或缩小，横坐标为比例。原点处的一阶变化率就是所求微分。
+multi-chain-f|function|x^4+4*x^2 1 0 1.5|已把参数代入复合函数，横坐标表示 t。与分路径链式求导的结果比较。
+mixed-f|function|x*exp(0*x) 0 -1 1|先对原变量 x 求偏导，再将它固定为 0。横坐标现表示 y，读一次斜率。
+implicit-system-f|cramer|1 1 1 -1 1 2|两式对自变量求导后，未知量是两个导数。检查第一分量。
+implicit-system-w|cramer|1 1 2 0 1 0|先对两式求导，再代入给定点得到这个线性方程组。
+hessian-f|hessian|2 0 4 -2 8|工具的 a、c 是两个平方项系数的两倍。核对驻点后代回原函数求最小值。
+hessian-w|hessian|6 -3 6 0 0|这里是 $(1,1)$ 处的二阶项。再把 a 和 c 都改为 0，比较原点处的判别式。坐标按驻点局部平移理解。
+lagrange-mult-f|function|sin(x)*cos(x) pi/4 0 2*pi|沿单位圆令 $x=\cos t,y=\sin t$，横坐标表示参数。留意一周内的所有取等位置。
+lagrange-mult-w|ellipse|2 2 3 4|两个半轴都取 2，核对两个候选点的位置和目标函数值。
+closed-region-f|function|x*(6-x) 3 0 6|取斜边 $y=6-x$ 检查边界最大值。另外两边和内部也要检查。
+closed-region-w|ellipse|1 1 -2 -4|在边界上，目标函数等于 1 加上图中的线性函数。内点要另外检验。
+double-f|integral|6*pi*x 0 2 8|换成极坐标并先积角度，剩下的变量表示半径。
+double-w|triangle|0 0 1 0 1 1 1 1 0|把二重和还原为三角形上的积分后，利用线性函数的形心公式复核。
+double-mean-f|integral|x^3/2 0 2 8|已积掉角度并除以圆盘面积。横坐标表示半径，别漏面积元的径向因子。
+cartesian-f|triangle|0 0 1 0 1 1 0 1 0|把三角形顶点和一次函数代入，比较形心法与直接累次积分。
+cartesian-w|order|0.5 0.25|图里区域和原题一致。试着沿两个方向切，再分别把 x 作为被积函数写入积分。
+order-f|integral|x*exp(x^2) 0 1 48|交换次序后固定 x，内层积分长度为 x。核对换元后的结果。
+order-w|triangle|0 0 0 2 1 1 0 1 0|交换次序时在 $y=1$ 分段。用三角形的形心值检验两段之和。
+polar-f|integral|2*pi*x^3 0 1 8|角度覆盖整周，纵坐标体现被积函数和面积元合并后的三次幂。
+polar-w|integral|(2*cos(x))^3/3 -pi/2 pi/2 64|先算半径方向积分。此处显示的是关于极角的函数，观察两侧的对称性。
+double-sym-f|integral|pi*x^3 0 1 8|对称性使 $x^2$ 与 $y^2$ 的积分相等。改成半个半径平方积分，核对半系数。
+double-improper-f|integral|pi*x*exp(-x^2)/2 0 8 128|极径先截到 8，角度只有第一象限的 $\pi/2$。无穷尾项可用原函数单独估计。
+double-improper-w|powers|1.5|令 $t=1+r^2$ 后看工具中从 1 到无穷远处的幂积分，最后乘 $\pi$。先试 $p=3/2$，再比较临界值。
+m-c14-1|limit|((x-1)*exp(x)+1)/x^2 0|写出接点处的差商后，先看中间几行。分子直接相减会损失精度，用展开式核实。
+m-c15-1|ode|-3 2 0 0|先看对应齐次方程的根，判断右端两项中哪一项与齐次解重复。这里未加入非齐次项。
+m-c15-2|ode|2 1 1 0|把第三个解与共同的 $x^2$ 作差，取得 $(x+1)e^{-x}$ 的初值。检查反推出的重根。
+m-c16-1|integral|(x^3/3+2)/(1+x^2) 0 1 32|输入由乘积求导得到的一阶导数。取 1 为检查点，积分给出相对初值的增量。
+m-c16-3|bisection|sqrt(1-x^2)-0.5 0 1 28|把正解减去目标高度，在右半段定位首次达到目标的横坐标。
+m-c17-1|function|exp(x)/(1-x) 0 -1 0.75|检查初值并观察右侧端点。除以未知函数前要另外保留零解。
+m-c17-3|function|x^2*(1-2*ln(x)+ln(x)^3/6) 1 0.2 2|核对对数换元后的初值解，1 处导数应为零。改变右端可检查其他驻点。
+m-c19-3|cramer|1 1 1 2 1 0|这里先解关于 x 的偏导方程组。将两项右端改成 0 和 1，得到关于 y 的两项偏导。
+m-c20-3|function|1-x^2+x 0.5 -1 1|先取 $a=1/2$，横坐标表示 y。把一次项系数改成 2 和 3，观察边界最大位置。
+m-c21-1|integral|0.75*exp(x) 0 1 24|换序后再令 $u=y^{4/3}$，检查变换时产生的系数。
+m-c21-2|integral|1-x/sqrt(2-x^2) 0 1 40|竖切能把两块区域合并。比较内层总长度与根式相除后的结果。
+m-c22-1|integral|pi*x^3 1 2 8|已交换两个坐标求平均，再积掉圆环的角度。横坐标是极径。
+m-c22-2|integral|8*sin(x)^4 0 pi/4 40|在角平分线两侧对称。先积半径，再把两段合并到 $[0,\pi/4]$。
+geometric-w|radius|1 2 0|把幂次 p 取 0，检查公比绝对值小于 1 给出的开区间和两个端点。
+series-compare-f|limit|(3+2*x)/(1+x^3) 0|先把分子分母同除以最高次幂，令横坐标表示 $1/n$，读取右侧一列。
+series-compare-w|powers|1.5|积分判别后换元 $t=\ln x$。工具从 1 起算，改变有限的正常起点不会影响无穷尾部的敛散性。
+ratio-root-f|limit|1/(2+x) 0|开 n 次方，分母分子同除以 n。横坐标取 $1/n$，看右极限。
+ratio-root-w|limit|exp(-log1p(x)/x) 0|令 $x=1/n$。表中函数是相邻项比值，先判断它与 1 的大小。
+function-series-f|sums|0.5 18|在 $x=1$ 时公比为 $1/2$。比较有限部分和和极限。
+radius-w|radius|1 2 1|检查平移中心后左右端点对应的级数，尤其注意交错情形。
+power-sum-f|function|x/(1-x)^2 0.5 -0.5 0.8|把等比级数逐项求导后再乘 x，核对和函数在指定点的值。
+power-sum-w|function|x*(1+x)/(1-x)^3 0.5 -0.8 0.8|已输入两次运用微分算子后的和函数。超出收敛区间时，代数式有值也不能当作级数的和。
+maclaurin-w|integral|1/(1+x^2) 0 1 32|在端点 1，用反正切的积分表示核对级数的和。逐项积分和端点收敛仍需单独论证。
+binomial-series-w|radius|0 1 -2|这里只用同阶模型 $n^2x^n$ 核对半径和端点。原题系数应由求导另算。
+taylor-series-f|series-plot|1 7 2|保持观察点为 2，逐步增大阶数。实际误差可以很小，题目要求的仍是给定上界的极限。
+taylor-series-w|series-plot|2 8 2.5|固定 x 后换几个阶数，比较余项量级。图中的有限次计算仅用于观察。
+fourier-w|integral|x*sin(3*x)/pi -pi pi 128|这里取第三个正弦系数。改变频率，留意奇偶下标对结果符号的影响。
+cross-f|det3|2 0 0 0 3 0 0 0 4|先核对混合积。行列式绝对值给出平行六面体体积，四面体还要除以 6。
+cross-w|det3|1 1 0 0 1 1 1 3 2|最后一行中间的数为参数。改变它，核对混合积为零的条件。
+plane-w|matrix|1 1 0 2;0 1 1 3|把两平面方程联立。读出一个特解和一个基础解，组合成直线的参数方程。
+line-relations-w|matrix|1 0 1;1 -1 0;0 -1 1|两条直线的三个坐标分别相等，未知量是 t 和 s。结合方向向量检查是否异面。
+distance-f|plane|3 0 0 0 -6 0 0 0 3 0 0 0|选用三个坐标轴截点表示给定平面，核对原点到平面的垂直距离。
+surface-types-f|quadric|0 1|把三个坐标同时缩小为原来的一半后看单位曲面。移动切面找最短半径，再把长度乘 2。
+triple-f|integral|3*x 0 1 8|立方体三个方向对称。合并三项后只剩一个变量的积分。
+triple-w|integral|x*(1-x)^2/2 0 1 16|以高度 z 为横坐标。相应水平三角形的面积为 $(1-z)^2/2$。
+cylindrical-f|integral|4*pi*x^3 0 1 12|先算高度与角度，最后积半径。对照柱坐标体积元中的额外因子。
+cylindrical-w|integral|4*pi*x^4 0 1 48|先取单位球，按球壳半径累加。推广到半径 R 时乘以 $R^5$。
+line-one-f|integral|cos(x)^2 0 2*pi 32|横坐标代表圆周角。单位圆的弧长微元等于角度微元。
+line-one-w|integral|x*sqrt(1+4*x^2) 0 1 32|用 x 参数化曲线，检查弧长微元中的平方项。
+line-two-f|green|0 -1 1 0 1 1 1|采用逆时针正向。只把方向改为 −1 就能核对反向的符号。
+line-two-w|integral|5*x^2 0 1 10|代入 $y=x^2$ 和 $dy=2x\,dx$ 后合并两项，核对积分方向。
+green-w|green|1 -1 1 1 1 1 1|工具算的是整圆。上下半圆的积分在中心对称下相同，这里取一半核对上半圆。
+potential-f|integral|4*x 0 1 8|选择直线路径 $x=t,y=2t$，直接算一次。与路径无关的结论要由全微分保证。
+potential-w|green|0 -1 1 0 1 1 1|只检查单位圆这条路径。圆周上分母等于 1，工具复算其等价线性场；不能对含原点的原场直接用格林公式。
+surface-one-f|length|2 0 180|把半圆绕横轴旋转得到整个球面。对照旋转面积栏。
+surface-one-w|triangle|0 0 1 0 0 1 sqrt(3) sqrt(3) 0|投影后 $dS=\sqrt3\,dx\,dy$，这个系数已乘进平面上的一次函数。
+flux-w|triangle|0 0 1 0 0 1 0 0 1|上侧的有向面积元与向量场点乘后，被积函数为 $x+y+z=1$。
+oriented-f|gauss|1 1 1 1 1|取外侧为正，比较球面直接积分与散度定理。
+gauss-w|gauss|1 1 1 1 1|工具只算线性部分穿过整球的通量。取一半后再加常向量穿过上半球的通量。
+stokes-f|green|0 -0.5 0.5 0 2 2 1|水平圆可转到平面上核对。由上方看为逆时针，两个半轴都要取 2。
+stokes-w|triangle|0 0 1 0 0 1 0 0 3|旋度和向上有向面积元点乘后为常数 3，检查投影三角形的面积。
+inertia-f|integral|x^2 0 1 10|先沿水平方向积分。横坐标在这里表示原题到转轴的距离 y。
+inertia-w|integral|2*x^3 0 1 10|先将质量和半径都归一化，面密度为 $1/\pi$。结果乘回 $MR^2$。
+marginal-f|function|x*(20-x) 4 0 20|已输入总收益，观察点斜率给出销量为 4 时的边际收益。
+marginal-w|function|x*(80-2*x)-20*x-50 15 0 40|核对利润函数的顶点、端点和可行区间。
+elasticity-f|demand|120 3 10|这里采用需求价格弹性的正值约定。改变价格观察弹性与边际收益的关系。
+elasticity-w|function|x*exp(-x) 1 0 5|以 $x=bp$ 归一化，收益省去正因子 $A/b$。先检查峰值再换回价格。
+surplus-f|integral|10-x-6 0 4 8|阴影是需求曲线高出成交价的部分，横坐标表示数量。
+surplus-w|integral|16-2*x-8 0 4 8|已代入均衡价与均衡量。改成 8−(4+x) 可核对生产者剩余。
+economic-ode-f|function|12/x^2 2 0.7 4|由恒定弹性还原幂函数，核对指定价格的需求量与斜率。
+economic-ode-w|function|15-6*exp(-x) 0 0 6|比较初始价格和长期均衡价格。观察切线斜率怎样随时间衰减。
+difference-f|difference|2 2 1 3|初值从第 0 期算起。逐行核对三次递推。
+difference-w|difference|0 -0.5 10 12|负系数使序列在均衡值两侧交替。看误差是否每期减半。
+difference-force-w|difference|1 1 0.5 8|这里迭代的变量是 $y_n/2^n$，每步只增加常数。还原原序列时乘回 $2^n$。
+m-c23-1|approach|0.1|令 $x=1/n$。图里相减后的最低阶项给出后面比较级数的幂次。
+m-c25-1|integral|2*x^2*cos(2*x)/pi 0 pi 96|先取二阶余弦系数，再改为三阶，检查分部积分中端点贡献的符号。
+m-c25-3|integral|2*x*(pi-x)*sin(3*x)/pi 0 pi 96|数值检查第三个正弦系数，改为偶数下标时比较对称性。
+m-c26-1|plane|1 0 0 0 0.5 0 0 0 0.5 2 1 3|由三个截点建立平面，检查单位法向量和点面距离。再由方向求垂足。
+m-c26-3|plane|2 0 0 0 0 2 0 1 2 0 0 0|核对球心到平面的距离，再用直角三角形关系求交圆半径。
+m-c27-1|integral|3*x*(1-x)^2 0 1 12|按高度切三角形，先核对关于底面的静矩。去掉高度因子可核对体积。
+m-c27-2|integral|16*pi*sin(x)*cos(x)^3/3 0 pi/4 64|球坐标下先积半径和方位角。这里用横坐标表示与正 z 轴的夹角，检查体积。
+m-c27-3|integral|2*pi*x*(1-x^2)^2 0 1 32|已完成轴向积分并积掉角度，沿半径核对质量。再乘半径平方核对转动惯量。
+m-c28-2|integral|x^4+1+4*x^3 0 1 32|用原路径参数化直接验值，与格林公式补线后的结果对照。仍需写出题目要求的补线解法。
+m-c28-3|green|0 -1 2 0 2 1 1|这里只带入正则的线性部分，原点奇异项要挖孔另算，不能漏掉内边界。
+m-c29-1|gauss|0 0 1 1 1|工具计算第二问对应的整球通量，上下半球贡献相同。与第一问的标量曲面积分区别开。
+m-c30-1|function|x*(100-x)-16*x-x^2-60 21 0 100|用边际成本和固定成本还原利润函数，检查驻点及其对应值，并按原题核对可行域。
+m-c30-2|function|512*x/(x+2)^3 1 0 7|由弹性方程确定需求后，绘制总收益。核对价格为 1 时斜率是否为零。
+m-c30-3|bisection|28-x^2-4-2*x 0 6 32|先用供需价格之差定位非负均衡量，再核对均衡价和剩余。
+m-c31-1|difference|2 -0.5 15 8|比较第 5 与第 6 期对均衡值的绝对误差。严格小于和小于等于会影响起始下标。
+m-c31-2|difference|3 0.5 0 10|带入的是齐次余项 $y_n-(4n-2)$。逐项还原后与原递推比对。

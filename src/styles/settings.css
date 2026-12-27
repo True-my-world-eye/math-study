@@ -1,0 +1,38 @@
+.settings-gap{height:18px}
+.backup-panel select{max-width:100%;width:auto}
+.backup-panel .responsive-table{max-width:100%}
+.backup-panel .modal .data-table{min-width:410px}
+.backup-panel .modal .data-table :is(th,td){padding:8px}
+.prefs h2{display:flex;align-items:center;gap:9px;font-size:18px}
+.prefs h2 svg{color:var(--mint)}
+.preference-row,.bundle,.offline-summary,.source-doc-links a{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:15px 0}
+.preference-row+.preference-row,.bundle+.bundle,.source-doc-links a+a{border-top:1px solid var(--line)}
+.preference-row:last-child,.bundle:last-child{padding-bottom:0}
+.preference-row h3,.bundle-name strong{font-size:14.5px;font-weight:600}
+.preference-row p,.offline-summary p,.bundle-name .meta,.source-doc-links p{font-size:13px;color:var(--muted);line-height:1.65;margin-top:4px}
+.preference-row .check-line{white-space:nowrap}
+.offline-panel{scroll-margin-top:calc(var(--topbar) + 18px)}
+.offline-summary{background:var(--input);border-radius:8px;padding:17px}
+.offline-summary .meta{text-align:right}
+.bundle:first-child{padding-top:0}
+.bundle-progress{display:flex;align-items:center;gap:10px;font-size:13px}
+.bundle-progress progress{width:160px;height:7px;accent-color:var(--mint)}
+.key-hints{display:flex;align-items:center;gap:18px 30px;flex-wrap:wrap;color:var(--muted);font-size:13.5px}
+.key-hints kbd{margin-right:5px}
+.source-doc h3{margin:23px 0 8px;font-size:16px}
+.source-doc p{line-height:1.9;color:var(--sub)}
+.source-doc-links a:hover strong{color:var(--mint)}
+.source-doc-links a>svg{color:var(--muted);width:16px}
+.source-doc-links strong{font-weight:550}
+@media(max-width:1000px){
+ .prefs .preference-row,.offline-summary,.bundle{flex-wrap:wrap;gap:9px}
+ .offline-summary .meta{text-align:left}
+}
+@media(max-width:720px){
+ .settings-gap{height:14px}
+ .prefs h2{font-size:16px}
+ .key-hints{gap:10px 16px}
+ .bundle-progress progress{width:110px}
+ .prefs .preference-row p{font-size:12.5px}
+ .prefs .btn{white-space:normal}
+}

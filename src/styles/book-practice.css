@@ -1,0 +1,121 @@
+.tag-gateway{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:14px;background:linear-gradient(110deg,var(--tint),var(--surface))}
+.tag-gateway p,.practice-head .meta{color:var(--sub);font-size:14px;margin-top:4px}
+.shelf-starters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(392px,100%),1fr));gap:14px;margin-bottom:24px}
+.shelf-starters .shelf-work{margin:0;flex-direction:column;align-items:flex-start;gap:15px;background:var(--surface);padding:21px 24px}
+.shelf-starters .drill-work .eyebrow{color:var(--gold)}
+.shelf-starters .shelf-work h2{font-size:20px;margin:7px 0}
+.shelf-starters .shelf-work .btn{height:36px;padding-inline:13px}
+.book-cover.series-cover{background:#edc4ad;color:#5e2b18}
+.book-cover.j1l,.book-cover.j2l,.book-cover.j3a{background:#e4b4c9;color:#56263b}
+.book-cover.series-cover b{font-size:17px;white-space:nowrap;letter-spacing:0}
+.book-cover.series-cover strong{font-size:23px}
+.quiz-pairs{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:15px;padding-top:14px;border-top:1px solid var(--line)}
+.quiz-pairs .actions{gap:14px}
+.drill-summary select{max-width:100%;min-width:0;text-overflow:ellipsis}
+.drill-summary .between>.row{max-width:100%}
+.exercise-chapter .number-group>.meta{max-width:70px;flex-basis:auto}
+.practice-tools{display:grid;gap:16px;margin-bottom:16px}
+.practice-filters{display:grid;grid-template-columns:1.12fr 1.4fr 1fr 1.1fr;gap:9px}
+.practice-filters select,.practice-filters .searchbox{width:100%;height:42px;min-width:0;font-size:14px;text-overflow:ellipsis}
+.practice-tools .main-only{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:14px;color:var(--sub)}
+.practice-tools .actions{gap:20px}
+.practice-head{padding:21px 24px}
+.practice-head .actions{margin-top:4px;gap:9px 15px}
+.practice-lines{list-style:none;padding:0}
+.practice-item{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(250px,32%) 1fr minmax(126px,auto);align-items:center;gap:16px;padding:15px 24px}
+.practice-item:hover{background:color-mix(in srgb,var(--surface2) 48%,var(--surface))}
+.exercise-intro{display:flex;align-items:center;gap:13px;min-width:0;line-height:1.55}
+.exercise-intro .item-n{display:grid;place-content:center;flex:none;width:44px;height:44px;background:var(--tint);color:var(--mint);border-radius:7px;font-size:17px;font-weight:600}
+.exercise-intro .item-n.drill{color:var(--gold);background:var(--soft-gold)}
+.exercise-intro small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.exercise-intro b{font-size:15.5px}
+.practice-tags,.hint-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.practice-tags a,.hint-tabs button{display:inline-flex;align-items:center;color:var(--sub);border-radius:6px;background:var(--surface2);padding:4px 8px;gap:6px;font-size:13.5px}
+.practice-tags a small,.hint-tabs small{font-size:11px;font-weight:550;color:var(--mint);flex:none}
+.practice-tags a:hover,.exercise-intro:hover b,.practice-open:hover,.practice-item.done .practice-open,.hint-tabs button:hover{color:var(--mint)}
+.practice-tags a.selected,.hint-tabs button[aria-pressed=true]{background:var(--green);color:var(--mint)}
+.practice-open{font-size:14px;color:var(--sub);gap:5px;justify-content:flex-end}
+.practice-open svg{width:16px}
+.practice-open svg[aria-label="已收藏"]{color:var(--gold)}
+.practice-pager{border-top:1px solid var(--line);padding:16px 24px}
+.practice-pager label{font-size:14px;color:var(--sub)}
+.practice-pager select{padding:6px 9px}
+.book-hints{padding:19px 0 0;margin-top:20px;border-top:1px solid var(--line);display:grid;gap:16px;min-width:0}
+.book-hints .hint-tabs button{padding:7px 12px;font-size:14px;text-align:left}
+.hint-body{color:var(--sub);font-size:var(--reading-size);line-height:1.85;min-width:0}
+.hint-body details{margin:10px 0 14px;padding:11px 14px;background:var(--surface2);border-radius:8px}
+.hint-body summary{cursor:pointer;font-size:14px;color:var(--text)}
+.hint-body details[open] summary{margin-bottom:9px}
+.hint-body .text-link,.book-hints>.actions .text-link{font-size:14px}
+.hint-body .actions{gap:7px 16px}
+.hint-transfer{padding:15px 0 0;margin-top:15px;border-top:1px solid var(--line)}
+.hint-transfer h3{font-size:15px}
+.hint-transfer>a{display:flex;align-items:center;gap:6px;color:var(--sub);font-size:14px;margin-top:10px;line-height:1.7}
+.hint-transfer>a:hover{color:var(--mint)}
+.hint-transfer>a span{margin-left:auto;font-size:12px;color:var(--muted);flex:none}
+.from-tags,.shared-stem{font-size:14px;color:var(--sub);border-bottom:1px solid var(--line);margin-bottom:17px;padding-bottom:16px}
+.shared-stem p{margin-bottom:15px}
+.shared-stem .snippet h2{font-size:14px}
+.lesson-textbooks h2{font-size:18px}
+.lesson-textbooks .actions{margin-top:14px}
+@media(max-width:1060px){
+  .practice-filters{grid-template-columns:1fr 1.3fr}
+  .practice-item{grid-template-columns:minmax(218px,32%) 1fr minmax(98px,auto);padding:14px 19px}
+  .book-cover.series-cover b{font-size:15px}
+  .book-cover.series-cover strong{font-size:19px}
+}
+@media(max-width:800px){
+  .practice-item{grid-template-columns:minmax(0,1fr) auto;gap:10px}
+  .practice-open{grid-area:1/2}
+  .practice-tags{grid-column:1/-1;padding-left:57px}
+  .practice-head,.practice-pager{padding:16px 19px}
+  .practice-head h2{font-size:18px}
+  .practice-filters{gap:8px}
+  .tag-gateway .btn{height:36px}
+  .shelf-starters .shelf-work{padding:16px}
+}
+@media(max-width:620px){
+  .practice-tags{padding:0;gap:5px}
+  .practice-head .actions{gap:7px 10px}
+  .practice-tags a{font-size:12px}
+  .practice-item{padding:14px}
+  .practice-open{gap:3px}
+  .practice-head,.practice-pager{padding:15px 14px}
+  .exercise-intro .item-n{width:38px;height:38px;font-size:15px}
+  .exercise-intro{gap:10px}
+  .exercise-intro b{font-size:14px}
+  .exercise-intro small{font-size:12px}
+  .practice-tools .segments{width:100%;flex-wrap:wrap}
+  .practice-tools .segments button{flex:1 0 auto;font-size:13px;padding:0 7px}
+  .practice-tools .actions{width:100%}
+  .practice-tools .actions .text-link{margin-left:auto}
+  .practice-filters{display:flex;flex-wrap:wrap}
+  .practice-filters select,.practice-filters .searchbox{font-size:13px;padding-inline:8px;flex:1 1 42%}
+  .practice-filters select:nth-child(2){flex-basis:53%}
+  .drill-tabs .segments{width:100%}
+  .drill-tabs .segments button{font-size:13px;padding:0 6px}
+  .book-cover.series-cover b{font-size:13px}
+  .book-cover.series-cover strong{font-size:16px}
+}
+@media(max-width:450px){
+  .single-layout .single-actions{gap:8px}
+  .single-layout .single-actions .btn{flex:auto;font-size:13px;padding-inline:9px}
+  .single-actions .btn svg{width:15px}
+  .practice-head .meta{width:100%}
+  .practice-filters select,.practice-filters .searchbox{flex-basis:100%}
+  .exercise-chapter .number-group>.meta{max-width:46px}
+  .practice-open span{display:none}
+  .hint-body details{padding-inline:10px}
+}
+@media(max-width:375px){
+  .single-layout .single-actions .btn svg{display:none}
+  .single-layout .single-actions .btn{padding-inline:6px}
+  .practice-tools .segments button{font-size:12px;padding:0 5px}
+  .practice-pager{gap:5px;padding:14px 10px}
+  .practice-pager .btn{font-size:12px;padding:0 6px}
+  .practice-pager .row{gap:4px}
+  .practice-pager select{padding:5px}
+  .book-cover.series-cover b{font-size:11px}
+  .book-cover.series-cover strong{font-size:15px}
+  .drill-tabs .segments button{font-size:12px}
+}

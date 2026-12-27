@@ -1,0 +1,235 @@
+import {before,after,test} from 'node:test'
+import assert from 'node:assert/strict'
+import {readFile} from 'node:fs/promises'
+import {setTimeout as delay} from 'node:timers/promises'
+import {openBrowser,openServer,room,button,link,visible,noOverflow,local,pixels} from './browser.mjs'
+
+let browser,server
+before(async()=>{browser=await openBrowser();server=await openServer()})
+after(async()=>{await browser?.close();await server?.stop()})
+const small={viewport:{width:360,height:807},serviceWorkers:'block'}
+const file=async s=>JSON.parse(await readFile(new URL('../.generated/'+s+'.json',import.meta.url),'utf8'))
+const chooseTrack=async(page,n)=>{
+  await button(page.locator('header'),'数'+n).click()
+  await page.waitForURL(/#\/$/)
+}
+
+test('三卷图解目录可以筛选、书签回看、移动端换图和清空条件',async t=>{
+  const {page,go}=await room(t,browser,server.url,small)
+  await go('study/figures?at=squeeze')
+  const focus=page.locator('.figure-focus')
+  await visible(focus.locator('.demo-title'))
+  const options=page.locator('.figure-choose option')
+  assert.equal(await options.count(),151)
+  await button(focus.locator('.figure-top'),'收藏').click()
+  await visible(button(focus.locator('.figure-top'),'取消收藏'))
+  await button(page,'收藏考点').click()
+  await page.waitForFunction(()=>document.querySelectorAll('.figure-choose option').length===1)
+  await button(page,'收藏考点').click()
+  await page.getByRole('searchbox').fill('观察半径 夹逼')
+  await visible(focus.locator('.demo-controls'))
+  assert.equal(await options.count(),1)
+  await page.getByRole('searchbox').fill('')
+  await button(page,'空间图').click()
+  await visible(focus.locator('canvas'))
+  assert.equal(await options.count(),9)
+  const id=await focus.getAttribute('data-figure')
+  await button(page,'下一幅图解').click()
+  await page.waitForFunction(k=>document.querySelector('[data-figure]')?.dataset.figure!==k,id)
+  await button(page,'上一幅图解').click()
+  await visible(page.locator('[data-figure="'+id+'"] canvas'))
+  await button(page,'关联错题').click()
+  await button(page,'查看全部图解').click()
+  await visible(focus.locator('.demo-title'))
+  await noOverflow(page)
+  for(const [n,total,spatial] of [['一',248,26],['三',203,7],['二',151,9]]){
+    await chooseTrack(page,n)
+    await go('study/figures')
+    await visible(focus.locator('.demo-title'))
+    assert.equal(await options.count(),total)
+    await button(page,'空间图').click()
+    await visible(focus.locator('canvas'))
+    assert.equal(await options.count(),spatial)
+    await go('study/figures?from=marked')
+    if(n==='二')await visible(page.locator('[data-figure="squeeze"]'))
+    else await visible(button(page,'查看全部图解'))
+    await noOverflow(page)
+  }
+})
+
+test('章节脚本延迟到达后，长讲义仍定位到选中的变式，不更改速查偏好',async t=>{
+  const {page,go,context}=await room(t,browser,server.url,small)
+  await page.addInitScript(()=>{localStorage.setItem('room:depth','brief');localStorage.setItem('room:font','21')})
+  let slow=false
+  await context.route(/\/assets\/c01-[\w-]+\.js(?:\?|$)/,async route=>{slow=true;await delay(640);await route.continue()})
+  await go('topic/squeeze?section=check&version=variant')
+  await visible(page.locator('.concept-test .quick-ask'))
+  await visible(page.locator('.example-figure .demo-title'))
+  assert.ok(slow)
+  async function aligned(selector){
+    await page.waitForFunction(s=>{
+      const node=document.querySelector(s)
+      if(!node)return false
+      const y=node.getBoundingClientRect().top
+      return y>=document.querySelector('header').getBoundingClientRect().bottom-1&&y<142
+    },selector)
+    await noOverflow(page)
+  }
+  await aligned('.concept-test')
+  assert.equal(await button(page,'换个问法').getAttribute('aria-pressed'),'true')
+  for(const [s,section] of [['diagram','.example-figure'],['why','.insight'],['example','.example-block'],['tasks','.lesson-practice']]){
+    await go('topic/squeeze?section='+s)
+    await aligned(section)
+  }
+  await go('topic/order')
+  await visible(page.locator('[data-topic="order"]'))
+  assert.equal(await page.locator('.concept').count(),0)
+})
+
+test('先读解析、同日重答、变式、跨日到期、切卷和单独清除',async t=>{
+  const {page,go}=await room(t,browser,server.url,small)
+  await page.clock.install({time:new Date('2026-11-11T01:00:00Z')})
+  await go('study/figures?at=domain')
+  const active=page.locator('[data-figure="domain"]')
+  await visible(active)
+  await button(active.locator('.figure-top'),'收藏').click()
+  await visible(button(active.locator('.figure-top'),'取消收藏'))
+  await active.locator('.test-head').click()
+  await button(active,'比较三个选项').click()
+  await visible(active.locator('.check-record').getByText(/今日先看解析/))
+  await active.locator('.is-true button').click()
+  await visible(active.locator('.check-record').getByText(/今日先看解析/))
+  await link(page,'概念复习记录').click()
+  await visible(page.locator('.checks-line'))
+  assert.equal(await page.locator('.checks-line').count(),1)
+  await button(page.locator('.checks-line'),'变式题').click()
+  await visible(page.locator('.checks-round .quick-choice').first())
+  await page.locator('.quick-choice button').first().click()
+  await visible(page.locator('.concept-next'))
+  await link(page.locator('.concept-next'),'看图解').click()
+  await visible(page.locator('.example-figure .demo-title'))
+  await page.goBack()
+  await visible(page.locator('.concept-next'))
+  await button(page,'看本组回顾').click()
+  await visible(page.locator('.check-recap'))
+  await button(page,'回到辨析目录').click()
+  await button(page.locator('.checks-line'),'记录').click()
+  await visible(page.locator('.checks-day'))
+  assert.equal(await page.locator('.checks-day details').count(),2)
+  await page.reload()
+  await page.clock.fastForward(86401000)
+  await go('study/checks?topic=domain&mode=due')
+  await page.reload()
+  await visible(page.locator('.checks-line').getByText(/到期/).first())
+  await chooseTrack(page,'三')
+  await go('study/checks?topic=domain')
+  await visible(page.locator('.checks-line'))
+  assert.equal(await page.locator('.checks-line').getByText('记录').count(),0)
+  await chooseTrack(page,'二')
+  await go('study/checks?topic=domain')
+  await button(page.locator('.checks-line'),'记录').click()
+  await button(page,'清除这组首答').click()
+  await button(page,'清除首答').click()
+  await visible(page.getByText(/已清除「/))
+  await go('topic/domain?section=check')
+  await visible(page.locator('.check-record').getByText(/每题每天/))
+  await visible(button(page.locator('.lesson-info'),'取消收藏'))
+  await noOverflow(page)
+})
+
+test('对读前保留悬念，揭示后分别推导，逐步讲解时不泄露图、答案或校验',{skip:!local},async t=>{
+  const {page,go}=await room(t,browser,server.url,small)
+  await go('papers/solutions?view=pairs')
+  await visible(page.locator('.pair-summary').first())
+  await go('papers/compare/moving-limit')
+  const cases=page.locator('.case-file')
+  await visible(cases.nth(1).locator('.annual-reader'))
+  assert.equal(await page.locator('.case-analysis,.case-steps,.compare-rule').count(),0)
+  await button(cases.first(),'提示一句').click()
+  await visible(cases.first().locator('.case-hint'))
+  assert.equal(await page.locator('.case-hint').count(),1)
+  await button(page.locator('.case-bar'),'看关键差别').click()
+  await visible(page.locator('.compare-rule'))
+  await button(cases.first(),'展开逐步推导').click()
+  assert.equal(await page.locator('.case-steps').count(),1)
+  await button(page,'核对想法').click()
+  await visible(page.locator('.compare-rule .case-check'))
+  await noOverflow(page)
+  await button(page.locator('.case-bar'),'收起解法').click()
+  assert.equal(await page.locator('.case-analysis,.case-steps,.compare-rule').count(),0)
+  await go('question/p2-2012-19?view=guide&step=1')
+  await visible(page.locator('.logic-line.from-review'))
+  assert.equal(await page.locator('.logic-line').count(),2)
+  assert.equal(await page.locator('.verification,.solved .scan,.answer-key,.revisit').count(),0)
+  await button(page,'恢复全解').click()
+  await visible(page.locator('.verification'))
+  await pixels(page,'.solved .scan')
+  await page.locator('.revisit summary').click()
+  await visible(page.locator('.revisit .concept-demo'))
+  await noOverflow(page)
+  await button(page,'逐步推演').click()
+  assert.equal(await page.locator('.logic-line').count(),1)
+  assert.equal(await page.locator('.verification,.solved .scan,.answer-key,.revisit').count(),0)
+  await noOverflow(page)
+})
+
+test('题面选择、跨考点图解原地切换、绘图题独立保留',{skip:!local},async t=>{
+  const {page,go}=await room(t,browser,server.url,small)
+  await go('study')
+  await chooseTrack(page,'一')
+  await go('question/p1-2024-17?view=guide')
+  await visible(page.locator('.walkthrough > .concept-demo .demo-title'))
+  await page.locator('.revisit summary').click()
+  const picks=page.locator('.revisit-pick button')
+  await visible(picks.nth(1))
+  await picks.nth(1).click()
+  await visible(page.locator('.revisit .demo-title'))
+  assert.equal(await page.locator('.walkthrough .demo-title').count(),2)
+  assert.ok((await page.locator('.revisit-read a').first().getAttribute('href')).includes('/cartesian?section=diagram'))
+  await button(page,'资料原图').click()
+  await pixels(page,'.annual-reader img')
+  await button(page,'重排题面').click()
+  await visible(page.locator('.annual-reader .question-text'))
+  await noOverflow(page)
+})
+
+if(process.env.MATH_ALL_COPIES==='1')test('图解目录的 256 个交互均可操作、重置并独立渲染',{timeout:300000},async t=>{
+  const {page,go}=await room(t,browser,server.url,small)
+  await page.addInitScript(()=>localStorage.setItem('room:font','21'))
+  const entries=await file('topics')
+  const visited=new Set(),issues=[]
+  await go('study')
+  for(const n of ['一','三']){
+    await chooseTrack(page,n)
+    const pupils=entries.filter(v=>v.scope.includes(n==='一'?'1':'3')&&!visited.has(v.id))
+    for(const {id} of pupils){
+      visited.add(id)
+      await go('study/figures?at='+id)
+      const demo=page.locator('[data-figure="'+id+'"] .concept-demo')
+      await visible(demo.locator('.demo-title'))
+      const problem=await demo.evaluate(async el=>{
+        const start=el.innerText
+        const tick=async()=>{await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame)}
+        const slider=el.querySelector('input[type=range]')
+        const tab=el.querySelector('.demo-tabs button[aria-pressed="false"]')
+        if(slider){
+          const to=slider.value===slider.max?slider.min:slider.max
+          Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(slider,to)
+          slider.dispatchEvent(new Event('input',{bubbles:true}))
+        }else tab?.click()
+        await tick()
+        if(start===el.innerText)return '控件没有效果'
+        const over=[...el.querySelectorAll('.demo-inner,.demo-note,.demo-controls,.demo-title,.demo-tabs')].filter(n=>n.scrollWidth-n.clientWidth>2)
+        if(over.length)return over.map(n=>n.className+' '+n.scrollWidth+'/'+n.clientWidth).join('，')
+        el.querySelector('.demo-title button').click()
+        await tick()
+        if(start!==el.innerText)return '复原后内容不同'
+        return ''
+      })
+      if(problem)issues.push(id+' '+problem)
+      await noOverflow(page)
+    }
+  }
+  assert.equal(visited.size,256)
+  assert.deepEqual(issues,[])
+})

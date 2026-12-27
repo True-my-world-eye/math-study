@@ -1,0 +1,50 @@
+@c07|换元、分部与原函数拼接|123
+先找一次换元能消去的复合层。剩下的乘积若有一项求导后变简单，就让它做分部积分中的第一因子。
+配出完整微分|若有 $e^u$ 乘有理式，试把有理式拆成 $R(u)+R'(u)$，直接还原 $(e^uR(u))'$。
+跨过分界点|先在一侧求一个便于代零的原函数，再用奇偶性延伸到另一侧。在分界点单独检查导数，或从变上限积分出发。
+留住边界项|定积分两次分部后若又回到原积分，把它当一个未知数解方程。中途换元后所有端点都要跟着换。
+!不定积分在互不相连的区间上可以取不同常数。在整个实轴上拼接一个原函数时，连续性会约束各段常数。
+#substitute primitive derivative-rules|把分子拆成两部分认导数|令 $u=x^2$，再将 $u/(1+u)^2$ 拆成两个分式。
+求满足 $F(0)=1$ 且 $F'(x)=x^3 e^{x^2}/(1+x^2)^2$ 的函数 $F$，并用求导验证。
+3|令 $u=x^2$，有 $x^3\,\mathrm dx=u\,\mathrm du/2$。所需积分化为 $\frac12\int e^u u/(1+u)^2\,\mathrm du$。
+3|因为 $u/(1+u)^2=1/(1+u)-1/(1+u)^2$，被积式连同系数就是 $e^u/[2(1+u)]$ 的导数。
+3|还原得到 $F(x)=e^{x^2}/[2(1+x^2)]+C$。由初值知 $C=1/2$。
+3|直接求导得 $xe^{x^2}[(1+x^2)-1]/(1+x^2)^2=x^3e^{x^2}/(1+x^2)^2$，在 $x=0$ 也成立。
+#parts primitive variable-limit differentiable|拼接跨过原点的原函数|把初值为零的原函数写成定积分。被积函数是偶函数，先算右半轴即可。
+求实轴上的原函数 $F$，使 $F'(x)=\arctan\lvert x\rvert$、$F(0)=0$。给出不含积分的表达式，讨论 $F''(0)$ 是否存在。
+3|由连续性可取 $F(x)=\int_0^x\arctan\lvert t\rvert\,\mathrm dt$。因被积函数为偶函数，$F$ 为奇函数。
+3|当 $x\ge0$ 时，分部积分得 $F(x)=x\arctan x-\int_0^x t/(1+t^2)\,\mathrm dt=x\arctan x-\frac12\ln(1+x^2)$。
+3|令 $H(x)=x\arctan x-\frac12\ln(1+x^2)$，这是偶函数。故 $x<0$ 时 $F(x)=-H(x)$，$x\ge0$ 时 $F(x)=H(x)$。变上限积分已保证 $F'(0)=0$。
+3|$F'$ 在零点的差商为 $\arctan\lvert h\rvert/h$，左右极限分别为 $-1$ 和 1，故 $F''(0)$ 不存在。
+#cyclic-parts def-change integral-parts limit-rules|对数振荡项与指数配对|用 $t=\ln x$ 后，对含正弦和余弦的两个积分各分部一次，先对三角函数积分。
+设 $I_n=\int_1^{e^\pi}x^{n-1}\sin(\ln x)\,\mathrm dx$，$n$ 为正整数。求 $I_n$ 以及 $\lim_{n\to\infty}n^2e^{-n\pi}I_n$。
+2|令 $t=\ln x$，得 $I_n=\int_0^\pi e^{nt}\sin t\,\mathrm dt$。
+3|记 $J_n=\int_0^\pi e^{nt}\cos t\,\mathrm dt$。先对正弦积分，得 $I_n=[-e^{nt}\cos t]_0^\pi+nJ_n=e^{n\pi}+1+nJ_n$。
+3|再对余弦积分，$J_n=[e^{nt}\sin t]_0^\pi-nI_n=-nI_n$。
+2|联立得 $(1+n^2)I_n=e^{n\pi}+1$，所以 $I_n=(e^{n\pi}+1)/(1+n^2)$。
+2|所求极限等于 $\lim_{n\to\infty}\frac{n^2}{1+n^2}(1+e^{-n\pi})=1$。
+
+@c08|有理化与积分降次|12
+两个根号的平方相差常数、三角函数压在分母里，或分母有重复因子，都在提示先整理结构。
+识别重因子|有理式先做除法，再按因子的每次幂拆项。若分子已有 $x\,\mathrm dx$，也可以先令 $u=x^2$。
+利用共轭|当 $\sqrt{x+1}-\sqrt x$ 与它的共轭相乘得 1 时，以和为新变量，差就变成它的倒数。
+降幂再换元|遇到三角分母的平方，尝试对同分母的一次分式求导，先把平方项和一次项联系起来。
+!半角代换 $t=\tan(x/2)$ 在 $x=\pi$ 处无定义。若该点是上端点，新积分上限要写成极限。
+#rational substitute integral-table|一次换元后拆出重因子|换元后的分母含有 $u(u+1)^2$，三个分式缺一不可。
+在 $x>0$ 上计算 $\int (2x^2+3)/[x(x^2+1)^2]\,\mathrm dx$，并求从 1 到 $\sqrt3$ 的定积分。
+3|令 $u=x^2$，则 $\mathrm dx/x=\mathrm du/(2u)$。得到 $\frac12\int(2u+3)/[u(u+1)^2]\,\mathrm du$。
+3|设分式分解为 $A/u+B/(u+1)+C/(u+1)^2$。通分比较得 $A=3,B=-3,C=-1$。
+3|还原得原函数 $\frac32\ln\frac{x^2}{x^2+1}+\frac1{2(x^2+1)}+C_0$。
+3|代入两端，定积分为 $\frac32\ln(3/2)+1/8-1/4=\frac32\ln(3/2)-1/8$。
+#radical substitute-two def-change|让共轭根式变成互为倒数|令两根式之和为 $t$，解出 $\sqrt x$ 后再求微分。
+设 $a>0$。计算 $I(a)=\int_0^a(\sqrt{x+1}-\sqrt x)^2\,\mathrm dx$，并求 $\lim_{a\to+\infty}I(a)/\ln a$。
+3|令 $t=\sqrt{x+1}+\sqrt x$，则 $\sqrt{x+1}-\sqrt x=1/t$，所以 $\sqrt x=(t-1/t)/2$。
+3|$x=(t^2-2+t^{-2})/4$，故 $\mathrm dx=(t-t^{-3})\,\mathrm dt/2$。积分上下限依次为 1 和 $T=\sqrt{a+1}+\sqrt a$。
+3|$I(a)=\frac12\int_1^T(t^{-1}-t^{-5})\,\mathrm dt=\frac12\ln T+\frac18(T^{-4}-1)$。
+3|因 $\ln T=\frac12\ln a+\ln(\sqrt{1+1/a}+1)$，余项有界，所求极限为 $1/4$。
+#trig-integral def-change improper derivative-rules|用一次求导消去三角分母的平方|求 $\cos x/(2+\sin x)$ 的导数，把分子写成 $2+\sin x$ 的一次式。
+计算 $J=\int_0^\pi\frac{\mathrm dx}{2+\sin x}$ 和 $I=\int_0^\pi\frac{\mathrm dx}{(2+\sin x)^2}$。第二个积分要求利用第一个积分的结果。
+3|对 $J$ 令 $t=\tan(x/2)$，以极限处理右端点。由 $\sin x=2t/(1+t^2)$ 和 $\mathrm dx=2\,\mathrm dt/(1+t^2)$ 得 $J=\int_0^\infty\mathrm dt/(t^2+t+1)$。
+3|配方得 $J=\frac2{\sqrt3}[\arctan((2t+1)/\sqrt3)]_0^\infty=2\pi/(3\sqrt3)$。
+3|设 $H(x)=\cos x/(2+\sin x)$，则 $H'=(-2\sin x-1)/(2+\sin x)^2=-2/(2+\sin x)+3/(2+\sin x)^2$。
+3|在 $[0,\pi]$ 上积分得 $-1=H(\pi)-H(0)=-2J+3I$。所以 $I=4\pi/(9\sqrt3)-1/3$。

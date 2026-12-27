@@ -1,0 +1,65 @@
+import math
+import sympy as s
+from sympy import (Rational as R, Matrix as M, limit, exp, log, sin, cos, tan, sqrt, pi, oo,
+                   eye, integrate as I, diff as d, summation as summ, factorial as fac)
+
+x, y, z, a, b, c, u, v, h, m, k, p, q = s.symbols('x y z a b c u v h m k p q', real=True)
+n = s.Symbol('n', positive=True, integer=True)
+t, r, w = s.symbols('t r w', positive=True)
+e1, e2, e3 = eye(3).columnspace()
+
+
+def coef(f, j, variable=x):
+    return f.series(variable, 0, j+1).removeO().expand().coeff(variable, j)
+
+
+def verify(check):
+    # Recompute a value, boundary, identity or counterexample for each variation.
+    check(115, r'同阶', limit((x-log(1+x)-x*sin(x)/2)/(k*x**3),x,0),-1/(3*k))
+    check(116, r'底长', s.solve(2+x*d(8/(4-u),u).subs(u,0),x),[-4])
+    check(117, r'梯度', s.Matrix([x+y+x*y]).jacobian([x,y]).subs({x:-1,y:2}),M([[3,0]]))
+    check(118, r'无需除以', d((a+x*b)**4,x).subs({x:0,a:0}),0)
+    check(119, r'新增贡献', I(y,(y,-sqrt(2),sqrt(2))),0)
+    check(120, r'同坐标', (M([[2,0,1],[0,2,0],[2*k,0,k+1]])-eye(3)).det(),-k)
+    P=M([[1,-3,2],[1,0,1],[-1,1,0]])
+    check(121, r'对角元', P.inv()*M([[0,2,-3],[-1,3,-3],[1,-2,4]])*P,s.diag(5,1,1))
+    check(122, r'三段', 3/I(2**(-x)*log(2),(x,3,oo)),24)
+    check(123, r'矩估计', I(x/(5-a),(x,a,5)),(a+5)/2)
+    check(216, r'比值', s.solve(pi*a/8-2,a),[16/pi])
+    check(217, r'整体上移', ((x+y**2+2*y)*exp(x)+3).subs({x:0,y:-1}),2)
+    check(218, r'成对相消', I(-2*x*y,(x,-r,r)),0)
+    check(219, r'正根', s.solve((2*x-1)*sqrt(1+x*x),x),[R(1,2)])
+    check(220, r'每三十分钟', 100*exp(-log(10)*90/30),R(1,10))
+    check(221, r'弦斜率', 3-(sqrt(4)-1)/(1/(2*sqrt(4))),-1)
+    A=M([[0,1,0],[1,0,-1],[0,1,0]]);C=M([[x,y,z],[a,b,c],[u,v,h]])
+    check(222, r'左乘', (eye(3)-A)*(eye(3)+A+A**2)*C*(eye(3)+A**2)*(eye(3)-A**2),C)
+    check(317, r'利润曲线', p*(40-p)-100-(40-p)**2,100-2*(p-30)**2)
+    check(101, r'换号', len(s.solve((x+3)*(x+2)*x*(x-1),x)),4)
+    G=(2*x-R(1,3))*exp(x)+exp(2*x)/2
+    check(102, r'纯', d(G,x,2)-3*d(G,x)+2*G,-2*exp(x))
+    check(103, r'对数调和型', limit(log(n)/log(n+1),n,oo),1)
+    check(104, r'面积为', (log(tan(pi/3))-log(tan(pi/4)))/8,log(3)/16)
+    check(105, r'第三列', M([[1,1,1],[1,2,1],[1,4,1]])*M([x,1,-x]),M([1,2,4]))
+    check(106, r'相反数', s.diag(1,1,-1)*s.diag(2,1,-1)*s.diag(1,1,-1),s.diag(2,1,-1))
+    check(107, r'零概率集', (a+b)/2-u,((a-u)+(b-u))/2)
+    check(108, r'二阶矩', (3+2**2)+(2*1-1)-2*2,4)
+    check(109, r'负二', limit(log(cos(2*x))/x**2,x,0),-2)
+    check(110, r'连续奇函数', I(sin(x)/(1+cos(x))+x,(x,-pi/2,pi/2)),0)
+    check(111, r'一阶近似', coef(exp(-2*x)+2*x*(1-x)*(-2*x)+2*x+cos(2*x)-2,1),0)
+    check(112, r'体积元', I(x+2*y+3*z,(z,0,2-x-y),(y,0,2-x),(x,0,2)),4)
+    check(113, r'首行展开', M([[2,0,2],[-1,2,2],[0,-1,2]]).det(),14)
+    check(114, r'同号', I(exp(-x*x/2)/sqrt(2*pi),(x,0,oo))**2*2,R(1,2))
+    check(201, r'幂次', I(1/x**2,(x,log(2),oo)),1/log(2))
+    check(202, r'零点差商', limit((exp(x)-1)/x,x,0),1)
+    check(203, r'右差商', limit(t*cos(1/t),t,0),0)
+    check(205, r'先对', d(u*u*(1-v)/(1+v),u,v).subs({u:1,v:1}),-1)
+    check(209, r'求斜率', (d(3*(1+x*x)**2,x)*(1+x*x)).subs(x,-1),-48)
+    check(210, r'级数', fac(n)/fac(n-2),n*(n-1))
+    check(211, r'代入', s.solve(5-d(x*x*(1+a*(x*x-1)),x).subs(x,1),a),[R(3,2)])
+    check(212, r'极大点', d(-2*exp(x)-exp(-2*x),x,2).subs(x,0),-6)
+    check(213, r'全微分', (exp(x+2*y+3*z)+x*y*z).subs({y:-x/2,z:0}),1)
+    check(214, r'取迹', (s.diag(2,-2,1)**2-s.diag(2,-2,1)+eye(3)).trace(),11)
+    check(301, r'下标阈值', all(divmod(m,3)[0]>=7 for m in range(21,310)))
+    check(303, r'交', 4*I(sin(x)**2,(x,0,pi/4)),pi/2-1)
+    check(304, r'交替', limit(n/log(n),n,oo),oo)
+    check(308, r'每一项', summ(m*p*(1-p),(k,1,n)),n*m*p*(1-p))

@@ -1,0 +1,99 @@
+.reference-layout{display:grid;grid-template-columns:clamp(222px,20%,267px) minmax(0,1fr);gap:23px;align-items:start}
+.table-index{position:sticky;top:calc(var(--topbar) + 19px);max-height:calc(100dvh - var(--topbar) - 41px);overflow-y:auto;scrollbar-width:thin;padding:5px 6px 8px 0;overscroll-behavior:contain}
+.table-index section+section{margin-top:18px}
+.table-index h3{font-size:14px;padding:0 11px;margin-bottom:7px}
+.table-index a{display:flex;align-items:center;gap:9px;line-height:1.55;padding:8px 10px;border-radius:7px;color:var(--sub);font-size:13.5px}
+.table-index span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.table-index svg{width:13px;margin-left:auto;opacity:0}
+.table-index a:hover{background:var(--surface)}
+.table-index a[aria-current]{background:var(--green);color:var(--mint)}
+.table-index a[aria-current] span{color:inherit}
+.table-index a[aria-current] svg{opacity:1}
+.mobile-sheet-picker{display:none}
+.table-tools{margin-bottom:21px}
+.table-tools .searchbox{width:min(530px,100%)}
+.table-tools button[aria-pressed=true]{color:var(--mint);background:var(--green)}
+.formula-sheet{padding:23px 26px 12px;min-width:0}
+.formula-sheet-intro .eyebrow{margin:0;font-size:13px}
+.formula-sheet-intro h2{font-size:24px;margin:5px 0}
+.formula-sheet-intro p{font-size:14px;line-height:1.8}
+.reference-line{position:relative;display:grid;grid-template-columns:minmax(106px,16%) minmax(0,1fr) minmax(153px,26%) 32px;gap:13px;align-items:center;min-width:0;border-top:1px solid var(--line);padding:10px 0;line-height:1.7}
+.reference-line.row-label{color:var(--muted);font-size:13px;border:0;background:var(--input);margin-top:18px;border-radius:5px 5px 0 0;padding:9px 0}
+.row-label>span:first-child{padding-left:10px}
+.row-label>span:nth-child(2){text-align:center}
+.line-title{font-size:14px;font-weight:550;overflow-wrap:anywhere;padding-left:7px}
+.line-title:hover{color:var(--mint)}
+.line-title svg{width:13px;margin-left:4px;color:var(--muted)}
+.line-usage{font-size:13.5px;line-height:1.8;color:var(--sub);overflow-wrap:anywhere}
+.line-action .icon{width:31px;height:31px;color:var(--muted)}
+.line-action svg{width:16px}
+.line-ink .math-block{padding:6px 3px}
+.line-ink .math-block .katex{font-size:1.21em}
+.line-ink .math-groups{gap:0 11px}
+.line-math,.line-usage,.line-title,.line-ink{min-width:0}
+.reference-line.current{background:var(--green);box-shadow:-8px 0 var(--green),8px 0 var(--green)}
+.reference-line.current .line-title,.reference-line.current .line-title svg{color:var(--mint)}
+.covered .line-ink{display:none}
+.recall-show{display:flex;align-items:center;gap:8px;justify-content:center;font-size:13px;background:var(--surface2);width:100%;color:var(--muted);border:1px dashed var(--edge);border-radius:6px;padding:10px}
+.recall-show svg{width:16px}
+.recall-show:hover{color:var(--mint);border-color:var(--mint)}
+.sheet-navigation{display:flex;justify-content:space-between;gap:20px;margin-top:2px}
+.sheet-navigation .text-link{white-space:normal;min-width:0;flex-shrink:1}
+.sheet-signature{display:none}
+.all-pages .reference-layout{display:block;max-width:1050px;margin:auto}
+@media(max-width:1160px){
+ .formula-sheet{padding:18px 18px 9px}
+ .reference-layout{grid-template-columns:211px minmax(0,1fr);gap:16px}
+ .reference-line{grid-template-columns:minmax(100px,18%) minmax(0,1fr) minmax(132px,25%) 29px;gap:9px}
+ .table-index a{padding-inline:6px;gap:6px}
+ .line-ink .math-block .katex{font-size:1.13em}
+}
+@media(max-width:980px){
+ .reference-layout{display:block}
+ .table-index{display:none}
+ .mobile-sheet-picker{display:block;margin:0 0 13px;width:100%}
+}
+@media(max-width:720px){
+ .reference-line.row-label{display:none}
+ .formula-sheet{padding:15px 15px 0}
+ .formula-sheet-intro{margin-bottom:18px}
+ .formula-sheet-intro h2{font-size:20px}
+ .reference-line{grid-template-columns:minmax(0,1fr) 34px;gap:4px;padding:12px 0 16px}
+ .line-title{grid-area:1/1;font-size:15px;padding-left:0}
+ .line-action{grid-area:1/2}
+ .line-math,.line-usage{grid-column:1/-1}
+ .line-ink{background:var(--input);border-radius:5px;padding:6px}
+ .line-usage{margin-top:3px}
+ .table-tools{gap:11px;margin-bottom:12px}
+ .handbook .page-head .btn{font-size:12.5px;padding:0 10px;gap:5px}
+ .handbook .page-head .btn svg{width:15px}
+}
+@media(max-width:410px){.handbook .page-head .btn svg{display:none}}
+@media print{
+ html:has(.handbook),body:has(.handbook){width:210mm;display:block;background:white!important;color-scheme:light;scrollbar-gutter:auto;padding:0;margin:0}
+ body:has(.handbook) :is(.global-header,.foot,.toast,.tray-float,.skip-link,.modal,.mobile-menu){display:none!important}
+ body:has(.handbook) :is(#root,.app-frame,.main,.handbook,.reference-layout,.reference-stack){width:210mm;display:block;margin:0;max-width:210mm;padding:0;min-height:0}
+ .handbook :is(.crumbs,.page-head,.table-tools,.table-index,.mobile-sheet-picker,.sheet-navigation,.line-action,.sheet-full,.recall-show,svg.lucide){display:none!important}
+ .formula-sheet{
+   --surface:white;--bg:white;--sub:#354447;--muted:#374747;--text:#101716;--bright:#101716;--line:#c1cbcb;--mint:#154238;--green:white;--input:#eff3f2;
+   width:210mm;min-height:296mm;border:none;margin:0;padding:12mm 13mm 9mm;display:flex;flex-direction:column;break-after:page;box-shadow:none;
+   border-radius:0;color:var(--text);print-color-adjust:exact;-webkit-print-color-adjust:exact;font-size:10.5pt;line-height:1.5
+ }
+ .formula-sheet:last-of-type{break-after:auto}
+ .formula-sheet-intro h2{font-size:17pt;margin:1.1mm 0}
+ .formula-sheet-intro .eyebrow,.formula-sheet-intro .meta{font-size:9pt}
+ .formula-sheet-intro{margin-bottom:0}
+ .formula-sheet-intro p{font-size:9.3pt;line-height:1.6}
+ .reference-line{grid-template-columns:29mm minmax(0,1fr) 46mm;gap:2.3mm;flex:1;padding:1.6mm 0;break-inside:avoid;line-height:1.48}
+ .reference-line.current{box-shadow:none}
+ .reference-line.row-label{display:grid;margin-top:3mm;font-size:9pt;flex:0 0 auto;padding:1.7mm 0}
+ .line-title{grid-area:auto;font-size:9.7pt;padding-left:1.5mm}
+ .line-usage{grid-column:auto;font-size:9pt;line-height:1.62;text-wrap:pretty}
+ .line-math{grid-column:auto}
+ .line-ink,.covered .line-ink{display:block;background:none;font-size:10.3pt;padding:0}
+ .line-ink .math-block{padding:1mm 2px;overflow:visible}
+ .line-ink .math-block .katex{font-size:1.06em}
+ .line-ink .math-groups{gap:0 2.5mm}
+ .line-usage .math-inline{overflow:visible}
+ .sheet-signature{display:flex;border-top:1px solid var(--line);justify-content:space-between;padding-top:3mm;font-size:8pt;color:var(--muted);margin-top:1mm}
+}

@@ -1,0 +1,51 @@
+import {before,after,test} from 'node:test'
+import assert from 'node:assert/strict'
+import {openBrowser,openServer,room,button,visible,noOverflow,books} from './browser.mjs'
+
+let b,s
+before(async()=>{b=await openBrowser();s=await openServer()})
+after(async()=>{await b?.close();await s?.stop()})
+
+for(const [t,width,item] of [[2,1330,'4'],[1,320,'j1c-4'],[3,768,'j3q-4']])test('数学'+t+' 正文页、精确题号、笔记和原书关联 '+width,async ctx=>{
+  const {page:p,go}=await room(ctx,b,s.url,{viewport:{width,height:865}})
+  await p.addInitScript(t=>localStorage.setItem('room:track',String(t)),t)
+  await go('topic/equivalent')
+  await p.locator('a[href="#/textbooks?topic=equivalent"]').click()
+  await visible(p.locator('.textbook-read'))
+  assert.equal(await p.locator('.textbook-volume').count(),2)
+  assert.deepEqual(await p.locator('.textbook-volume strong').allInnerTexts(),['20 页','44 页'])
+  await noOverflow(p)
+  await button(p,'660 题').click()
+  await p.getByLabel('纸书题号').fill('4')
+  const card=p.locator('[data-ref="'+item+'"]')
+  await visible(card)
+  await visible(p.locator('.paper-metrics',{hasText:'找到 1 题'}))
+  assert.equal(await p.locator('.paper-ref').count(),1)
+  assert.match(await card.locator('.paper-key').innerText(),t===3?/2026/:/2027/)
+  await button(card,'标为已练').click()
+  await visible(button(card,'已练'))
+  await button(card,'记笔记').click()
+  await card.locator('textarea').fill('先把分子拆开')
+  await visible(card.getByText('已保存到本机',{exact:true}))
+  await noOverflow(p)
+  await p.reload()
+  await visible(button(card,'已练'))
+  await button(card,'查看笔记').click()
+  assert.equal(await card.locator('textarea').inputValue(),'先把分子拆开')
+  if(books){
+    await card.getByText('看本机原题').click()
+    await p.waitForURL(/#\/drill\//)
+    await visible(p.locator('img.scan').first())
+    await p.goBack()
+    await visible(card)
+  }
+  await p.getByLabel('纸书题号').clear()
+  await p.getByLabel('纸书题号').pressSequentially('238',{delay:18})
+  await p.waitForURL(/n=238/)
+  assert.equal(await p.getByLabel('纸书题号').inputValue(),'238')
+  await p.getByLabel('选择纸书考点').selectOption('quadratic-extrema')
+  await visible(p.locator('.related-page'))
+  await noOverflow(p)
+  await p.locator('.related-page a').click()
+  await visible(p.locator('[data-topic="orth-form"]'))
+})

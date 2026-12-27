@@ -1,0 +1,75 @@
+import math
+import sympy as s
+from sympy import (Rational as R, Matrix as M, limit, exp, log, sin, cos, tan, sqrt, pi, oo,
+                   eye, integrate as I, diff as d, summation as summ, factorial as fac)
+
+x, y, z, a, b, c, u, v, h, m, k, p, q = s.symbols('x y z a b c u v h m k p q', real=True)
+n = s.Symbol('n', positive=True, integer=True)
+t, r, w = s.symbols('t r w', positive=True)
+e1, e2, e3 = eye(3).columnspace()
+
+
+def coef(f, j, variable=x):
+    return f.series(variable, 0, j+1).removeO().expand().coeff(variable, j)
+
+
+def verify(check):
+    # Recompute a value, boundary, identity or counterexample for each variation.
+    check(122, r'13/2', R(1+3+3*3,2),R(13,2))
+    check(117, r'非负', (2*t*t+w*w).is_positive)
+    check(101, r'严格递增', 2/(a*(1+t))-(-2*t/(a*(1+t))),2/a)
+    check(102, r'两端', (sqrt(2)**2/2)**(2*n-1),1)
+    check(103, r'严格', all(i**2>0 for i in (R(-1,2),R(1,2))))
+    check(104, r'极角', I(r*r*sin(x),(r,0,2),(x,0,pi/4),(y,0,2*pi)),16*pi*(1-sqrt(2)/2)/3)
+    check(105, r'偶置换', M([[0,0,1],[1,0,0],[0,1,0]]).det(),1)
+    B=M([[1,2],[2,4]]);A=B*M([[2,0],[0,1]])
+    check(106, r'等维', (A.rank(),B.rank(),M.hstack(A,B).rank()),(1,1,1))
+    check(107, r'平行', (-6*eye(3)+2*s.ones(3)).nullspace(),[s.ones(3,1)])
+    check(108, r'最小', 4*3-4*t+t*t,8+(2-t)**2)
+    check(109, r'方向', s.solve(2*x+3-y,x),[(y-3)/2])
+    check(110, r'条件', p*a*b+(1-p)*u*v-(p*a+(1-p)*u)*(p*b+(1-p)*v),p*(1-p)*(a-u)*(b-v))
+    U=M([y,0,1]).cross(M([0,x,z]))
+    check(111, r'-1-z', sum(d(f,j) for f,j in zip(U,[x,y,z])),-1-z)
+    check(112, r'二次项', limit((sin(x)-exp(x)+1)/(x*sin(x)),x,0),-R(1,2))
+    F=4*sin(x)**2;G=x+cos(x)
+    check(113, r'32', (d(d(G,x)/d(F,x),x)/d(F,x)).subs(x,pi/4),-sqrt(2)/32)
+    check(114, r'余项', I(log(x)/(x*x),(x,1,oo)),1)
+    U=M([[1,0,0],[2,0,2],[0,2,0]]);V=M([[0,-1,-1],[-1,2,1],[-1,-1,0]])
+    check(115, r'a=0', (max(U.eigenvals()),max(V.eigenvals())),(2,2))
+    check(116, r'不相关', 1+(1*3),4)
+    F=a*exp(x-1)+(1+b-a)*exp(1-x)-b*x
+    check(118, r'第三个', d(F,x,2)-F,b*x)
+    check(119, r'面积项', -6*pi/(2*sqrt(3))-I(-3*x*x,(x,R(1,2),-R(1,2))),-sqrt(3)*pi-R(1,4))
+    check(120, r'第二问', (I(-x,(x,-1,1)),I(-x,(x,0,1))),(0,-R(1,2)))
+    A=M([[1,1,0,0],[0,-1,-1,1],[-1,0,1,-1],[-1,-2,-1,1]])
+    check(121, r'99A', A**100,99*A**2-98*A)
+    check(217, r'奇函数', I(sin(x)*cos(x),(x,pi/4,3*pi/4)),0)
+    check(201, r'二次项', coef(R(5,6)*x*x-x+log(1+x),2),R(1,3))
+    check(202, r'联立', s.solve([2*a+b-3,a-2*b],[a,b]),{a:R(6,5),b:R(3,5)})
+    check(204, r'总大小', d(x/(t**2*sqrt(x*x+t*t)),x),(x*x+t*t)**(-R(3,2)))
+    check(206, r'5e', (d(x**5,x)*exp(x**5)/(1+x**10)).subs(x,1),5*s.E/2)
+    check(207, r'对称性', I(x+y,(y,x,1),(x,0,1))*2,I(x+y,(y,0,1),(x,0,1)))
+    check(209, r'最后', M([1,1])-2*M([0,2]),M([1,-3]))
+    A=s.zeros(4);A[0,1]=1;B=A.copy();B[2,3]=1
+    check(210, r'幂零块', (A.rank(),B.rank(),A*A,B*B),(1,2,s.zeros(4),s.zeros(4)))
+    check(211, r'零点', limit(s.atan(x)**2/(x*x*(1+x)),x,0),1)
+    F=-sqrt(3)*x+sqrt(1+2*x*x)
+    check(213, r'1/4', (d(F,x,2)/(1+d(F,x)**2)**R(3,2)).subs(x,0),R(1,4))
+    check(214, r'7\pi', d(pi*log(x)+3*sin(2*pi*x),x).subs(x,1),7*pi)
+    check(215, r'8/e', I(log(2+x),(x,0,2))/2,log(8/s.E))
+    A=M([[1,1,-1],[3,3,-3]])
+    check(216, r'30', (A*A.T).eigenvals(),{0:1,30:1})
+    check(218, r'平均', d(I(a+b*x*t,(t,0,x**2)),x,2).subs(x,0),2*a)
+    check(220, r'尾段', I(1/(1+x*x),(x,1/sqrt(3),oo)),pi/3)
+    check(221, r'唯一', (x*x*d(R(1,2),x,2)-2*x*d(R(1,2),x)-d(R(1,2),x)**2),0)
+    check(301, r'负无穷', tuple(limit(x*exp(-1/x),x,0,j) for j in ('-','+')),(-oo,0))
+    check(304, r'速度', I((t*t+1)*r,(t,0,w))/(r*w),I(t*t+1,(t,0,w))/w)
+    check(306, r'满秩', (s.diag(-2,-2,2)*s.diag(-2,-2,2)),4*eye(3))
+    check(308, r'直接', I(x/(1+x)**3,(x,0,oo)),R(1,2))
+    check(309, r'为零', sum((i-1)*s.binomial(2,i)/4 for i in range(3)),0)
+    check(311, r'严格', I(x*(x-1)*(x-R(1,2))**2,(x,0,1))<0)
+    check(312, r'抵消', limit((sqrt(1+a*x*x)-cos(x))/(x*sin(x)),x,0),(a+1)/2)
+    F=x*exp(2*x)/2
+    check(314, r'单特征根', d(F,x,2)-2*d(F,x),exp(2*x))
+    check(317, r'常数项', R(1,4)-2*I(1/(2-x)**2,(x,0,1))/3,-R(1,12))
+    check(320, r'2I', float(s.asinh(1)-s.asinh(1/sqrt(2))),float(log((2+sqrt(2))/(1+sqrt(3)))))

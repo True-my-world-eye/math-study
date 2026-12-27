@@ -1,0 +1,83 @@
+import math
+import sympy as s
+from sympy import (Rational as R, Matrix as M, limit, exp, log, sin, cos, tan, sqrt, pi, oo,
+                   eye, integrate as I, diff as d, summation as summ, factorial as fac)
+
+x, y, z, a, b, c, u, v, h, m, k, p, q = s.symbols('x y z a b c u v h m k p q', real=True)
+n = s.Symbol('n', positive=True, integer=True)
+t, r, w = s.symbols('t r w', positive=True)
+e1, e2, e3 = eye(3).columnspace()
+
+
+def coef(f, j, variable=x):
+    return f.series(variable, 0, j+1).removeO().expand().coeff(variable, j)
+
+
+def verify(check):
+    # Recompute a value, boundary, identity or counterexample for each variation.
+    check(101, r'上限', cos(-x),cos(x))
+    check(102, r'反向', M([u,v,0]).dot(-M([x,y,z])/z),-(u*x+v*y)/z)
+    check(103, r'首项', summ(-1/(2*9**n),(n,1,oo)),-R(1,16))
+    check(104, r'拉格朗日', limit((m*x+x*x)/x,x,0),m)
+    A=M([[1,0,0,0],[0,1,0,0],[1,1,0,1]])
+    check(105, r'增广', (A[:,:3].rank(),A.rank()),(2,3))
+    check(106, r'首尾', M([[a,1,1],[1,1,a],[-1,b,-1],[1,a,1]]).subs(a,1)*(e1-e3),s.zeros(4,1))
+    check(107, r'特征值', (s.diag(0,2,2)**3).trace(),16)
+    check(108, r'标准差', (0+2)/sqrt(2+2),1)
+    g=2*(1-x)
+    check(109, r'因此', I(x*(1-x)/2*g,(x,0,1))-I(x*g,(x,0,1))*I((1-x)/2*g,(x,0,1)),-R(1,36))
+    check(110, r'尾概率', exp(-r*t)*exp(-r*t),exp(-2*r*t))
+    check(111, r'主项', limit(((1+3*x*x)**sin(2*x)-1)/x**3,x,0),6)
+    check(112, r'仅剩', d(3*cos(x)+4*x**4,x,2).subs(x,0),-3)
+    check(113, r'偶数', I((x+1)*cos(2*n*x),(x,0,pi)),0)
+    check(114, r'代入', (s.atan(x+y)-y).subs({x:2,y:0}),s.atan(2))
+    S=M([[x,y],[u,v]])
+    check(115, r'右边', (S.T*M([[a+1,a],[a,a]])*S).det(),a*S.det()**2)
+    check(116, r'条件概率', R(2,3)**3/(R(2,3)**3+3*R(2,3)**2/3),R(2,5))
+    check(117, r'抵消', y/sqrt(x*x+y*y)+(-y)/sqrt(x*x+y*y),0)
+    check(118, r'定和', x**3+(3-x)**3,27-9*x*(3-x))
+    check(119, r'积分后', I(m*x*(1-x)/2,(x,0,1)),m/12)
+    check(120, r'方向', -pi*(1-R(1,5))/sqrt(5),-4*sqrt(5)*pi/25)
+    check(121, r'直接相乘', M([[-2,0,2],[0,-2,-2],[-6,-3,3]])*M([1,-1,1]),s.zeros(3,1))
+    check(122, r'顶点', s.solve(d(I((c*x-1)**2,(x,0,1)),c),c),[R(3,2)])
+    check(201, r'可去', limit(log(x)/((1-x)*(x-2)),x,1),1)
+    check(202, r'左导数', limit(x*(exp((1-3/x)**R(2,3))-exp(1)),x,oo),-2*s.E)
+    check(203, r'偶函数', cos((-x)**3)-cos(x**3),0)
+    check(204, r'对数定义域', limit(exp(-n),n,oo),0)
+    L=x*x+y*y
+    check(205, r'绝对值', d(L**2*sin(1/L),x),4*x*L*sin(1/L)-2*x*cos(1/L))
+    check(206, r'\sqrt3', I(1-sin(x),(x,pi/6,pi/2)),pi/3-sqrt(3)/2)
+    check(207, r'发散', d(log(log(t+s.E)),t),1/((t+s.E)*log(t+s.E)))
+    P=M([[1,0,0],[0,1,0],[1,0,1]])
+    check(208, r'左乘', P.T*s.diag(a,b,c)*P*e1,M([a+c,0,c]))
+    A=s.zeros(5);A[0,1]=A[2,3]=1
+    check(209, r'达到', (A.rank(),A**2,A.adjugate()),(2,s.zeros(5),s.zeros(5)))
+    B=M([[1,1],[0,1]])
+    check(210, r'一维', (s.diag(1,2)*B!=B*s.diag(1,2),len((B-eye(2)).nullspace())),(True,1))
+    check(211, r'圆心', 1/d(y**2/4,y,2),2)
+    check(212, r'无上界', limit(2*x**3-9*x*x+12*x+18,x,oo),oo)
+    check(214, r'组合数', 1+2*n+n*(n-1),n*n+n+1)
+    check(215, r'整周期', I(t+k*sin(pi*t),(t,0,2))/2,1)
+    check(216, r'首尾', M.hstack(M([1,1,-1,1]),M([1,1,b,1]),M([1,1,-1,1])).rank()<=2)
+    check(217, r'双倍', I(I(1/t,(t,R(1,3),3)),(x,R(1,3),3)),16*log(3)/3)
+    F=2/x**3
+    check(218, r'解为', (s.expand(x*x*d(F,x,2)+x*d(F,x)-9*F),F.subs(x,1),d(F,x).subs(x,1)),(0,2,-6))
+    check(219, r'变号', d(I(x*exp(-2*x),(x,t,3*t)),t),t*exp(-6*t)*(9-exp(4*t)))
+    F=-(u+1)*exp(-u)+v*v/50
+    check(220, r'积到', (d(F,u,v),d(F,u).simplify(),F.subs(u,0)),(0,u*exp(-u),v*v/50-1))
+    check(222, r'核不变', (2*M([1,1,2])*M([[1,1,2]])).eigenvals(),{0:2,12:1})
+    check(301, r'内侧', ((1-x*x).subs(x,-1),(1-x*x).subs(x,1)),(0,0))
+    check(302, r'随起点', I(sin(x),(x,a,a+pi)),2*cos(a))
+    check(305, r'缩小', s.diag(R(1,2),1,1)*s.diag(4,-2,3)*s.diag(R(1,2),1,1),s.diag(1,-2,3))
+    A=M([[a+1,a+1,3],[a,(a+1)/2,1],[1,1,2]])
+    check(307, r'1/2', s.solve(A.det(),a),[R(1,2),1])
+    check(308, r'减去', I((x-R(1,2))**2*6*x*(1-x),(x,0,1)),R(1,20))
+    check(309, r'均值', 1/sqrt(4*2+1),R(1,3))
+    check(311, r'三次', limit((1+t*t)*sin(t*t)/(1+cos(t)**2)/t**2,t,0)/3,R(1,6))
+    check(312, r'奇点', limit(5*(x-1)/(x**4+3*x*x-4),x,1),R(1,2))
+    check(314, r'下移', (25-R(20,4))*20-(170+5*20+R(20**2,4)),30)
+    check(315, r'特征值', s.diag(2,2,-1).trace(),3)
+    check(318, r'原点', -d(log(1+z*z),z).subs(z,-1),1)
+    check(319, r'正变负', s.solve((x+1)*exp(-2)-x,x),[1/(exp(2)-1)])
+    A=M([[1,-1,0,-1],[1,1,0,3],[2,1,2,6]]);B=M([[1,0,1,2],[1,-1,1,0],[2,-3,2,-2]])
+    check(321, r'自由变量', (A.rank(),B.rank()),(3,2))

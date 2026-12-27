@@ -1,0 +1,54 @@
+@probability|事件、计数与条件概率|排列 组合 全概率 贝叶斯 独立 互斥 容斥|先定义事件，再判断样本点是否等可能。涉及分批、分组或不同来源时，先写出划分与先验概率。
+event|对立事件|P(\bar A)=1-P(A)|至少一次常由一次都没发生来算。
+event|两个事件的并|P(A\cup B)=P(A)+P(B)-P(AB)|$AB$ 表示交。互斥时交集概率为零。
+event|差事件|P(A\setminus B)=P(A)-P(AB)|只有 $B\subseteq A$ 才可直接减 $P(B)$。
+event-count|排列数|A_n^k=\frac{n!}{(n-k)!}|从 $n$ 个不同对象中不放回选 $k$ 个，考虑顺序。
+event-count|组合数|\binom nk=\frac{n!}{k!(n-k)!}|不计顺序，$0\le k\le n$。
+classical|古典概型|P(A)=\frac{\#A}{\#\Omega}|有限个样本点且等可能。
+geometric-prob|几何概型|P(A)=\frac{m(A)}{m(\Omega)}|均匀取点，分母的长度、面积或体积有限且为正。
+conditional|条件概率|P(A\mid B)=\frac{P(AB)}{P(B)}|$P(B)>0$，分母是已知条件。
+conditional|乘法公式|P(ABC)=P(A)P(B\mid A)P(C\mid AB)|各条件事件概率为正，按相同顺序展开。
+bayes|全概率公式|P(B)=\sum_i P(A_i)P(B\mid A_i)|$A_i$ 两两互斥、并为全集，各自概率为正。
+bayes|贝叶斯公式|P(A_j\mid B)=\frac{P(A_j)P(B\mid A_j)}{\sum_i P(A_i)P(B\mid A_i)}|同一划分且 $P(B)>0$，求由结果反推的原因概率。
+independent-event|事件独立|P(AB)=P(A)P(B)|多事件相互独立要检查所有至少两个事件的子集。
+
+@discrete|离散分布对照|伯努利 二项 泊松 几何 超几何 概率质量函数|先看抽样是否放回、试验次数是否固定、成功率是否相同。本表中 q 表示 1 减 p。
+pmf|分布律|p_k=P(X=x_k),\quad p_k\ge0,\quad\sum_k p_k=1|离散变量在所有可能取值上求和。
+cdf|分布函数的跳跃|P(X=x)=F(x)-F(x-0)|$F(x)=P(X\le x)$，分布函数右连续。
+binomial|两点分布|P(X=1)=p,\quad P(X=0)=q|单次成功指示量。均值 $p$，方差 $pq$。
+binomial|二项分布|P(X=k)=\binom nk p^k q^{n-k}|独立重复试验 $n$ 次，$k=0,\ldots,n$。
+binomial|二项的均值和方差|E X=np,\quad D X=npq|可将成功次数写成独立指示变量之和。
+geometric-dist|几何分布|P(X=k)=q^{k-1}p,\quad P(X>k)=q^k|首次成功在第 $k$ 次，$k\ge1$，$p>0$。
+geometric-dist|几何的均值和方差|E X=\frac1p,\quad D X=\frac q{p^2}|若记成功前的失败次数，则均值减一。
+hypergeom|超几何分布|P(X=k)=\frac{\binom Mk\binom{N-M}{n-k}}{\binom Nn}|$N$ 个中有 $M$ 个目标，不放回抽 $n$ 个。两个组合都须可取。
+hypergeom|超几何的数字特征|E X=np,\quad D X=npq\frac{N-n}{N-1}|$p=M/N$，$N>1$。抽完整体时方差为零。
+poisson|泊松分布|P(X=k)=e^{-\lambda}\frac{\lambda^k}{k!}|$\lambda>0$，$k$ 为非负整数。
+poisson|泊松的数字特征|E X=D X=\lambda|独立泊松变量之和仍是泊松变量，参数相加。
+
+@continuous|连续分布与变量变换|均匀 指数 正态 密度 分位数 变量函数分布|先列出密度为正的范围，区间外密度取零。连续变量在单点处概率为零，密度值可以大于一。
+density|分布函数与密度|F(x)=\int_{-\infty}^x f(t)\,dt,\quad\int_{\mathbb R}f=1|密度非负，在连续点 $F'=f$。
+cdf|区间概率|P(a<X\le b)=F(b)-F(a)|$a<b$。此式对任意分布成立。
+uniform-dist|均匀分布|f(x)=\frac1{b-a},\quad a<x<b|$a<b$，概率等于落在支撑区间内的长度占比。
+uniform-dist|均匀的数字特征|E X=\frac{a+b}2,\quad D X=\frac{(b-a)^2}{12}|均值是区间中点。
+exponential|指数分布|f(x)=\lambda e^{-\lambda x},\quad P(X>x)=e^{-\lambda x}|$x\ge0$，$\lambda>0$ 为率参数。
+exponential|指数的数字特征|E X=\frac1{\lambda},\quad D X=\frac1{\lambda^2}|若题目给出均值，先取倒数得到率。
+exponential|无记忆性|P(X>s+t\mid X>s)=P(X>t)|$s,t\ge0$。
+normal|正态密度|f(x)=\frac1{\sqrt{2\pi}\sigma}\exp\!\left[-\frac{(x-\mu)^2}{2\sigma^2}\right]|$X\sim N(\mu,\sigma^2)$ 且 $\sigma>0$。
+normal|标准化|P(X\le x)=\Phi\left(\frac{x-\mu}{\sigma}\right)|减均值除以标准差，$\Phi(-z)=1-\Phi(z)$。
+transform-dist|分布函数法|F_Y(y)=P\{g(X)\le y\}|$Y=g(X)$。先判值域，函数不单调时分支解不等式。
+transform-dist|单调变换|f_Y(y)=f_X(h(y))\lvert h'(y)\rvert|$h=g^{-1}$，在值域内部可微，值域外取零。
+transform-dist|平方变换|f_{X^2}(y)=\frac{f_X(\sqrt y)+f_X(-\sqrt y)}{2\sqrt y}|$y>0$，两支都要检查是否落在支撑内。
+
+@joint|二维分布与变量函数|联合分布 条件密度 边缘密度 独立 最大值 卷积 乘积 商|二重积分前先画出支撑区域。给定一个变量后，用直线切出的区间决定另一个变量的取值范围。
+joint-cdf|联合分布函数|F(x,y)=P(X\le x,Y\le y)|令另一变量趋于正无穷可求边缘分布函数。
+joint-table|离散边缘概率|p_{i\cdot}=\sum_jp_{ij},\quad p_{\cdot j}=\sum_i p_{ij}|$p_{ij}=P(X=x_i,Y=y_j)$。
+marginal-density|连续边缘密度|f_X(x)=\int_{\mathbb R} f(x,y)\,dy|固定 $x$，对另一个变量积分。
+conditional-dist|条件密度|f_{Y\mid X}(y\mid x)=\frac{f(x,y)}{f_X(x)}|要求 $f_X(x)>0$，对 $y$ 积分应得一。
+variable-independence|独立判据|F(x,y)=F_X(x)F_Y(y)|对所有 $x,y$ 成立。连续型也可检验密度几乎处处可分。
+uniform-region|均匀区域|f(x,y)=\frac1{S(D)},\quad(x,y)\in D|区域外密度为零，$0<S(D)<\infty$。
+convolution|和的密度|f_{X+Y}(z)=\int_{\mathbb R} f(x,z-x)\,dx|独立时再将联合密度写成两个边缘密度之积。
+ratio-dist|商的密度|f_{X/Y}(z)=\int_{\mathbb R}\lvert y\rvert f(zy,y)\,dy|联合连续型，变量代换时保留绝对值。
+ratio-dist|乘积的密度|f_{XY}(z)=\int_{y\ne0}\frac{f(z/y,y)}{\lvert y\rvert}\,dy|积分范围满足联合密度的支撑条件。
+extreme-dist|最大值分布|F_{\max}(z)=\prod_{i=1}^n F_i(z)|$X_i$ 相互独立，全部都不超过 $z$。
+extreme-dist|最小值分布|F_{\min}(z)=1-\prod_{i=1}^n[1-F_i(z)]|$X_i$ 相互独立，用全部大于 $z$ 的补事件。
+bivariate-normal|二维正态的独立性|X\perp Y\iff \rho=0|前提是联合正态且两方差为正，仅边缘正态不够。

@@ -1,0 +1,68 @@
+.mine-layout,.write-page{display:grid;align-items:start;gap:24px}
+.write-page{grid-template-columns:minmax(0,1.1fr) minmax(340px,1fr)}
+.mine-layout{grid-template-columns:minmax(0,1fr) minmax(290px,29%)}
+.mine-layout>*,.write-page>*,.write-pair>*,.writing-choices>div>*{min-width:0}
+.mine-list{display:flex;flex-direction:column;gap:16px}
+.mine-tools .searchbox{width:min(300px,100%)}
+.personal-row{padding:19px 23px;overflow-wrap:anywhere}
+.personal-row>.between{gap:12px 24px}
+.personal-row>.between:first-child{display:grid;grid-template-columns:minmax(0,1fr) auto}
+.personal-row .actions{min-width:0;gap:10px 15px}
+.personal-row .personal-text{display:block;font-size:var(--reading-size);line-height:1.9;margin:13px 0 19px}
+.personal-row .personal-text:hover{color:var(--mint)}
+.personal-row small,.write-fields small,.writing-status span{color:var(--muted);font-size:13px;line-height:1.7;font-weight:400}
+.personal-row .btn{min-height:34px;font-size:13px;padding:5px 11px}
+.personal-row .btn svg{width:14px}
+.personal-row>.between:last-child{border-top:1px solid var(--line);padding-top:14px}
+.mine-help,.write-preview,.write-fields{padding:clamp(18px,1.7vw,26px)}
+.mine-help,.write-preview{position:sticky;top:calc(var(--topbar) + 15px);max-height:calc(100dvh - var(--topbar) - 30px);overflow:auto;scrollbar-width:thin}
+.mine-help h2{font-size:18px;margin-bottom:17px}
+.mine-help h3{font-size:15px;border-top:1px solid var(--line);margin-top:18px;padding-top:18px}
+.mine-help>.btn+.btn{margin-top:10px}
+.mine-help p{color:var(--sub);line-height:1.8;margin:13px 0;font-size:14px}
+.write-fields{display:flex;flex-direction:column;gap:19px}
+.write-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.write-fields label,.write-fields h3{font-size:15px;font-weight:560;line-height:1.7}
+.write-fields :is(input,textarea,select){display:block;width:100%;font-size:15px;margin-top:6px;font-weight:440}
+.write-fields textarea{min-height:105px;line-height:1.75;resize:vertical}
+.write-format,.write-format label,.writing-choices>div,.writing-help>div,.draft-choice{display:flex;align-items:center;gap:10px}
+.write-format{justify-content:space-between;flex-wrap:wrap}
+.write-format label{font-size:14px}
+.write-format input{width:80px;margin:0}
+.writing-help{margin-top:-12px;font-size:13px;color:var(--sub)}
+.writing-help summary{cursor:pointer;color:var(--mint)}
+.writing-help p{margin:13px 0;line-height:1.65}
+.writing-help>div{justify-content:space-between;padding:8px;background:var(--input)}
+.writing-help code{overflow-wrap:anywhere}
+.writing-choices>div{margin-top:10px}
+.writing-choices>div input{margin-top:0}
+.writing-choices button{border:1px solid var(--edge);border-radius:50%;width:35px;height:35px;flex:none}
+.writing-choices [aria-pressed=true]{background:var(--mint);color:var(--on-mint);border-color:var(--mint)}
+.write-preview{display:flex;flex-direction:column}
+.write-preview .section-h{margin:0 0 6px}
+.write-preview>.meta{margin:0 0 16px}
+.write-preview>p[role=alert]{font-size:14px;line-height:1.6;margin:11px 0 0}
+.draft-body{line-height:1.9;font-size:var(--reading-size);padding:17px 0;border-block:1px solid var(--line);overflow:auto;scrollbar-width:thin;overflow-wrap:anywhere}
+.draft-body>.personal-text{margin-bottom:15px}
+.draft-choice{margin-top:8px}
+.draft-choice div{min-width:0}
+.draft-choice svg{color:var(--mint);width:17px;flex:none}
+.writing-solution{margin:17px 0 0;padding:15px;background:var(--input);border-radius:8px}
+.writing-solution h3{font-size:14px;color:var(--mint)}
+.writing-solution p{font-size:.95em;margin:8px 0 0;overflow-wrap:anywhere}
+.write-preview>.actions{margin-top:18px}
+@media(max-width:940px){
+  .write-page,.mine-layout{grid-template-columns:minmax(0,1fr)}
+  .mine-help,.write-preview{position:static;max-height:none;overflow:visible}
+  .mine-layout,.write-page{gap:16px}
+}
+@media(max-width:565px){
+  .write-pair{grid-template-columns:1fr;gap:12px}
+  .write-fields,.write-preview,.mine-help,.personal-row{padding:15px}
+  .write-format .segments{flex:1;min-width:192px}
+  .write-format .segments button{flex:1;padding-inline:5px}
+  .write-fields .write-format input{width:64px}
+  .mine-tools .searchbox{width:100%}
+  .personal-row .actions{gap:8px 12px}
+  .write-preview .btn{padding-inline:10px}
+}

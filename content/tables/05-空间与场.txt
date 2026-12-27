@@ -1,0 +1,25 @@
+@space|空间几何与多元积分|法向量 点线面距离 方向向量 柱坐标 球坐标 转动惯量|先找方向向量或法向量，再决定使用点积还是叉积。体积分换元时同时改写被积函数、体积元和范围。
+dot-space|点积与夹角|a\cdot b=\lVert a\rVert\lVert b\rVert\cos\theta|非零向量夹角取 $[0,\pi]$。
+cross|叉积与面积|\lVert a\times b\rVert=\lVert a\rVert\lVert b\rVert\sin\theta|长度为平行四边形面积，方向由右手定则确定。
+plane|点法式平面|n\cdot(r-r_0)=0|给定非零法向量 $n$ 和面上一点 $r_0$。
+line-relations|直线参数式|r(t)=r_0+tv|方向向量 $v\ne0$，避免分量为零时作分母。
+distance|点到平面|d=\frac{\lvert Ax_0+By_0+Cz_0+D\rvert}{\sqrt{A^2+B^2+C^2}}|平面为 $Ax+By+Cz+D=0$。
+distance|点到直线|d=\frac{\lVert(P-r_0)\times v\rVert}{\lVert v\rVert}|$r_0$ 在线上，$v$ 为方向向量。
+tangent-plane|曲面切平面|\nabla F(P)\cdot(r-P)=0|$F=0$ 为光滑等值面且该点梯度非零。
+triple|先作截面|\iiint_V f\,dV=\int_a^b\left[\iint_{D_z}f\,dxdy\right]dz|$D_z$ 为固定高度上的水平截面。
+cylindrical|柱坐标体积元|dV=r\,dr\,d\theta\,dz|$r$ 到 $z$ 轴的距离，投影为圆域时常用。
+cylindrical|球坐标体积元|dV=\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta|$\rho$ 为到原点的距离，$\varphi$ 从正 $z$ 轴量起。
+inertia|转动惯量|I_z=\iiint_V(x^2+y^2)\rho\,dV|$\rho$ 在此指质量密度。用到轴的距离平方。
+
+@fields|曲线、曲面与向量场|格林 高斯 散度 旋度 环量 通量 斯托克斯|第一类积分使用长度或面积，改变方向不变号。第二类积分必须先定向。使用公式前检查奇点和边界是否完整。
+line-one|第一类曲线积分|\int_L f\,ds=\int_a^b f(r(t))\lVert r'(t)\rVert\,dt|参数覆盖曲线一次，$a<b$。
+line-two|第二类曲线积分|\int_L F\cdot dr=\int_a^b F(r(t))\cdot r'(t)\,dt|参数从起点走到终点，反向变号。
+green|格林公式|\oint_{\partial D}P\,dx+Q\,dy=\iint_D(Q_x-P_y)\,dA|偏导连续，边界分段光滑。外圈逆时针，内圈顺时针。
+potential|势函数|\int_A^B\nabla u\cdot dr=u(B)-u(A)|单连通开域内一阶偏导连续，无旋是有势的充分条件。
+surface-one|图形曲面面积元|dS=\sqrt{1+z_x^2+z_y^2}\,dx\,dy|曲面为 $z=z(x,y)$，光滑且单值。
+oriented|向上侧面积向量|\boldsymbol n\,dS=(-z_x,-z_y,1)\,dx\,dy|$\boldsymbol n$ 为单位法向量，向下侧取反。
+flux|通量|\iint_S F\cdot \boldsymbol n\,dS|$F=(P,Q,R)$，法向量必须与指定侧一致。
+field|散度|\nabla\cdot F=P_x+Q_y+R_z|各分量对相应坐标求导相加。
+gauss|高斯公式|\oiint_{\partial V} F\cdot\boldsymbol n\,dS=\iiint_V\nabla\cdot F\,dV|闭曲面外侧，$F$ 在区域及边界上连续可微。
+field|旋度|\nabla\times F=(R_y-Q_z,P_z-R_x,Q_x-P_y)|第二个分量最容易错号。
+stokes|斯托克斯公式|\oint_{\partial S}F\cdot dr=\iint_S(\nabla\times F)\cdot\boldsymbol n\,dS|$F$ 连续可微，边界正向与法向遵从右手定则。

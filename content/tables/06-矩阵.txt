@@ -1,0 +1,27 @@
+@det|行列式与可逆性|行列式 代数余子式 伴随矩阵 初等变换 分块行列式|本表默认 A 为 n 阶方阵。拆行列式只能在其余各行不变时对某一行线性拆分，列同理。
+det-row|交换两行|\det B=-\det A|只交换一次时变号。
+det-linear|一行乘常数|\det B=k\det A|把一行乘 $k$，与把整个矩阵乘 $k$ 区分。
+det-row|倍加变换|R_i\leftarrow R_i+kR_j\implies\det B=\det A|$i\ne j$，行列式不变。
+det-product|整体数乘与转置|\det(kA)=k^n\det A,\quad \det A^T=\det A|整体数乘相当于每行都乘一次。
+det-product|乘积与逆|\det(AB)=\det A\det B,\quad\det A^{-1}=\frac1{\det A}|同阶方阵，第二式要求 $A$ 可逆。
+cofactor|代数余子式|A_{ij}=(-1)^{i+j}M_{ij}|删去第 $i$ 行第 $j$ 列后的余子式为 $M_{ij}$。
+cofactor|同行与异行展开|\sum_{j=1}^n a_{ij}A_{kj}=\delta_{ik}\det A|$\delta_{ik}$ 同指标取一，异指标取零。
+adjoint|伴随恒等式|AA^*=A^*A=(\det A)I|伴随是代数余子式矩阵的转置。
+adjoint|伴随的行列式|\det(A^*)=(\det A)^{n-1}|$n\ge2$，奇异时也成立。
+adjoint|伴随的秩|r(A)=n,n-1,\le n-2\ \Rightarrow\ r(A^*)=n,1,0|三个情形依次对应。先判原矩阵秩。
+block|分块上三角|\det\begin{pmatrix}A&B\\0&D\end{pmatrix}=\det A\det D|对角块必须各自为方阵。
+vandermonde|范德蒙德|\det(x_i^{\,j-1})_{i,j=1}^n=\prod_{1\le i<j\le n}(x_j-x_i)|按升幂排列，差的次序是后减前。
+
+@matrix|矩阵计算与秩|矩阵乘法 秩 右逆 左逆 零空间 施密特 正交 投影|先写矩阵的行数和列数，尤其注意乘法次序。秩不变常来自左乘或右乘可逆矩阵。
+mat-multiply|矩阵乘法|(AB)_{ij}=\sum_{k=1}^n a_{ik}b_{kj}|$A$ 有 $n$ 列，$B$ 有 $n$ 行。
+symmetric|乘积转置|(AB)^T=B^TA^T,\quad(A^T)^T=A|先后顺序颠倒。
+inverse|乘积求逆|(AB)^{-1}=B^{-1}A^{-1},\quad(A^T)^{-1}=(A^{-1})^T|$A,B$ 同阶可逆。
+inverse|二阶逆矩阵|\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}|$ad-bc\ne0$，主对角交换，副对角变号。
+rank|不变的秩|r(A)=r(A^T)=r(PAQ)|$P,Q$ 分别为维数适合的可逆矩阵。
+rank-product|秩的上下界|r(A)+r(B)-n\le r(AB)\le\min\{r(A),r(B)\}|$A$ 有 $n$ 列，$B$ 有 $n$ 行。
+rank-product|和的秩|r(A+B)\le r(A)+r(B)|同型矩阵，通常不能直接相加。
+gram|转置与乘积|r(A^TA)=r(A),\quad N(A^TA)=N(A)|$A$ 为实矩阵。比较 $x^TA^TAx$ 与 $\lVert Ax\rVert^2$。
+rank-one|秩一矩阵的幂|(uv^T)^k=(v^Tu)^{k-1}uv^T|$u,v$ 为同维非零列向量，$k\ge2$。
+inner-product|向量投影|\operatorname{proj}_u v=\frac{u^Tv}{u^Tu}u|$u\ne0$。投影后余量与 $u$ 正交。
+schmidt|施密特正交化|b_k=a_k-\sum_{j=1}^{k-1}\frac{b_j^Ta_k}{b_j^Tb_j}b_j|原向量组线性无关。正交后还可单位化。
+orthogonal|正交矩阵|Q^TQ=I\iff Q^{-1}=Q^T|实方阵，保持长度与夹角，行列式为 $\pm1$。

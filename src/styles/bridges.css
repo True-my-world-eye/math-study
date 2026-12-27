@@ -1,0 +1,72 @@
+.bridge-tools{margin-bottom:16px;gap:10px}
+.bridge-tools .searchbox{flex:1 1 215px;max-width:400px}
+.bridge-tools a{text-align:right}
+.bridge-directory{padding:0 25px}
+.bridge-group{display:grid;grid-template-columns:minmax(145px,1fr) 4fr;align-items:start;padding-block:19px}
+.bridge-group+.bridge-group{border-top:1px solid var(--line)}
+.bridge-group h2,.bridge-line h3{display:flex;align-items:baseline;gap:11px}
+.bridge-group h2{font-size:16px;padding:10px 4px 0 0}
+.bridge-group h2 span,.bridge-line h3 span{font-size:.86em;color:var(--mint);font-weight:600}
+.bridge-group>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
+.bridge-group a,.bridge-more a{display:flex;gap:8px;justify-content:space-between;align-items:center}
+.bridge-group a{padding:9px 12px;border-radius:7px}
+.bridge-group a:hover{background:var(--active)}
+.bridge-group a>b,.bridge-group a:hover,.bridge-more a:hover,.bridge-neighbors a:hover{color:var(--mint)}
+.bridge-group b{font-size:16px;font-weight:600}
+.bridge-group b svg{color:var(--mint);margin-left:7px;vertical-align:middle}
+.bridge-group a>svg{color:var(--muted)}
+.bridge-group small,.bridge-more small,.bridge-neighbors small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.bridge-page{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,27%);gap:22px;align-items:start}
+.bridge-page .lesson-paper{padding-bottom:26px}
+.bridge-page .concept-demo{margin-top:24px}
+.bridge-trap{color:var(--sub);font-size:.94em}
+.bridge-trap b{font-size:.92em;color:var(--gold);margin-right:.6em}
+.bridge-example{margin-top:26px;border-block:1px solid var(--line);padding-block:20px}
+.lesson-paper .bridge-example h2{margin:0}
+.bridge-example>.between{gap:5px;margin-bottom:7px}
+.bridge-example .actions,.bridge-tail{margin-top:16px}
+.bridge-line{border-left:2px solid var(--line2);padding-left:17px;margin-top:16px}
+.bridge-line h3{font-size:.96em;margin-bottom:4px}
+.bridge-tail{border-top:1px solid var(--line);padding-top:18px;gap:8px}
+.bridge-more{padding-block:17px 8px}
+.bridge-more h2{font-size:16px;margin-bottom:5px}
+.bridge-more a{padding-block:11px;font-size:14px}
+.bridge-more a+a{border-top:1px solid var(--line)}
+.bridge-more svg,.bridge-neighbors svg,.bridge-group svg{width:16px;height:16px;flex:none}
+.bridge-more a svg{color:var(--muted)}
+.bridge-neighbors{display:flex;align-items:center;justify-content:space-between;margin:20px 1px 0;gap:16px}
+.bridge-neighbors a{display:flex;align-items:center;gap:10px}
+.bridge-neighbors a:last-child{text-align:right}
+@media(max-width:930px){
+  .bridge-page{grid-template-columns:minmax(0,1fr);gap:14px}
+  .bridge-page aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bridge-page aside>:last-child{grid-column:1/-1}
+  .bridge-group{grid-template-columns:minmax(0,1fr);gap:5px}
+  .bridge-group h2{padding:0 0 4px}
+  .bridge-directory{padding-inline:17px}
+}
+@media(max-width:630px){
+  .bridge-group>div,.bridge-page aside{grid-template-columns:minmax(0,1fr);gap:0}
+  .bridge-page aside{gap:12px}
+  .bridge-group a{padding:9px 1px}
+  .bridge-group h2{color:var(--mint)}
+  .bridge-page .concept-demo{margin-inline:-6px}
+  .bridge-page .eyebrow{font-size:11px}
+  .bridge-line{padding-left:12px}
+  .bridge-neighbors{font-size:13px;align-items:start}
+  .bridge-neighbors a{gap:5px}
+  .bridge-neighbors a:first-child{padding-right:9px;border-right:1px solid var(--line);min-width:43%}
+  .bridge-neighbors a:last-child{justify-content:flex-end}
+}
+.bridge-take{background:var(--tint)}
+.bridge-take h2{font-size:17px;margin:6px 0 8px}
+.bridge-take p{font-size:15px;margin-bottom:13px;line-height:1.85}
+.bridge-take .actions{gap:10px 14px}
+.bridge-take .text-link{font-size:14px}
+.line-bridge{margin:12px 0 4px;color:var(--sub);padding:10px 14px;background:var(--tint);border-radius:7px;font-size:.93em}
+.line-bridge a{font-size:.95em;text-align:left;max-width:100%;white-space:normal;line-height:1.65}
+.line-bridge a svg,.needs .text-link svg{flex:none}
+.bridge-page .text-link,.bridge-tools .text-link,.needs .text-link{white-space:normal;max-width:100%}
+@media(max-width:930px){
+  .bridge-page aside>.bridge-take{grid-column:1/-1;grid-row:1}
+}

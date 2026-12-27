@@ -1,0 +1,46 @@
+{
+  "2027-math-errata.pdf": [
+    278363,
+    "sha256:550c9fd200539526561bb2c1fc7f6bbf391c5bceff12735a66278f684a358b9d"
+  ],
+  "2027-math-politics-english.zip": [
+    9610050,
+    "sha256:da969ab09e6b2dfc15a27a3071f04a88e49d41199c5a2b2bdb5941fb8260495c"
+  ],
+  "2027-math1-syllabus.pdf": [
+    322221,
+    "sha256:3d800d651b62bb4bc15abd0db5ebd6f9291f1a5fcc57e87e6b9ca08e407e10ad"
+  ],
+  "2027-math2-syllabus.pdf": [
+    225862,
+    "sha256:64e4e85daaab5dc6a228840f1d69157af23abf2a2bae3c2e290313d0d43fab81"
+  ],
+  "2027-math3-syllabus.pdf": [
+    280428,
+    "sha256:fbea0366aa47bdac27712de042cb829c95ee1b67913fdaa4dd0b5fe72da69ae1"
+  ],
+  "Math1-Past-Exams-20261108.apkg": [
+    63363227,
+    "sha256:4da7dd148e9b5490e7f649afb193c11703f387b2fba9f8ba296ed6dff4185e37"
+  ],
+  "Math2-Past-Exams-20261108.apkg": [
+    52047917,
+    "sha256:d805f3972b4ffc87e3e51d9f4714f90559ea4b3bdd450954eacc47aa6f19e876"
+  ],
+  "Math3-Past-Exams-20261108.apkg": [
+    61172910,
+    "sha256:996c745704fa043d548f7efbb51a4409c4e22cb9d8d3e129567779b0cfaa0568"
+  ],
+  "all-math1-solutions-20261108.pdf": [
+    23780825,
+    "sha256:dc9d5704651356da89d0024d09bcbf4d27e78b35463f9a89fef69e9b297c3af2"
+  ],
+  "all-math2-solutions-20261108.pdf": [
+    20181261,
+    "sha256:acf4411c6bd3fb3fc825dc1d5478782aff8f1e69aaf0593b94ce423f65e48b61"
+  ],
+  "all-math3-solutions-20261108.pdf": [
+    20843381,
+    "sha256:96bd4c1be9d09e1f5a09b74a990ce1ce5a84269128e7222ee86ca99c89c13b37"
+  ]
+}

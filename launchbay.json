@@ -1,0 +1,14 @@
+{
+  "name": "考研数学复习室",
+  "icon": "book",
+  "group": "个人作品",
+  "note": "数一、数二、数三 · 考点、历年真题、图解实验与本机教材",
+  "services": [
+    {
+      "label": "本机复习",
+      "dir": ".",
+      "command": "node scripts/serve.mjs",
+      "url": "http://127.0.0.1:5191/"
+    }
+  ]
+}

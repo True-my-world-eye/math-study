@@ -1,0 +1,59 @@
+{
+  "name": "math-study-room",
+  "version": "3.1.0",
+  "description": "考研数学复习室",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5192 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "content:check": "tsx scripts/check.ts && tsx scripts/replays.ts",
+    "build": "npm run content:check && tsc --noEmit && vite build && node scripts/offline.mjs",
+    "release:check": "node scripts/release-check.mjs && node --test tests/release.test.mjs",
+    "preview": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "test": "vitest run",
+    "test:e2e": "node --test --test-concurrency=1 e2e/*.test.mjs",
+    "check": "npm run build && vitest run",
+    "handouts": "node scripts/handouts.mjs",
+    "books:pack": "node scripts/make-shelf.mjs",
+    "volumes": "node --import tsx scripts/volumes.mjs",
+    "folios": "node --import tsx scripts/folios.mjs",
+    "web": "npm run content:check && tsc --noEmit && node scripts/web.mjs",
+    "web:public": "npm run web -- --public",
+    "web:prepare": "node scripts/stage-web.mjs",
+    "verify:web": "node --test --test-concurrency=2 tests/website.test.mjs tests/stage.test.mjs tests/recent-exam.test.mjs tests/shelf-web.test.mjs",
+    "package": "npm run content:check && tsc --noEmit && node scripts/pack.mjs",
+    "verify:package": "node --test tests/portable.test.mjs",
+    "predev": "npm run content:check",
+    "pretypecheck": "tsx scripts/check.ts",
+    "pretest": "npm run content:check"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.0",
+    "dexie": "^4.4.7",
+    "dexie-react-hooks": "^4.4.0",
+    "katex": "^0.19.1",
+    "lucide-react": "1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "fake-indexeddb": "^6.2.8",
+    "fflate": "^0.8.4",
+    "playwright": "1.65.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

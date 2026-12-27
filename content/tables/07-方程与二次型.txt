@@ -1,0 +1,41 @@
+@systems|向量组与方程组|线性相关 线性无关 基础解系 通解 齐次 非齐次 过渡矩阵|把向量按列排成矩阵 A，有 n 列。判断能否表示右端 b 时，要同时看 A 与增广矩阵的秩。
+span|能否线性表示|b\in\operatorname{span}(a_1,\ldots,a_n)\iff r(A)=r(A,b)|等价于 $Ax=b$ 有解。
+independent|列向量无关|r(A)=n\iff Ax=0\text{ 仅有零解}|列数多于行数时必线性相关。
+max-independent|极大无关组|s=r(A)|消元后找主元列，回原矩阵取对应的列。
+equivalent-group|两组向量等价|r(A)=r(B)=r(A,B)|$A,B$ 行数相同。仅前两个秩相等不充分。
+system-rank|无解|r(A)<r(A,b)|消元出现左端全零、右端非零的行。
+system-rank|唯一解|r(A)=r(A,b)=n|相容且无自由未知量。
+system-rank|无穷多解|r(A)=r(A,b)<n|自由未知量有 $n-r(A)$ 个。
+null-basis|基础解系个数|\dim N(A)=n-r(A)|对齐次方程 $Ax=0$，每个自由变量对应一个方向。
+particular-system|非齐次通解|x=x_0+\sum_{i=1}^{n-r(A)}c_i\xi_i|$Ax_0=b$，$\xi_i$ 是齐次方程的基础解系。
+system-from-solutions|解之差|Ax_1=Ax_2=b\ \Rightarrow\ A(x_1-x_2)=0|两个非齐次解相减得齐次解。
+cramer|克拉默法则|x_i=\frac{\det A_i}{\det A}|$A$ 是可逆方阵，$A_i$ 用 $b$ 替换第 $i$ 列。
+transition|基变换|B'=BP,\quad [x]_B=P[x]_{B'}|新基向量在旧基下的坐标为 $P$ 的各列。
+
+@spectral|特征值与相似|特征向量 迹 相似对角化 实对称 谱分解|特征值按代数重数计。实矩阵不一定有足够多的实特征向量，使用实相似对角化前要先检查。
+eigen|特征方程|\det(\lambda I-A)=0|对应特征向量解 $(A-\lambda I)x=0$，排除零向量。
+trace|迹与行列式|\operatorname{tr} A=\sum_i\lambda_i,\quad\det A=\prod_i\lambda_i|求出部分根后，可用这两个量核对。
+trace|二阶特征多项式|\lambda^2-(\operatorname{tr} A)\lambda+\det A|判别式为零时另看特征子空间。
+eigen-transform|多项式变换|Ax=\lambda x\Rightarrow p(A)x=p(\lambda)x|常数项对应单位矩阵的倍数。
+eigen-transform|逆矩阵特征值|A^{-1}x=\lambda^{-1}x|$A$ 可逆，$x$ 为 $A$ 的特征向量。
+eigen-transform|伴随特征值|A^*x=\frac{\det A}{\lambda}x|$Ax=\lambda x,\lambda\ne0$。零特征值不能这样除。
+similarity|相似关系|B=P^{-1}AP\iff AP=PB|$P$ 可逆。相同的特征值、迹和行列式并不总能推出相似。
+diagonalize|几何重数|g_\lambda=n-r(A-\lambda I)|每个特征值的几何重数不超过代数重数。
+diagonalize|对角化|P^{-1}AP=\Lambda,\quad P=(p_1,\ldots,p_n)|$n$ 个线性无关特征向量，特征值按列匹配。
+eigen-power|矩阵高次幂|A^k=P\Lambda^k P^{-1}|可对角化时使用。负整数幂还要求可逆。
+spectral|实对称谱分解|A=Q\Lambda Q^T=\sum_i\lambda_i q_i q_i^T|$Q$ 的列为一组标准正交特征向量。
+reconstruct|反求矩阵|A=P\Lambda P^{-1}|先按特征值和向量配对，再确定 $P$ 是否可逆。
+
+@quadratic|二次型与正定性|正交变换 配方法 合同 惯性定理 正定 矩阵不等式|默认实对称矩阵 A。合同变换保留惯性指数，正交相似还保留特征值的具体大小。
+quadratic-matrix|写成对称矩阵|x^TAx=\sum_i a_{ii}x_i^2+2\sum_{i<j}a_{ij}x_ix_j|交叉项系数要平分到两个对称位置。
+quadratic-matrix|对称化|x^TBx=x^T\frac{B+B^T}{2}x|实矩阵的反对称部分不产生二次项。
+congruence|合同变换|x=Cy\Rightarrow x^TAx=y^T(C^TAC)y|$C$ 可逆，秩和正负惯性指数不变。
+complete-square|二元配方|ax^2+2bxy+cy^2=a(x+\tfrac ba y)^2+(c-\tfrac{b^2}a)y^2|$a\ne0$。只有交叉项时考虑平方差。
+orth-form|正交标准形|x=Qy,\quad x^TAx=\sum_i\lambda_i y_i^2|$Q$ 为正交特征向量矩阵，标准形系数即特征值。
+congruence|惯性指数|p+q=r(A),\quad p-q=\sigma|$p,q$ 为正、负惯性指数，$\sigma$ 为符号差。
+positive|正定定义|A\succ0\iff x^TAx>0\quad(x\ne0)|必须对所有非零实向量成立。
+positive|特征值判据|A\succ0\iff\lambda_{\min}>0|半正定则所有特征值非负。
+positive|顺序主子式|A\succ0\iff\Delta_1>0,\ldots,\Delta_n>0|把大于直接改为大于等于，不能判定半正定。
+positive|负定判据|A\prec0\iff(-1)^k\Delta_k>0\quad(1\le k\le n)|等价于 $-A$ 正定。
+gram|满列秩与正定|B^TB\succ0\iff r(B)=n|实矩阵 $B$ 有 $n$ 列，比较 $\lVert Bx\rVert^2$。
+quadratic-extrema|单位球面极值|\lambda_{\min}\le\frac{x^TAx}{x^Tx}\le\lambda_{\max}|$x\ne0$，相应特征向量方向取等号。
