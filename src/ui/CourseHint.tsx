@@ -6,11 +6,13 @@ import {outsideCourse} from '../core/term-search'
 import {formulaTargets,sheetsFor} from '../core/reference'
 
 export function CourseHint({item,related=false}:{item:NonNullable<ReturnType<typeof outsideCourse>>,related?:boolean}){
-  const {t,switchTrack}=useRoom()
+  const {t,switchTrack,openSearch}=useRoom()
+  const query=item.paperQuery
   return <div className="find-other" role="status">
-    <p>「{item.title}」不在{names[t]}范围内。可切换卷种查看。{related&&'下方为本卷的相关内容。'}</p>
+    {query?<p>当前是{names[t]}。查「{item.title}」请先切换卷种。保留卷和未交卷的题目仍会隐藏。</p>
+      :<p>「{item.title}」不在{names[t]}范围内。可切换卷种查看。{related&&'下方为本卷的相关内容。'}</p>}
     <div className="actions">{tracks.filter(n=>inTrack(item,n)).map(n=><button type="button" className="btn small" key={n}
-      onClick={()=>switchTrack(n,item.path)}>切到{names[n]}查看</button>)}</div>
+      onClick={()=>{switchTrack(n,item.path);if(query)openSearch(query)}}>切到{names[n]}{query?'搜索':'查看'}</button>)}</div>
   </div>
 }
 

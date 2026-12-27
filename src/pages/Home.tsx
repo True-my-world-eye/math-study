@@ -155,7 +155,7 @@ export default function Home(){
   const today=h.trials.filter(x=>!hasHidden(x.r,p.reserved)&&localDay(x.time)===localDay(Date.now())).length
   return <div className="home hub">
     <div className="quickbar">
-      <button className="global-query" onClick={()=>openSearch()}><Search/><span>搜索考点、公式或真题，试试“洛必达”或“2026-17”</span><kbd>Ctrl K</kbd></button>
+      <button className="global-query" onClick={()=>openSearch()}><Search/><span>搜索考点、公式或真题，如 2026-17</span><kbd>Ctrl K</kbd></button>
       <Link className="btn home-agenda" to="/agenda"><CalendarDays/>复习日历
         {!!(h.marks.size||mistakes.length)&&<Suspense><AgendaCount/></Suspense>}
       </Link>

@@ -78,7 +78,8 @@ export function RoomProvider({children}:{children:ReactNode}){
     return ()=>ctrl.abort()
   },[t,rev])
   const loading=source?.t!==t||!loaded
-  const data=useMemo(()=>studyView(dataFor(t,source?.t===t?source.annual:[],source?.books??[],p.reserved,personal),limits),[source,t,p.reserved.join(','),limits,personal])
+  // Cached papers can arrive before IndexedDB restores hidden years and active exams.
+  const data=useMemo(()=>studyView(dataFor(t,loaded&&source?.t===t?source.annual:[],source?.books??[],p.reserved,personal),limits),[loaded,source,t,p.reserved.join(','),limits,personal])
   useEffect(()=>{
     if(loading)return
     const candidates=h.recent.filter(r=>r.deadline&&r.state==='active'&&r.items.every(i=>data.byId.has(i.qid)))

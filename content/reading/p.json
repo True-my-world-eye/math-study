@@ -1,6 +1,6 @@
 [
   {"chapter":"p01","topics":["event"],"provider":"se","title":"用集合描述事件","prompt":"把至少一次、恰好一次和一次也没有写成集合运算。","url":"https://www.randomservices.org/random/prob/Events.html"},
-  {"chapter":"p01","topics":["event-count","classical"],"provider":"se","title":"排列和组合","prompt":"动手列举小样本，比较有序与无序计数。","url":"https://www.randomservices.org/random/foundations/Counting.html"},
+  {"chapter":"p01","topics":["classical","event-count"],"provider":"se","title":"排列和组合","prompt":"动手列举小样本，比较有序与无序计数。","url":"https://www.randomservices.org/random/foundations/Counting.html"},
   {"chapter":"p01","topics":["geometric-prob"],"provider":"se","title":"几何概率","prompt":"先确认在哪个区域上均匀，再用长度或面积之比计算。","url":"https://www.randomservices.org/random/buffon/index.html"},
   {"chapter":"p01","topics":["conditional"],"provider":"intro","title":"条件概率","prompt":"把条件当作缩小后的样本空间，检查分母是否大于零。","url":"https://www.statlect.com/fundamentals-of-probability/conditional-probability"},
   {"chapter":"p01","topics":["bayes"],"provider":"intro","title":"贝叶斯公式","prompt":"给树上每条路径标概率，同一结果的路径先相加。","url":"https://www.statlect.com/fundamentals-of-probability/Bayes-rule"},

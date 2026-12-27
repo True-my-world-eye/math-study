@@ -191,7 +191,9 @@ for(const [w,base,sites] of [[1360,'/',true],[360,'/math/',false],[320,'/nested/
 })
 
 test('逐节核对 256 个入口与 294 张原页的摘要、尺寸、翻页顺序和读后释放',{timeout:420000},async t=>{
-  const {p,go,seen}=await session(t,390)
+  const compact=process.env.MATH_ALL_COPIES==='1'
+  const {p,go,seen}=await session(t,compact?320:390)
+  if(compact)await p.addInitScript(()=>localStorage.setItem('room:font','23'))
   const checked=new Set(),pages=new Set(),requests=[]
   const index=new Map(topics.map(t=>[t.id,t]))
   await go('study')
@@ -207,6 +209,14 @@ test('逐节核对 256 个入口与 294 张原页的摘要、尺寸、翻页顺�
       const lesson=p.locator('.lesson-paper[data-topic="'+r.topic+'"]')
       const trigger=lesson.locator('button.original-entry')
       await visible(trigger)
+      const hit=await lesson.locator('.principle-head .original-options').evaluate(box=>{
+        const a=box.querySelector('.original-cite').getBoundingClientRect()
+        const b=box.querySelector('button.original-entry').getBoundingClientRect()
+        return {cite:a.height,read:b.height,line:box.getBoundingClientRect().height,
+          side:a.right<=b.left,inside:a.left>=0&&b.right<=innerWidth+1,font:getComputedStyle(document.documentElement).getPropertyValue('--reading-size')}
+      })
+      if(compact)assert.equal(hit.font.trim(),'23px')
+      assert(hit.cite>=36&&hit.read>=36&&hit.side&&hit.inside&&hit.line<=Math.max(hit.cite,hit.read)+1,r.topic+' '+JSON.stringify(hit))
       assert.match(await trigger.innerText(),r.kind==='主讲原页'?/看原书/:r.kind==='相关原页'?/看相关原页/:/看先修原页/)
       await trigger.click()
       const dialog=p.locator('dialog.sheet-dialog[open]')
@@ -233,7 +243,7 @@ test('逐节核对 256 个入口与 294 张原页的摘要、尺寸、翻页顺�
   t.diagnostic(checked.size+' 节，'+requests.length+' 个阅读位置，'+pages.size+' 张不同原页')
 })
 
-test('拒绝登录跳转、缺失授权、HTML 伪成功或错误教材，允许原位重试',async t=>{
+test('兼容通用二进制书页，拒绝登录跳转、缺失授权、错误类型或篡改教材，允许原位重试',async t=>{
   const base='/private/'
   const files=new Map(pack.files)
   const host=await staticHost(files,base,true)
@@ -247,15 +257,22 @@ test('拒绝登录跳转、缺失授权、HTML 伪成功或错误教材，允许
   await visible(p.locator('.principle-purpose'))
   const path='dist/'+file('wu27',22)
   const good=files.get(path)
-  for(const mode of ['unauthorized','forbidden','signin','html','fake-image','mismatch']){
+  for(const mode of ['unauthorized','forbidden','signin','html','fake-image','wrong-type','mismatch','binary']){
     host.mode=mode
     if(mode==='fake-image')files.set(path,Buffer.from('<!doctype html><h1>Sign in</h1>'))
     if(mode==='mismatch')files.set(path,files.get('dist/'+file('fl',11)))
+    if(mode==='binary'){
+      // A byte change outside the header preserves size, type and RIFF magic.
+      // The manifest digest must still catch the substitution.
+      const corrupt=Buffer.from(good)
+      corrupt[corrupt.length-10]^=1
+      files.set(path,corrupt)
+    }
     await p.locator('.principle .original-entry').click()
     await visible(p.locator('.sheet-problem'))
     assert.equal(await p.locator('.sheet-scroll img').count(),0)
     assert.equal(await p.locator('.sheet-scroll h1').count(),0)
-    host.mode='online'
+    host.mode=mode==='binary'?'binary':'online'
     files.set(path,good)
     await button(p,'重试原页').click()
     await image(p,22)
@@ -272,6 +289,10 @@ test('拒绝登录跳转、缺失授权、HTML 伪成功或错误教材，允许
 for(const w of [320,360,375,1360])test('临时查询不改顺读位置，搜索、原页与跨卷手动切换 '+w,async t=>{
   const {p,go,seen}=await session(t,w)
   await go('')
+  const hint=p.locator('.global-query span')
+  await visible(hint)
+  await p.evaluate(()=>document.fonts.ready)
+  assert(await hint.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'题号示例不能被省略号截断')
   await p.locator('.hub-course .btn').click()
   await visible(p.locator('.lesson-paper[data-topic=domain]'))
   assert.match(await p.title(),/定义域与值域 · 数二/)
@@ -439,4 +460,39 @@ test('断网时从原页错误提示接上书架后，留在同一张原页',{sk
   await button(p,'返回阅读').click()
   await visible(p.locator('.lesson-paper[data-topic=inverse]'))
   await context.setOffline(false)
+})
+
+test('键盘关闭原书或搜索后返回原按钮，跳到别的讲义时不抢焦点',async t=>{
+  const {p,go}=await session(t,1280)
+  await go('topic/trig-limit')
+  const source=p.locator('[data-topic=trig-limit] .original-cite')
+  const trigger=p.locator('[data-topic=trig-limit] .principle-head .original-entry')
+  await visible(source)
+  await source.focus()
+  await p.keyboard.press('Tab')
+  const focused=()=>trigger.evaluate(el=>document.activeElement===el)
+  assert(await focused(),'Tab 后位于原书按钮')
+  const position=await p.evaluate(()=>window.scrollY)
+  await p.keyboard.press('Enter')
+  await visible(p.locator('dialog.sheet-dialog img'))
+  await p.keyboard.press('Escape')
+  await p.locator('dialog[open]').waitFor({state:'detached'})
+  await p.waitForFunction(()=>document.activeElement?.matches('.original-entry'),null,{timeout:2500})
+  assert(await focused(),'关闭原书')
+  const search=p.getByRole('combobox',{name:'搜索全部内容'})
+  await p.keyboard.press('Control+k')
+  await search.fill('sinx/x')
+  await visible(p.locator('.find-row').first().filter({hasText:'第一重要极限'}))
+  await search.press('Escape')
+  await p.locator('dialog[open]').waitFor({state:'detached'})
+  await p.waitForFunction(()=>document.activeElement?.matches('.original-entry'),null,{timeout:2500})
+  assert(await focused(),'关闭搜索')
+  assert(Math.abs(await p.evaluate(()=>window.scrollY)-position)<2,'不能移动讲义')
+  await p.keyboard.press('Control+k')
+  await search.fill('定积分换元')
+  await visible(p.locator('.find-row').first().filter({hasText:'定积分换元与上下限'}))
+  await search.press('Enter')
+  await visible(p.locator('[data-topic=def-change] .principle-text').first())
+  assert(!(await p.evaluate(()=>document.activeElement?.matches('.original-entry'))))
+  assert.equal(new URL(p.url()).hash,'#/topic/def-change')
 })

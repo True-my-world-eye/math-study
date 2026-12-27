@@ -6,7 +6,7 @@ import topicRows from '../../.generated/topics.json'
 import basicRows from '../../.generated/basics.json'
 import methods from '../../.generated/methods.json'
 import type {Method} from './model'
-import { inTrack, type Book, type Collection, type Question, type TextRow, type Track, type Topic, type Chapter, type Subject, introYears } from './model'
+import { currentYear, names, tracks, inTrack, type Book, type Collection, type Question, type TextRow, type Track, type Topic, type Chapter, type Subject, introYears } from './model'
 import { chapterName, chapters as allChapters } from './chapters'
 
 export const methodList=methods.units as Method[]
@@ -36,8 +36,15 @@ export function fold(s:string){
 export function questionQuery(s:string){
   return s.trim().normalize('NFKC').replace(/数学([一二三])/g,'数$1')
     .replace(/^(?:考研)?(数[一二三])(?:真题)?\s*(?=(?:19|20)\d{2})/,'$1 ').replace(
-    /((?:19|20)\d{2})\s*(?:[-‐‑–—_/.:#]|年)?\s*(?:考研)?\s*(数[一二三])?\s*(?:真题)?\s*第?\s*0?(\d{1,2})\s*题?(?=$|\s)/g,
+    /((?:19|20)\d{2})\s*(?:[-‐‑–—_/.:#]|年)?\s*(?:考研)?\s*(数[一二三])?\s*(?:真题|·)?\s*第?\s*0?(\d{1,2})\s*题?(?=$|\s)/g,
     (_,year,track,no)=>(track?track+' ':'')+year+'年第'+Number(no)+'题')
+}
+// Recognize an entire question reference only. A title or arbitrary note
+// containing a number is not a past-paper search.
+export function paperNumber(text:string){
+  const m=/^(?:(数[一二三]) )?(\d{4})年第([1-9]\d?)题$/.exec(questionQuery(text))
+  if(!m||+m[2]<1987||+m[2]>currentYear)return
+  return {track:tracks.find(t=>names[t]===m[1]),year:+m[2],no:+m[3]}
 }
 export function match(text:string,query:string){
   const normalized=fold(text)

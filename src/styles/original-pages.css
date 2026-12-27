@@ -1,5 +1,5 @@
 .original-options{display:inline-flex;align-items:center;gap:4px 10px;flex-wrap:wrap;max-width:100%;min-width:0}
-.original-cite{color:var(--sub);font-size:.875rem;line-height:1.5;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px}
+.original-cite{display:inline-flex;align-items:center;min-height:36px;max-width:100%;color:var(--sub);font-size:.875rem;line-height:1.5;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px}
 .original-cite:hover{color:var(--mint);text-decoration-color:currentColor}
 .original-entry{
   display:inline-flex;align-items:center;gap:8px;font-size:.875rem;line-height:1.5;

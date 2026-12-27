@@ -1,6 +1,7 @@
-import {independent,topicIndex} from './library'
+import {independent,paperNumber,topicIndex} from './library'
 import {principle} from './principles'
-import {inTrack,subjects,type Subject,type Topic,type Track} from './model'
+import {further} from './readings'
+import {inTrack,names,subjects,type Subject,type Topic,type Track} from './model'
 import {termKey} from './term-key'
 import {formulaTargets} from './reference'
 export {termKey} from './term-key'
@@ -19,6 +20,9 @@ for(const topic of independent.topics){
   register(topic.title,64)
   for(const word of principle(topic.id).terms)register(word,58)
 }
+// Reading titles can be clearer than chapter titles. Offer their linked
+// lectures for exact title queries only, below explicit vocabulary.
+const readingTitles=new Map(further.map(r=>[termKey(r.title),r]))
 const suffixes:[RegExp,Intent][]=[
   [/(?:的)?(?:反例|易错点|误区|什么时候不能用|不能用的情况)$/,'pitfall'],
   [/(?:的)?(?:典型例题|经典例题|例题解析|例题|例子|举例)$/,'example'],
@@ -115,6 +119,8 @@ export function directTerms(query:string):Hit[]{
     const found=hits(key.slice(0,-2))
     if(found.length)return found
   }
+  const reading=readingTitles.get(key)
+  if(reading)return reading.topics.map((id,i)=>({topic:topicIndex.get(id)!,weight:46-i,intent:'concept',cue:'关联讲义 · '+reading.title}))
   const matches=related(key)
   if(matches.length)return matches
   const topics=new Set(formulaTargets(query).map(v=>(v.row??v.sheet.rows[0]).topic))
@@ -129,6 +135,14 @@ export const subjectTerms:Record<Subject,string[]>={
 const courseSubjects=new Map((Object.keys(subjectTerms) as Subject[]).flatMap(s=>subjectTerms[s].map(word=>[word,s] as const)))
 export const subjectFor=(input:string)=>courseSubjects.get(termKey(input).replace(/(?:章节|考点|公式)?目录$/,''))
 export function outsideCourse(text:string,t:Track,group:string){
+  if(group==='全部'||group==='真题'){
+    const ref=paperNumber(text)
+    if(ref?.track&&ref.track!==t){
+      // The hint comes from the query alone. Never look up another track's bank here.
+      const paperQuery=ref.year+'-'+ref.no
+      return {title:names[ref.track]+' '+paperQuery,scope:String(ref.track),path:'/',paperQuery}
+    }
+  }
   if(!['全部','考点','公式'].includes(group))return
   const formulas=group==='公式'
   if(t===2&&subjectFor(text)==='p')return {title:subjects.p,scope:'13',path:(formulas?'/formulas':'/study')+'?subject=p'}

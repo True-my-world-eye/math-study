@@ -24,10 +24,16 @@ async function obtain(row:PrimaryReading,n:number,local:boolean,signal:AbortSign
   const response=await fetch(new URL(file.path,document.baseURI),{
     cache:'no-store',credentials:'same-origin',redirect:'error',integrity:file.integrity,signal
   })
-  if(!response.ok||!/^image\/webp\b/i.test(response.headers.get('Content-Type')??''))throw Error('没有读到原页，请检查网络和登录状态。')
+  const type=response.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase()
+  // Some static hosts serve WebP as generic binary. Keep the manifest's
+  // SHA-256 check on fetch and validate the container before labelling it.
+  if(response.status!==200||(type!=='image/webp'&&type!=='application/octet-stream'))throw Error('没有读到原页，请检查网络和登录状态。')
   const blob=await response.blob()
-  if(blob.size!==file.size)throw Error('书页不完整，请重试。')
-  return blob
+  if(blob.size!==file.size||blob.size<12)throw Error('书页不完整，请重试。')
+  const header=new DataView(await blob.slice(0,12).arrayBuffer())
+  if(header.getUint32(0)!==0x52494646||header.getUint32(4,true)!==blob.size-8||header.getUint32(8)!==0x57454250)
+    throw Error('不是已核对的 WebP 书页。')
+  return type==='image/webp'?blob:blob.slice(0,blob.size,'image/webp')
 }
 function OriginalSheet({row,n,local,close,zoomed,onZoom}:{
   row:PrimaryReading,n:number,local:boolean,close:()=>void,zoomed:boolean,onZoom:(e:MouseEvent<HTMLButtonElement>)=>void

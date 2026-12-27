@@ -11,7 +11,7 @@ import {CourseHint} from './CourseHint'
 import {outsideCourse} from '../core/term-search'
 import {hasPrimary} from '../core/primary'
 export default function Find(){
-  const {data,h,searchText,closeSearch,t}=useRoom()
+  const {data,h,searchText,closeSearch,t,loading}=useRoom()
   const nav=useNavigate(),input=useRef<HTMLInputElement>(null)
   const [text,set]=useState(searchText??''),query=useDeferredValue(text)
   const [group,filter]=useState<Group>('全部')
@@ -47,7 +47,7 @@ export default function Find(){
   }
   return <Dialog close={closeSearch} title={names[t]+' · 快速搜索'} cls="find-modal">
     <div className="find-top">
-      <label className="searchbox"><Search/><input data-focus ref={input} type="search" role="combobox" aria-expanded={true} aria-autocomplete="list" aria-controls="result-list" aria-activedescendant={pageRows[pos]?'find-'+pos:undefined} aria-label="搜索全部内容" placeholder={data.books.length||hasPrimary?'搜考点、题干、教材关键词，或 2026-17':'搜考点、公式、题干或 2026-17'} value={text} onChange={e=>set(e.target.value)} onKeyDown={e=>{
+      <label className="searchbox"><Search/><input data-focus ref={input} type="search" role="combobox" aria-expanded={true} aria-autocomplete="list" aria-controls="result-list" aria-activedescendant={pageRows[pos]?'find-'+pos:undefined} aria-label="搜索全部内容" placeholder={data.books.length||hasPrimary?'搜考点、公式、教材或 2026-17':'搜考点、公式、题干或 2026-17'} value={text} onChange={e=>set(e.target.value)} onKeyDown={e=>{
         if(e.nativeEvent.isComposing||e.keyCode===229)return
         if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeSearch();return}
         if(e.key==='Enter'){
@@ -76,7 +76,7 @@ export default function Find(){
         <span><strong>{r.group==='笔记'?r.title:<Rich s={r.title}/>}</strong><small>{r.group==='笔记'?r.detail:<Rich s={r.detail}/>}</small></span>
         <ArrowUpRight/>
       </button>)}
-      {!pageRows.length&&!elsewhere&&<Empty title="没有匹配的内容">换一个关键词，或检查卷种、保留年份与题库范围。</Empty>}
+      {!pageRows.length&&!elsewhere&&(loading?<p className="meta">正在读取本卷题库…</p>:<Empty title="没有匹配的内容">换一个关键词，或检查卷种、保留年份与题库范围。</Empty>)}
       {hits.length>limit&&<button className="btn ghost block" onClick={()=>raise(limit+40)}>继续显示，共 {hits.length} 条</button>}
     </div>
     <div className="between find-bottom"><span className="row">{pending&&<LoaderCircle className="spin"/>}{failed?'教材正文索引未加载':data.reserved.length?'已隐藏保留年份':text.trim()||group!=='全部'?'找到 '+hits.length+' 条':recent.length?'最近浏览与快捷入口':'快捷入口'}</span><span>↑ ↓ 选择　Enter 打开　Esc 关闭</span></div>

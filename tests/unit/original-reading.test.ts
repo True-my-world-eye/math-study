@@ -93,6 +93,18 @@ describe('改题与书页阅读',()=>{
       expect(now.days).toEqual([{day:'2026-12-21',variant:-1}])
     }
   })
+  test('均匀分布换题后保留旧版对称区间的选择，不套用到新区间',()=>{
+    const id='mle-boundary',old=readingAt(id,'c81ffa33460a7021')!,current=readingOf(id)!
+    expect(old?.alternate?.choices[1]).toMatchObject({text:'$5$',correct:true})
+    expect(current.alternate?.choices.find(c=>c.correct)?.text).toEqual('$4$')
+    expect(current.stamp).not.toEqual(old.stamp)
+    const day='2026-12-23'
+    const past=addCheck(undefined,old.stamp,'variant',1,day)
+    const next=addCheck(past,current.stamp,'variant',current.alternate!.choices.findIndex(c=>c.correct),day)
+    expect(next.archive).toEqual([past])
+    expect(checked(old,'variant',next.archive![0].days[0].variant)).toBe('ok')
+    expect(checked(current,'variant',next.days[0].variant)).toBe('ok')
+  })
   test('跨版本作答、备份、恢复和清除不覆盖其他记录',async()=>{
     const a=new RoomDB(crypto.randomUUID()),b=new RoomDB(crypto.randomUUID())
     try{

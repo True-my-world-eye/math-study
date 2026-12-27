@@ -10,10 +10,10 @@ import {exerciseUrl,drillInfo,drillUrl,getIndex} from './drill'
 import {practice,tagTitle} from './practice'
 import {names} from './model'
 import {inLabs} from '../labs/catalog'
-import {activePersonal,fold,questionQuery,titleOf,topicText,qText,type Data} from './library'
+import {activePersonal,fold,paperNumber,questionQuery,titleOf,topicText,qText,type Data} from './library'
 import {chapterName} from './chapters'
 import {courseRefs,openingOf,providers,readingsFor,resourcesLink} from './readings'
-import {type Track,type Subject,examTitle,origin,kinds,subjectName,type TextRow,type Book} from './model'
+import {type Track,type Annual,type Subject,examTitle,origin,kinds,subjectName,type TextRow,type Book} from './model'
 import {printBookmark} from './volumes'
 import {hasPrimary,primaryOf,primaryPrint,mainBooks,readingRoute,pageQuery,resolvePage,primaryKeywords,type PrimaryReading} from './primary'
 import {bookToc,pageTitle,pageUrl,shortBook,pageParts} from './books'
@@ -23,7 +23,8 @@ import type {Note} from './history'
 
 export const groups=['全部','考点','公式','真题','练习','实验','教材','笔记'] as const
 export type Group=typeof groups[number]
-export type Result={title:string,detail:string,group:Group,path:string,key:string,heading:string,rank:number,original?:PrimaryReading,topicKey?:string,subject?:Subject}
+export type Result={title:string,detail:string,group:Group,path:string,key:string,heading:string,rank:number,original?:PrimaryReading,topicKey?:string,subject?:Subject,
+  paper?:Pick<Annual,'track'|'year'|'no'|'label'>}
 function entry(group:Group,path:string,title:string,detail:string,extra='',rank=0):Result{
   return {group,path,title,detail,heading:fold(title),key:fold([title,detail,extra].join(' ')),rank}
 }
@@ -67,7 +68,7 @@ export function indexContent(data:Data,notes:Note[]=[]){
     list.push(entry('考点',resourcesLink(c.id),start.title,c.title+' · 本章一问',
       [start.question,start.idea,start.tryIt,...courses.flatMap(r=>[r.title,r.hint])].join(' ')))
     for(const r of readingsFor(c.id,data))list.push(entry('考点',resourcesLink(c.id,r.topics[0]),r.title,
-      providers[r.provider]+' · 延伸阅读',r.prompt))
+      providers[r.provider]+' · 延伸阅读',r.prompt+" 课程 拓展资料 "+providers[r.provider].replace('’',"'")))
   }
   for(const tp of data.topics){
     list.push({...entry('考点','/topic/'+tp.id,tp.title,chapterName(tp.chapter),topicText(tp),4),topicKey:tp.id})
@@ -103,7 +104,9 @@ export function indexContent(data:Data,notes:Note[]=[]){
     const a=q.paper
     const label=a||q.focus||q.personal?origin(q):titleOf(q.topic)+' · '+kinds[q.kind]
     const info=a?titleOf(q.topic)+' · '+kinds[q.kind]+(a.outside?' · 旧纲':a.debated?' · 存疑':''):chapterName(q.chapter)+(q.personal?' · '+titleOf(q.topic):' · 原创')
-    list.push(entry(a?'真题':'练习','/question/'+q.id,label,info,qText(q)))
+    const row=entry(a?'真题':'练习','/question/'+q.id,label,info,qText(q))
+    if(a)row.paper={track:a.track,year:a.year,no:a.no,label:a.label}
+    list.push(row)
   }
   for(const l of inLabs(data.track))list.push(entry('实验','/lab/'+l.id,l.title,l.sub,l.topics.map(titleOf).join(' '),3))
   for(const b of data.books){
@@ -176,6 +179,21 @@ export function recentRows(rows:Result[],t:Track){
   return result
 }
 export function lookup(rows:Result[],input:string,group:Group){
+  const ref=group==='全部'||group==='真题'?paperNumber(input):undefined
+  if(ref){
+    // Only indexed, available questions may satisfy a number. Early papers
+    // may restart printed numbering for each question type or variant.
+    const sequence:Result[]=[],printed:Result[]=[]
+    for(const r of rows){
+      const p=r.paper
+      if(!p||p.year!==ref.year||(ref.track&&p.track!==ref.track))continue
+      if(p.no!==ref.no&&p.label!==String(ref.no))continue
+      const hit=p.label===String(p.no)?r:{...r,detail:'题库顺序第 '+p.no+' 题 · '+r.detail}
+      if(p.no===ref.no)sequence.push(hit)
+      else printed.push(hit)
+    }
+    return [...sequence,...printed]
+  }
   const query=questionQuery(input).replace(/^660\s*(?:题)?\s*(?:[-—/#:]|第)?\s*0*(\d{1,3})\s*题?$/,'660第$1题')
     .replace(/1000\s*(?:题)?\s*(?:[-—/#:]|第)?\s*0*(\d{1,2})\s*题?$/,'1000第$1题')
   const f=fold(query),words=query.split(/\s+/).map(fold).filter(Boolean)

@@ -5,6 +5,9 @@ import {type Question,type Book,tracks,inTrack} from '../../src/core/model'
 import {inLabs,labs} from '../../src/labs/catalog'
 import {lookup,indexContent,rememberOpening,recentRows} from '../../src/core/search'
 import {outsideCourse,termKey,directTerms} from '../../src/core/term-search'
+import {further} from '../../src/core/readings'
+import {reviewLimits,studyView} from '../../src/core/protection'
+import {makeRun} from '../../src/core/run'
 import {getIndex,exerciseUrl,itemLocation} from '../../src/core/drill'
 import {bookLinks,pageParts,pageKey,sectionPair,bookToc} from '../../src/core/books'
 const personal=existsSync('.local/site/books/catalog.json')&&existsSync('.local/site/papers/2.json')
@@ -111,6 +114,55 @@ describe('finding lessons and tools',()=>{
     for(const word of ['矩阵和可微','可导和条件概率','求迹的东西','求和','求导错题','-1/x求导','2025-1','数二2025年第1题','660-11'])
       expect(directTerms(word),word).toEqual([])
   })
+  it('以讲义为首选，查课程来源时仍能打开对应的拓展条目',()=>{
+    for(const t of tracks){
+      const data=dataFor(t,[],[],[])
+      const rows=indexContent(data)
+      for(const topic of data.topics){
+        expect(lookup(rows,topic.title,'全部')[0]?.path.split('?')[0],topic.title).toBe('/topic/'+topic.id)
+      }
+      for(const r of further){
+        const available=r.topics.some(id=>data.topicsMap.has(id))
+        if(!available)continue
+        const q=lookup(rows,r.title,'全部')
+        expect(q[0]?.path,r.title).toMatch(/^\/topic\//)
+        expect(q.some(x=>x.path.startsWith('/resources?')&&x.title===r.title),r.title).toBe(true)
+        expect(outsideCourse(r.title,t,'全部'),r.title).toBeUndefined()
+      }
+      for(const [q,target] of [['定积分换元','def-change'],['特征多项式','trace'],['链式法则','chain'],['二元极限','multi-limit'],['正交化','schmidt']])
+        expect(lookup(rows,q,'全部')[0]?.path,q).toBe('/topic/'+target)
+      for(const [q,target] of [["Paul's Math Notes 定积分换元",'def-change'],['Georgia Tech 特征多项式','trace']])
+        expect(lookup(rows,q,'全部')[0]?.path,q).toContain('&topic='+target)
+    }
+  })
+  it('两个重要极限成对查找，条件概率符号受卷种限制',()=>{
+    for(const t of tracks){
+      const rows=indexContent(dataFor(t,[],[],[]))
+      for(const word of ['两个重要极限','两大重要极限','重要极限']){
+        for(const group of ['全部','考点','公式'] as const)
+          expect(lookup(rows,word,group).slice(0,2).map(r=>r.topicKey),word).toEqual(['trig-limit','power-limit'])
+      }
+      for(const word of ['P(A|B)','P（B｜A）','P(A∣B)','P(A\\mid B)','P(A | B)的定义']){
+        const hit=lookup(rows,word,'全部')[0]
+        if(t===2){
+          expect(hit?.topicKey).not.toBe('conditional')
+          expect(outsideCourse(word,t,'全部'),word).toMatchObject({scope:'13'})
+        }else expect(hit?.topicKey,word).toBe('conditional')
+      }
+    }
+    expect(directTerms('P(A∩B)').some(h=>h.topic.id==='conditional')).toBe(false)
+  })
+  it('跨卷题号仅由输入生成手动换卷提示，不预查另一卷',()=>{
+    for(const q of ['数一 2026 17','2026 年数学一第 17 题','数学一2026-17','2026 数一 · 第 17 题']){
+      for(const group of ['全部','真题']){
+        expect(outsideCourse(q,2,group),q).toMatchObject({scope:'1',paperQuery:'2026-17',path:'/'})
+        expect(outsideCourse(q,1,group),q).toBeUndefined()
+      }
+      for(const group of ['笔记','考点','公式','教材'])expect(outsideCourse(q,2,group)).toBeUndefined()
+    }
+    for(const q of ['2026-17','数一 2026 0','数一 1800-17','数一2026-17 的笔记','数三660-12','数二 2026-17'])
+      expect(outsideCourse(q,2,'全部'),q).toBeUndefined()
+  })
   it('keeps a stable resource key for book notes',()=>{
     expect(pageParts(pageKey('wu27',177))).toEqual(['wu27',177])
   })
@@ -171,6 +223,21 @@ describe.skipIf(!personal)('local reading and search',()=>{
     const rows=indexContent(dataFor(2,qs,books,[]))
     for(const q of ['660 459','660题第459题','660-459','660/459'])expect(lookup(rows,q,'教材')[0].path).toBe('/book/drill/167?q=459')
     expect(lookup(rows,'660-1','教材')).toHaveLength(1)
+  })
+  it('按顺序号和原题号查早年同号题，保留卷和未交卷的跨卷同题都不可见',()=>{
+    const papers=(t:1|3)=>JSON.parse(readFileSync('.local/site/papers/'+t+'.json','utf-8')) as Question[]
+    const older=lookup(indexContent(dataFor(3,papers(3),[],[])),'数三 1997 1','全部')
+    expect(older.map(r=>r.path)).toEqual(['/question/p3-1997-01','/question/p3-1997-06'])
+    expect(older[1].detail).toContain('题库顺序第 6 题')
+    const d=dataFor(1,papers(1),[],[])
+    const run=makeRun(2,'paper','真题',[{qid:'p2-2026-19',points:10}])
+    const note={key:'',track:1 as const,id:'equivalent',kind:'topic' as const,updated:1,text:'数一 2026年第17题'}
+    for(const limits of [reviewLimits([],[run]),reviewLimits([{track:2,reserved:[2026]}],[])]){
+      const safe=indexContent(studyView(d,limits),[note])
+      expect(lookup(safe,'数一 2026 17','全部')).toHaveLength(0)
+      expect(lookup(safe,'2026-17','真题')).toHaveLength(0)
+    }
+    expect(lookup(indexContent(d,[note]),'数一 2026 17','全部').map(h=>h.path)).toEqual(['/question/p1-2026-17'])
   })
   it('distinguishes the first problem from 10–19 and respects the active paper',()=>{
     const rows=indexContent(dataFor(2,qs,books,[]))

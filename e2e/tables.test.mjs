@@ -116,3 +116,48 @@ for(const width of [320,1366])test('按实际问法速查公式，读表后返�
     await noOverflow(p)
   }
 })
+
+for(const width of [1366,320])test(width+' 宽度查术语先开站内讲义，指定课程再看拓展，两条重要极限均可直达',async t=>{
+  const {page:p,go}=await room(t,browser,server.url,{viewport:{width,height:806}})
+  await go('study')
+  await visible(p.locator('.study-group').first())
+  const find=p.getByRole('combobox',{name:'搜索全部内容'})
+  const hits=p.locator('.find-row')
+  const search=async text=>{await p.keyboard.press('Control+k');await find.fill(text)}
+  for(const [q,id,heading,proof] of [
+    ['定积分换元','def-change','定积分换元与上下限','起点和终点'],
+    ['特征多项式','trace','迹、行列式与特征值','特征多项式'],
+    ['链式法则','chain','基本求导与复合函数','复合'],
+    ['二元极限','multi-limit','二元极限与路径检验','极限']
+  ]){
+    await search(q)
+    await visible(hits.first().filter({hasText:heading}))
+    await find.press('Enter')
+    await visible(p.locator('[data-topic='+id+'] .principle-text').filter({hasText:proof}).first())
+    assert.equal(new URL(p.url()).hash,'#/topic/'+id)
+    await noOverflow(p)
+  }
+  await search('两个重要极限')
+  await visible(hits.nth(1).filter({hasText:'第二重要极限'}))
+  assert.match(await hits.first().innerText(),/第一重要极限/)
+  await find.press('ArrowDown')
+  await find.press('Enter')
+  await visible(p.locator('[data-topic=power-limit] .principle-text').first())
+  for(const [provider,term,id] of [["Paul's Math Notes",'定积分换元','def-change'],['Georgia Tech','特征多项式','trace']]){
+    await search(provider+' '+term)
+    await visible(hits.first().filter({hasText:'延伸阅读'}))
+    await find.press('Enter')
+    await visible(link(p,'回到讲义'))
+    assert.match(new URL(p.url()).hash,new RegExp('/resources\\?chapter=.+&topic='+id+'$'))
+    await link(p,'回到讲义').click()
+    await visible(p.locator('[data-topic='+id+'] .principle-text').first())
+  }
+  await search('P(A|B)')
+  await visible(button(p,'切到数三查看'))
+  await find.press('Enter')
+  assert.match(await p.title(),/数二/)
+  await button(p,'切到数三查看').click()
+  await visible(p.locator('[data-topic=conditional] .principle-text').first())
+  await p.waitForFunction(()=>document.title.includes('数三'))
+  await noOverflow(p)
+})

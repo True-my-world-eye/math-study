@@ -41,6 +41,8 @@ export async function staticHost(files,base='/',sites=false){
       return reply(404,'missing')
     }
     if(sites&&target.endsWith('.html'))bytes=Buffer.from(bytes.toString().replace('</body>','<script data-sites-footer>window.siteFixture=true</script></body>'))
+    if(state.mode==='wrong-type'&&target.startsWith('reading/'))return reply(200,bytes,'text/html')
+    if(state.mode==='binary'&&target.startsWith('reading/'))return reply(200,bytes,'application/octet-stream')
     reply(200,bytes,types[extname(target)])
   })
   server.listen(0,'127.0.0.1')

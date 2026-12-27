@@ -108,7 +108,7 @@ export function Layout({children}:{children:ReactNode}){
       <div className="row"><HardDrive/>学习记录仅保存在当前浏览器</div>
       <div className="row"><Link to="/records">学习记录</Link><Link to="/settings">备份与恢复</Link><Link to="/sources">资料来源</Link></div>
     </footer>}
-    {searchText!==null&&<Find/>}
+    {searchText!==null&&<Find key={t}/>}
     {!focus&&chosen>0&&!pathname.startsWith('/papers/')&&/^\/(practice|paper|review|saved|methods)/.test(pathname)&&<button className="tray-float btn primary" onClick={()=>nav('/build')}><FilePenLine/>已选 {chosen} 题</button>}
   </div>
 }

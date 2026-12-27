@@ -23,11 +23,16 @@ export function Missing({title='未找到对应内容',children}:{title?:string,
 export function Dialog({title,children,close,wide=false,cls=''}:{title:string,children:ReactNode,close:()=>void,wide?:boolean,cls?:string}){
   const ref=useRef<HTMLDialogElement>(null),id=useId()
   useEffect(()=>{
-    const d=ref.current!
+    const d=ref.current!,trigger=document.activeElement,openedAt=location.href
     d.showModal()
     const initial=d.querySelector<HTMLElement>('[data-focus]')
     initial?.focus()
-    return ()=>d.close()
+    return ()=>{
+      d.close()
+      // React can detach the dialog before the browser restores the opener.
+      if(trigger instanceof HTMLElement&&trigger!==document.body&&trigger.isConnected&&
+        document.activeElement===document.body&&location.href===openedAt)trigger.focus({preventScroll:true})
+    }
   },[])
   return <dialog ref={ref} aria-labelledby={id} className={cx('modal',wide&&'wide',cls)} onCancel={e=>{e.preventDefault();close()}} onClick={e=>{if(e.target===e.currentTarget)close()}}>
     <div className="modal-wrap">
